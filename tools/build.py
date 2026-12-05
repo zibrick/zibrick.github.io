@@ -1,0 +1,474 @@
+#!/usr/bin/env python3
+"""Builds zibrick.com into _site/: the home page and the blog, in English and Russian.
+
+Python 3 standard library only, so it runs the same locally and in GitHub Actions.
+
+  _templates/page.html   the shell of every page (head, header, footer)
+  _pages/home.html       the home page content (English, with data-i18n keys)
+  i18n/ru.json           Russian texts for those keys
+  _posts/*.md            blog posts: YYYY-MM-DD-slug.en.md and YYYY-MM-DD-slug.ru.md
+
+Writes:
+  index.html, ru/index.html                       home page
+  blog/index.html, ru/blog/index.html             list of posts
+  blog/<slug>/index.html, ru/blog/<slug>/...      posts
+  blog/feed.xml, ru/blog/feed.xml                 RSS 2.0
+  sitemap.xml (with hreflang alternates), robots.txt, 404.html
+and copies the static files.
+
+  python3 tools/build.py            build
+  python3 tools/build.py --drafts   also posts with "draft: true"
+Preview: cd _site && python3 -m http.server 8000
+"""
+import html
+import json
+import re
+import shutil
+import sys
+from datetime import date, datetime, timezone
+from email.utils import format_datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / '_site'
+SITE = 'https://zibrick.com'
+APP = 'https://zibrick.app'
+REPO = 'https://github.com/zibrick/zibrick'
+STATIC = ['style.css', 'consent.js', 'lang.js', 'CNAME', 'img', 'fonts']
+LANGS = ['en', 'ru']
+DEFAULT_IMAGE = SITE + '/img/og.png'
+
+# texts of the pages the build makes itself (the home page texts are in _pages and i18n/)
+T = {
+    'en': {
+        'title': 'Zibrick — drive and program robot kits from the browser',
+        'description': 'Free, open-source web app to drive and program LEGO MINDSTORMS NXT, EV3, SPIKE, BOOST, WeDo 2.0 '
+                       'and Xiaomi Mi Robot Builder from Chrome. Blocks for kids, a simulator, works offline. No install, no account.',
+        'og_description': 'LEGO MINDSTORMS NXT, EV3, SPIKE, BOOST, WeDo 2.0 and Xiaomi Mi Robot Builder in Chrome: remote control, blocks for kids, '
+                          'a simulator. Free and open source.',
+        'blog': 'Blog',
+        'blog_title': 'Zibrick blog: what’s new',
+        'blog_lead': 'What’s new in each version of the app, and plans.',
+        'blog_description': 'Release notes and news of Zibrick, the free browser app for LEGO robot kits (MINDSTORMS, SPIKE, '
+                            'BOOST, WeDo) and Xiaomi Mi Robot Builder.',
+        'feed_title': 'Zibrick blog',
+        'rss': 'RSS feed',
+        'all_posts': '← All posts',
+        'release': 'Version {v} on GitHub',
+        'open_app': 'Open the app',
+        'other_lang': 'Читать по-русски',
+        'home': 'Home',
+        'date': lambda d: f'{d:%B} {d.day}, {d.year}',
+        'locale': 'en_US',
+    },
+    'ru': {
+        'blog': 'Блог',
+        'blog_title': 'Блог Zibrick: что нового',
+        'blog_lead': 'Что нового в каждой версии приложения и что в планах.',
+        'blog_description': 'Список изменений и новости Zibrick — бесплатного приложения в браузере для конструкторов LEGO (MINDSTORMS, SPIKE, '
+                            'BOOST, WeDo) и Xiaomi Mi Robot Builder.',
+        'feed_title': 'Блог Zibrick',
+        'rss': 'RSS-лента',
+        'all_posts': '← Все записи',
+        'release': 'Версия {v} на GitHub',
+        'open_app': 'Открыть приложение',
+        'other_lang': 'Read in English',
+        'home': 'Главная',
+        'date': lambda d: f'{d.day} {RU_MONTHS[d.month - 1]} {d.year}',
+        'locale': 'ru_RU',
+    },
+}
+RU_MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября',
+             'ноября', 'декабря']
+
+esc = html.escape
+
+
+def root(lang):
+    return '/' if lang == 'en' else f'/{lang}/'
+
+
+def url(lang, path=''):
+    return SITE + root(lang) + path
+
+
+# ---- markdown (the small subset the posts use) ----
+
+def inline(text):
+    text = esc(text, quote=False)
+    codes = []
+    text = re.sub(r'`([^`]+)`', lambda m: codes.append(m.group(1)) or f'\0{len(codes) - 1}\0', text)
+    text = re.sub(r'!\[([^\]]*)\]\(([^)\s]+)\)', r'<img src="\2" alt="\1" loading="lazy" />', text)
+    text = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', r'<a href="\2">\1</a>', text)
+    text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
+    text = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', text)
+    return re.sub(r'\0(\d+)\0', lambda m: f'<code>{codes[int(m.group(1))]}</code>', text)
+
+
+def markdown(src):
+    out, para, items, kind = [], [], [], None
+    lines = src.strip('\n').split('\n')
+
+    def flush():
+        nonlocal para, items, kind
+        if para:
+            out.append(f'<p>{inline(" ".join(para))}</p>')
+        if items:
+            out.append(f'<{kind}>' + ''.join(f'<li>{inline(i)}</li>' for i in items) + f'</{kind}>')
+        para, items, kind = [], [], None
+
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if line.startswith('```'):
+            flush()
+            code = []
+            i += 1
+            while i < len(lines) and not lines[i].startswith('```'):
+                code.append(lines[i])
+                i += 1
+            out.append(f'<pre><code>{esc(chr(10).join(code), quote=False)}</code></pre>')
+        elif m := re.match(r'(#{2,4})\s+(.*)', line):
+            flush()
+            n = len(m.group(1))
+            out.append(f'<h{n}>{inline(m.group(2))}</h{n}>')
+        elif m := re.match(r'\s*([-*]|\d+\.)\s+(.*)', line):
+            k = 'ol' if m.group(1)[0].isdigit() else 'ul'
+            if para or (kind and kind != k):
+                flush()
+            kind = k
+            items.append(m.group(2))
+        elif line.startswith('> '):
+            flush()
+            out.append(f'<blockquote><p>{inline(line[2:])}</p></blockquote>')
+        elif not line.strip():
+            flush()
+        elif items and line.startswith('  '):
+            items[-1] += ' ' + line.strip()  # list item continued
+        else:
+            if items:
+                flush()
+            para.append(line.strip())
+        i += 1
+    flush()
+    return '\n'.join(out)
+
+
+# ---- posts ----
+
+def read_post(path):
+    m = re.match(r'(\d{4}-\d{2}-\d{2})-(.+)\.(\w\w)\.md$', path.name)
+    if not m:
+        sys.exit(f'{path.name}: name it YYYY-MM-DD-slug.en.md or .ru.md')
+    text = path.read_text(encoding='utf-8')
+    meta, body = {}, text
+    if text.startswith('---\n'):
+        head, body = text[4:].split('\n---\n', 1)
+        for line in head.splitlines():
+            if ':' in line:
+                k, v = line.split(':', 1)
+                meta[k.strip()] = v.strip()
+    for need in ('title', 'description'):
+        if need not in meta:
+            sys.exit(f'{path.name}: front matter needs "{need}"')
+    return {
+        'date': date.fromisoformat(m.group(1)),
+        'slug': m.group(2),
+        'lang': m.group(3),
+        'title': meta['title'],
+        'description': meta['description'],
+        'version': meta.get('version'),
+        'image': meta.get('image'),
+        'draft': meta.get('draft', '').lower() in ('true', 'yes'),
+        'html': markdown(body),
+    }
+
+
+def load_posts(drafts):
+    posts = [read_post(p) for p in sorted((ROOT / '_posts').glob('*.md'))]
+    posts = [p for p in posts if drafts or not p['draft']]
+    for p in posts:
+        if p['lang'] not in LANGS:
+            sys.exit(f'{p["slug"]}: unknown language {p["lang"]}')
+    posts.sort(key=lambda p: (p['date'], p['slug']), reverse=True)
+    return posts
+
+
+# ---- pages ----
+
+TEMPLATE = (ROOT / '_templates' / 'page.html').read_text(encoding='utf-8')
+RU = json.loads((ROOT / 'i18n' / 'ru.json').read_text(encoding='utf-8'))
+
+
+def translate(page, lang):
+    """English → Russian for every element with data-i18n / data-i18n-alt (the shell and the home page)."""
+    if lang == 'en':
+        return page
+    page = re.sub(
+        r'(<(\w+)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>)(.*?)(</\2>)',
+        lambda m: m.group(1) + (esc(RU[m.group(3)], quote=False) if m.group(3) in RU else m.group(4)) + m.group(5),
+        page, flags=re.S)
+    return re.sub(
+        r'<img\b[^>]*>',
+        lambda m: re.sub(r'\salt="[^"]*"', lambda a: f' alt="{esc(RU[k])}"', m.group(0))
+        if (k := (re.search(r'data-i18n-alt="([^"]+)"', m.group(0)) or [None, None])[1]) in RU else m.group(0),
+        page)
+
+
+def jsonld(*items):
+    return ''.join(f'  <script type="application/ld+json">{json.dumps(i, ensure_ascii=False)}</script>\n' for i in items)
+
+
+def render(lang, path, main, *, title, description, og_description=None, alternates=None, og_type='website',
+           image=None, jsonld_items=(), noindex=False):
+    """alternates: {lang: path} of the same page in other languages (path relative to that language's root)."""
+    alternates = alternates if alternates is not None else {lang: path}
+    alt_lang = 'ru' if lang == 'en' else 'en'
+    alt_url = root(alt_lang) + alternates.get(alt_lang, '')  # no translation: the other language's home page
+    links = ''
+    if len(alternates) > 1:
+        links = ''.join(f'  <link rel="alternate" hreflang="{l}" href="{url(l, p)}" />\n' for l, p in alternates.items())
+        if 'en' in alternates:
+            links += f'  <link rel="alternate" hreflang="x-default" href="{url("en", alternates["en"])}" />\n'
+    values = {
+        'lang': lang,
+        'root': root(lang),
+        'title': esc(title),
+        'description': esc(description),
+        'og_description': esc(og_description or description),
+        'url': url(lang, path),
+        'alternates': links,
+        'feed_title': esc(T[lang]['feed_title']),
+        'og_type': og_type,
+        'og_locale': T[lang]['locale'],
+        'image': image or DEFAULT_IMAGE,
+        'robots': '  <meta name="robots" content="noindex" />\n' if noindex else '',
+        'jsonld': jsonld(*jsonld_items),
+        'alt_url': alt_url,
+        'alt_lang': alt_lang,
+        'alt_label': alt_lang.upper(),
+        'main': main,
+    }
+    page = re.sub(r'\{\{(\w+)\}\}', lambda m: values[m.group(1)], TEMPLATE)
+    return translate(page, lang)
+
+
+def write(rel, text):
+    target = OUT / rel
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding='utf-8')
+
+
+def home(lang):
+    main = (ROOT / '_pages' / 'home.html').read_text(encoding='utf-8').replace('{{root}}', root(lang))
+    main = translate(main, lang)
+    title = T['en']['title'] if lang == 'en' else RU['_title']
+    description = T['en']['description'] if lang == 'en' else RU['_desc']
+    og_description = T['en']['og_description'] if lang == 'en' else RU['_ogdesc']
+    faq = [{'@type': 'Question', 'name': html.unescape(q), 'acceptedAnswer': {'@type': 'Answer', 'text': html.unescape(a)}}
+           for q, a in re.findall(r'<summary[^>]*>(.*?)</summary>\s*<p[^>]*>(.*?)</p>', main, re.S)]
+    app = {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        'name': 'Zibrick',
+        'url': APP,
+        'description': description,
+        'applicationCategory': 'EducationalApplication',
+        'operatingSystem': 'Chrome, Edge (Android, Windows, macOS, Linux, ChromeOS)',
+        'browserRequirements': 'Web Bluetooth, Web Serial or WebUSB',
+        'inLanguage': ['en', 'ru'],
+        'isAccessibleForFree': True,
+        'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
+        'license': 'https://opensource.org/licenses/MIT',
+        'codeRepository': REPO,
+        'image': DEFAULT_IMAGE,
+    }
+    site = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Zibrick', 'url': url(lang), 'inLanguage': lang}
+    return render(lang, '', main, title=title, description=description, og_description=og_description,
+                  alternates={l: '' for l in LANGS},
+                  jsonld_items=[site, app, {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': faq}])
+
+
+def post_path(p):
+    return f'blog/{p["slug"]}/'
+
+
+def blog_index(lang, posts):
+    t = T[lang]
+    items = []
+    for p in posts:
+        items.append(
+            f'<li class="post-item"><time datetime="{p["date"]}">{t["date"](p["date"])}</time>'
+            f'<h2><a href="{root(lang)}{post_path(p)}">{esc(p["title"])}</a></h2>'
+            f'<p>{esc(p["description"])}</p></li>')
+    main = f'''  <main class="blog">
+    <section>
+      <div class="wrap narrow">
+        <h1>{esc(t["blog"])}</h1>
+        <p class="lead">{esc(t["blog_lead"])} <a href="{root(lang)}blog/feed.xml">{esc(t["rss"])}</a></p>
+        <ol class="post-list">
+          {"".join(items)}
+        </ol>
+      </div>
+    </section>
+  </main>
+'''
+    blog = {
+        '@context': 'https://schema.org', '@type': 'Blog', 'name': t['feed_title'], 'url': url(lang, 'blog/'),
+        'inLanguage': lang,
+        'blogPost': [{'@type': 'BlogPosting', 'headline': p['title'], 'url': url(lang, post_path(p)),
+                      'datePublished': p['date'].isoformat()} for p in posts],
+    }
+    return render(lang, 'blog/', main, title=t['blog_title'], description=t['blog_description'],
+                  alternates={l: 'blog/' for l in LANGS}, jsonld_items=[blog])
+
+
+def post_page(p, alternates):
+    lang, t = p['lang'], T[p['lang']]
+    extra = []
+    if p['version']:
+        extra.append(f'<a class="btn" href="{REPO}/releases/tag/v{esc(p["version"])}">{esc(t["release"].format(v=p["version"]))}</a>')
+    extra.append(f'<a class="btn primary" href="{APP}">{esc(t["open_app"])}</a>')
+    other = [l for l in alternates if l != lang]
+    other_link = (f'<p class="small"><a href="{root(other[0])}{alternates[other[0]]}" hreflang="{other[0]}" '
+                  f'lang="{other[0]}">{esc(T[lang]["other_lang"])}</a></p>') if other else ''
+    main = f'''  <main class="blog">
+    <article class="post">
+      <div class="wrap narrow">
+        <p class="small"><a href="{root(lang)}blog/">{esc(t["all_posts"])}</a></p>
+        <h1>{esc(p["title"])}</h1>
+        <p class="post-meta"><time datetime="{p["date"]}">{t["date"](p["date"])}</time></p>
+        {other_link}
+        <div class="prose">
+{p["html"]}
+        </div>
+        <div class="cta post-cta">{"".join(extra)}</div>
+      </div>
+    </article>
+  </main>
+'''
+    image = (SITE + p['image']) if p['image'] and p['image'].startswith('/') else (p['image'] or DEFAULT_IMAGE)
+    posting = {
+        '@context': 'https://schema.org', '@type': 'BlogPosting',
+        'headline': p['title'], 'description': p['description'],
+        'datePublished': p['date'].isoformat(), 'dateModified': p['date'].isoformat(),
+        'url': url(lang, post_path(p)), 'mainEntityOfPage': url(lang, post_path(p)),
+        'inLanguage': lang, 'image': image,
+        'author': {'@type': 'Organization', 'name': 'Zibrick contributors', 'url': SITE},
+        'publisher': {'@type': 'Organization', 'name': 'Zibrick', 'url': SITE,
+                      'logo': {'@type': 'ImageObject', 'url': SITE + '/img/apple-icon-180x180.png'}},
+    }
+    crumbs = {
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': t['home'], 'item': url(lang)},
+            {'@type': 'ListItem', 'position': 2, 'name': t['blog'], 'item': url(lang, 'blog/')},
+            {'@type': 'ListItem', 'position': 3, 'name': p['title'], 'item': url(lang, post_path(p))},
+        ],
+    }
+    return render(lang, post_path(p), main, title=f'{p["title"]} — Zibrick', description=p['description'],
+                  alternates=alternates, og_type='article', image=image, jsonld_items=[posting, crumbs])
+
+
+def feed(lang, posts):
+    t = T[lang]
+    items = []
+    for p in posts[:30]:
+        link = url(lang, post_path(p))
+        when = format_datetime(datetime(p['date'].year, p['date'].month, p['date'].day, 12, tzinfo=timezone.utc))
+        items.append(f'''    <item>
+      <title>{esc(p["title"])}</title>
+      <link>{link}</link>
+      <guid isPermaLink="true">{link}</guid>
+      <pubDate>{when}</pubDate>
+      <description>{esc(p["html"])}</description>
+    </item>''')
+    return f'''<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{esc(t["feed_title"])}</title>
+    <link>{url(lang, "blog/")}</link>
+    <description>{esc(t["blog_description"])}</description>
+    <language>{lang}</language>
+    <atom:link href="{url(lang, "blog/feed.xml")}" rel="self" type="application/rss+xml" />
+{chr(10).join(items)}
+  </channel>
+</rss>
+'''
+
+
+def not_found():
+    main = '''  <main>
+    <section class="not-found">
+      <div class="wrap narrow">
+        <p class="tag">404 · NO SIGNAL</p>
+        <h1>Page not found</h1>
+        <p class="lead" lang="ru">Страница не найдена</p>
+        <div class="cta">
+          <a class="btn primary" href="/">Home</a>
+          <a class="btn" href="/ru/" lang="ru">На главную</a>
+          <a class="btn" href="https://zibrick.app">zibrick.app</a>
+        </div>
+      </div>
+    </section>
+  </main>
+'''
+    return render('en', '404.html', main, title='Page not found — Zibrick', description='Page not found',
+                  alternates={}, noindex=True)
+
+
+def sitemap(pages):
+    """pages: list of ({lang: path}, lastmod or None)"""
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for alternates, lastmod in pages:
+        for lang, path in alternates.items():
+            out.append('  <url>')
+            out.append(f'    <loc>{url(lang, path)}</loc>')
+            if lastmod:
+                out.append(f'    <lastmod>{lastmod}</lastmod>')
+            if len(alternates) > 1:
+                for l, p in alternates.items():
+                    out.append(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{url(l, p)}" />')
+            out.append('  </url>')
+    out.append('</urlset>')
+    return '\n'.join(out) + '\n'
+
+
+def main():
+    drafts = '--drafts' in sys.argv
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    for name in STATIC:
+        src = ROOT / name
+        if src.is_dir():
+            shutil.copytree(src, OUT / name)
+        else:
+            shutil.copy2(src, OUT / name)
+
+    posts = load_posts(drafts)
+    by_slug = {}
+    for p in posts:
+        by_slug.setdefault(p['slug'], {})[p['lang']] = post_path(p)
+    pages = [({l: '' for l in LANGS}, None), ({l: 'blog/' for l in LANGS}, posts[0]['date'] if posts else None)]
+    for lang in LANGS:
+        mine = [p for p in posts if p['lang'] == lang]
+        write(f'{root(lang)[1:]}index.html', home(lang))
+        write(f'{root(lang)[1:]}blog/index.html', blog_index(lang, mine))
+        write(f'{root(lang)[1:]}blog/feed.xml', feed(lang, mine))
+        for p in mine:
+            write(f'{root(lang)[1:]}{post_path(p)}index.html', post_page(p, by_slug[p['slug']]))
+    seen = set()
+    for p in posts:
+        if p['slug'] not in seen:
+            seen.add(p['slug'])
+            pages.append((by_slug[p['slug']], p['date']))
+    write('404.html', not_found())
+    write('sitemap.xml', sitemap(pages))
+    write('robots.txt', f'# Zibrick: all crawlers welcome.\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+    print(f'built {len(posts)} posts into {OUT.relative_to(ROOT)}/' + (' (with drafts)' if drafts else ''))
+
+
+if __name__ == '__main__':
+    main()

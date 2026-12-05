@@ -23,8 +23,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Collect the site files
-        run: mkdir _site && cp -r index.html style.css i18n.js consent.js CNAME img fonts _site/
+      - name: Build the site (home page and blog, English and Russian)
+        run: python3 tools/build.py
       - uses: actions/upload-pages-artifact@v3
       - id: deployment
         uses: actions/deploy-pages@v4

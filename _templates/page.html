@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}" />
+  <link rel="canonical" href="{{url}}" />
+{{alternates}}  <link rel="alternate" type="application/rss+xml" title="{{feed_title}}" href="{{root}}blog/feed.xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="/img/apple-icon-180x180.png" />
+  <meta name="theme-color" content="#0b0b11" />
+  <meta property="og:type" content="{{og_type}}" />
+  <meta property="og:site_name" content="Zibrick" />
+  <meta property="og:locale" content="{{og_locale}}" />
+  <meta property="og:url" content="{{url}}" />
+  <meta property="og:title" content="{{title}}" />
+  <meta property="og:description" content="{{og_description}}" />
+  <meta property="og:image" content="{{image}}" />
+  <meta name="twitter:card" content="summary_large_image" />
+{{robots}}  <link rel="stylesheet" href="/style.css" />
+{{jsonld}}  <!-- analytics: Google Tag Manager (the app has its own container).
+       Consent Mode v2: analytics is denied until the visitor allows it in the cookie banner,
+       ad storage is always denied. The choice is kept in localStorage (consent.js). -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+    try { if (localStorage.getItem('zibrick.consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
+    gtag('js', new Date());
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MC73HWW9"></script>
+  <script src="/lang.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="logo" href="{{root}}"><span class="logo-mark" aria-hidden="true"></span>Zibrick</a>
+      <nav>
+        <a href="{{root}}#kits" data-i18n="nav.kits">Kits</a>
+        <a href="{{root}}#features" data-i18n="nav.features">Features</a>
+        <a href="{{root}}#start" data-i18n="nav.start">Get started</a>
+        <a class="nav-blog" href="{{root}}blog/" data-i18n="nav.blog">Blog</a>
+        <a href="https://github.com/zibrick/zibrick">GitHub</a>
+        <a class="lang" href="{{alt_url}}" hreflang="{{alt_lang}}" lang="{{alt_lang}}" data-lang="{{alt_lang}}">{{alt_label}}</a>
+      </nav>
+    </div>
+  </header>
+
+{{main}}
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Evgenij Spitsyn and Zibrick contributors · <a href="https://github.com/zibrick/zibrick/blob/HEAD/LICENSE">MIT</a></p>
+      <p class="small"><button type="button" class="linkish" data-consent-open data-i18n="consent.settings">Cookie settings</button></p>
+      <p class="small" data-i18n="footer.tm">LEGO®, MINDSTORMS®, SPIKE™, BOOST, Powered Up and WeDo are trademarks of the LEGO Group, which does not sponsor, authorize or endorse this site. Xiaomi and Mi are trademarks of Xiaomi Inc.; Zibrick is not affiliated with Xiaomi.</p>
+    </div>
+  </footer>
+
+  <div class="consent" role="region" aria-label="Cookies" hidden>
+    <div class="wrap consent-row">
+      <p data-i18n="consent.text">We'd like to use cookies to collect usage statistics with Google Analytics, so we can see which parts of the site people use. No advertising cookies.</p>
+      <div class="consent-btns">
+        <button type="button" class="btn primary" data-consent="granted" data-i18n="consent.accept">Allow</button>
+        <button type="button" class="btn" data-consent="denied" data-i18n="consent.decline">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/consent.js"></script>
+</body>
+</html>

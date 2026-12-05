@@ -55,10 +55,11 @@ nav a:hover { color: var(--ink); }
   font: 700 13px var(--mono); cursor: pointer; letter-spacing: 0.08em;
   border: 1px solid var(--line-strong); background: transparent; color: var(--ink);
   padding: 6px 10px; min-height: 36px;
+  text-decoration: none; display: inline-flex; align-items: center;
 }
 .lang:hover { border-color: var(--accent); color: var(--accent); }
 @media (max-width: 720px) {
-  nav a:not(:last-of-type) { display: none; }
+  nav a:not(.lang):not(.nav-blog) { display: none; }
 }
 
 /* sections */
@@ -169,3 +170,29 @@ footer p { margin: 0 0 8px; }
 .consent .btn { min-height: 44px; }
 .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); text-decoration: underline; cursor: pointer; min-height: 24px; }
 .linkish:hover { color: var(--ink); }
+
+/* blog */
+.wrap.narrow { max-width: 760px; }
+.blog section, .blog .post { padding: 56px 0 88px; }
+.post-list { list-style: none; margin: 32px 0 0; padding: 0; }
+.post-item { border-top: 1px solid var(--line); padding: 24px 0; }
+.post-item time, .post-meta { font: 400 13px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.post-item h2 { font-size: 22px; margin: 6px 0 8px; text-transform: none; letter-spacing: 0.02em; }
+.post-item h2 a { color: var(--ink); text-decoration: none; }
+.post-item h2 a:hover { color: var(--accent); }
+.post-item p { margin: 0; color: var(--muted); }
+.post h1 { text-transform: none; font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 8px; }
+.post-meta { margin: 0 0 24px; }
+.prose { font-size: 18px; }
+.prose h2 { font-size: 22px; margin: 40px 0 12px; text-transform: none; }
+.prose h3 { font-size: 18px; margin: 28px 0 8px; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose li { margin: 6px 0; }
+.prose li::marker { color: var(--accent); }
+.prose code { font: 15px var(--mono); background: var(--panel); border: 1px solid var(--line); padding: 1px 5px; }
+.prose pre { background: var(--panel); border: 1px solid var(--line); padding: 14px; overflow-x: auto; }
+.prose pre code { border: 0; padding: 0; }
+.prose blockquote { margin: 20px 0; padding: 4px 18px; border-left: 2px solid var(--accent); color: var(--muted); }
+.prose img { border: 1px solid var(--line-strong); margin: 20px 0; }
+.post-cta { margin-top: 40px; }
+.not-found { padding: 120px 0; }
