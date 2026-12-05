@@ -47,7 +47,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .top-row { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 12px; }
 .logo { display: flex; align-items: center; gap: 12px; font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--ink); }
-.logo-mark { width: 22px; height: 22px; background: var(--accent); clip-path: polygon(30% 0, 100% 0, 100% 70%, 70% 100%, 0 100%, 0 30%); filter: drop-shadow(0 0 6px var(--accent)); }
+.logo-mark { width: 28px; height: 28px; flex: none; color: var(--accent); filter: drop-shadow(0 0 5px var(--accent)); }
 nav { display: flex; align-items: center; gap: 22px; font-family: var(--display); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
 nav a { text-decoration: none; color: var(--muted); }
 nav a:hover { color: var(--ink); }
@@ -196,3 +196,63 @@ footer p { margin: 0 0 8px; }
 .prose img { border: 1px solid var(--line-strong); margin: 20px 0; }
 .post-cta { margin-top: 40px; }
 .not-found { padding: 120px 0; }
+
+/* the header logo builds itself on load, in place (no splash: the page shows at once):
+   bricks stack bottom-up, the studs click on, the lightning strikes. Same as the app's splash. */
+.lm { transform-box: fill-box; transform-origin: center; animation: lm-drop 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; }
+.lm.b3 { animation-delay: 0.15s; }
+.lm.b2 { animation-delay: 0.35s; }
+.lm.b1 { animation-delay: 0.55s; }
+.lm.s1 { animation: lm-pop 0.25s cubic-bezier(0.3, 1.8, 0.5, 1) 0.78s backwards; }
+.lm.s2 { animation: lm-pop 0.25s cubic-bezier(0.3, 1.8, 0.5, 1) 0.86s backwards; }
+.lm.tip { transform-origin: top; animation: lm-strike 0.18s ease-out 1.02s backwards; }
+@keyframes lm-drop { from { opacity: 0; transform: translateY(-160%); } 40% { opacity: 1; } }
+@keyframes lm-pop { from { opacity: 0; transform: scale(0); } }
+@keyframes lm-strike { from { opacity: 0; transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .lm { animation: none !important; } }
+
+/* preloader in the screenshot carousel (home page, carousel.js): bricks stack bottom-up,
+   the studs click on, the lightning strikes, then the screenshots fade in. Only with JS. */
+.car-splash { display: none; }
+html.js .car-splash {
+  position: absolute; inset: 8px; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background-color: var(--bg);
+  background-image: linear-gradient(#14141c 1px, transparent 1px), linear-gradient(90deg, #14141c 1px, transparent 1px);
+  background-size: 32px 32px; background-position: center;
+  transition: opacity 0.4s ease;
+}
+.carousel.ready .car-splash { opacity: 0; pointer-events: none; }
+.splash-logo { width: min(30%, 170px); height: auto; fill: var(--accent); overflow: visible; animation: sp-glow 0.6s ease-out 1.15s forwards; }
+.sp { transform-box: fill-box; transform-origin: center; opacity: 0; animation: sp-drop 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) forwards; }
+.sp.b3 { animation-delay: 0.1s; }
+.sp.b2 { animation-delay: 0.32s; }
+.sp.b1 { animation-delay: 0.54s; }
+.sp.s1 { animation: sp-pop 0.25s cubic-bezier(0.3, 1.8, 0.5, 1) 0.78s forwards; }
+.sp.s2 { animation: sp-pop 0.25s cubic-bezier(0.3, 1.8, 0.5, 1) 0.86s forwards; }
+.sp.tip { transform-origin: top; animation: sp-strike 0.18s ease-out 1.02s forwards; }
+.splash-name { font: 700 18px var(--display); letter-spacing: 0.3em; padding-left: 0.3em; color: var(--ink); opacity: 0; animation: sp-fade 0.4s ease 1.2s forwards; }
+@keyframes sp-drop { from { opacity: 0; transform: translateY(-140%); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes sp-pop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
+@keyframes sp-strike { from { opacity: 0; transform: scaleY(0); } to { opacity: 1; transform: none; } }
+@keyframes sp-glow { 0% { filter: drop-shadow(0 0 0 var(--accent)); } 40% { filter: drop-shadow(0 0 22px var(--accent)); } 100% { filter: drop-shadow(0 0 8px var(--accent)); } }
+@keyframes sp-fade { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html.js .car-splash { display: none; } }
+
+/* screenshot carousel in the hero (carousel.js) */
+.carousel { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.carousel-frame { min-width: 0; position: relative; }
+.carousel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; outline: none; }
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-track:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+.slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; }
+.slide img { width: 100%; height: auto; display: block; }
+.slide figcaption { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; color: var(--muted); padding: 0 2px 2px; }
+.carousel-nav { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.car-btn { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 1px solid var(--line-strong); color: var(--ink); cursor: pointer; }
+.car-btn:hover { border-color: var(--accent); color: var(--accent); }
+.car-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.dots { display: flex; gap: 4px; }
+.dot { width: 28px; height: 44px; padding: 0; background: transparent; border: 0; cursor: pointer; position: relative; }
+.dot::after { content: ''; position: absolute; left: 4px; right: 4px; top: 20px; height: 4px; background: var(--line-strong); }
+.dot[aria-current="true"]::after { background: var(--accent); box-shadow: 0 0 8px var(--accent); }

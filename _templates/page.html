@@ -30,12 +30,13 @@
     gtag('js', new Date());
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MC73HWW9"></script>
+  <script>document.documentElement.classList.add('js');</script>
   <script src="/lang.js"></script>
 </head>
 <body>
   <header class="top">
     <div class="wrap top-row">
-      <a class="logo" href="{{root}}"><span class="logo-mark" aria-hidden="true"></span>Zibrick</a>
+      <a class="logo" href="{{root}}"><svg class="logo-mark" viewBox="10 12 80 80" aria-hidden="true" fill="currentColor"><rect class="lm b3" x="22" y="51" width="38" height="13" rx="2"/><rect class="lm b2" x="42" y="35" width="38" height="13" rx="2"/><rect class="lm b1" x="20" y="19" width="46" height="13" rx="2"/><rect class="lm s1" x="26" y="13" width="10" height="6" rx="1.5"/><rect class="lm s2" x="44" y="13" width="10" height="6" rx="1.5"/><polygon class="lm tip" points="34,67 62,67 36,90"/></svg>Zibrick</a>
       <nav>
         <a href="{{root}}#kits" data-i18n="nav.kits">Kits</a>
         <a href="{{root}}#features" data-i18n="nav.features">Features</a>
@@ -67,5 +68,6 @@
   </div>
 
   <script src="/consent.js"></script>
+  <script src="/carousel.js" defer></script>
 </body>
 </html>

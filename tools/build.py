@@ -34,9 +34,9 @@ OUT = ROOT / '_site'
 SITE = 'https://zibrick.com'
 APP = 'https://zibrick.app'
 REPO = 'https://github.com/zibrick/zibrick'
-STATIC = ['style.css', 'consent.js', 'lang.js', 'CNAME', 'img', 'fonts']
+STATIC = ['style.css', 'consent.js', 'lang.js', 'carousel.js', 'CNAME', 'img', 'fonts']
 LANGS = ['en', 'ru']
-DEFAULT_IMAGE = SITE + '/img/og.png'
+DEFAULT_IMAGE = SITE + '/img/og.png'  # link previews, 1200×630; og.ru.png for /ru/. Source: tools/og/*.html
 
 # texts of the pages the build makes itself (the home page texts are in _pages and i18n/)
 T = {
@@ -201,13 +201,19 @@ RU = json.loads((ROOT / 'i18n' / 'ru.json').read_text(encoding='utf-8'))
 
 
 def translate(page, lang):
-    """English → Russian for every element with data-i18n / data-i18n-alt (the shell and the home page)."""
+    """English → Russian for every element with data-i18n / data-i18n-alt / data-i18n-aria (the shell and the home page)."""
     if lang == 'en':
         return page
     page = re.sub(
         r'(<(\w+)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>)(.*?)(</\2>)',
         lambda m: m.group(1) + (esc(RU[m.group(3)], quote=False) if m.group(3) in RU else m.group(4)) + m.group(5),
         page, flags=re.S)
+    page = re.sub(
+        r'<[^>]*\sdata-i18n-aria="([^"]+)"[^>]*>',
+        lambda m: re.sub(r'\saria-label="[^"]*"', f' aria-label="{esc(RU[m.group(1)])}"', m.group(0)) if m.group(1) in RU else m.group(0),
+        page)
+    # screenshots of the Russian UI: <img src="/img/x.png" data-src-ru="/img/x.ru.png">
+    page = re.sub(r'(<img\b[^>]*?)\ssrc="[^"]*"([^>]*?)\sdata-src-ru="([^"]+)"', r'\1 src="\3"\2', page)
     return re.sub(
         r'<img\b[^>]*>',
         lambda m: re.sub(r'\salt="[^"]*"', lambda a: f' alt="{esc(RU[k])}"', m.group(0))
@@ -241,7 +247,7 @@ def render(lang, path, main, *, title, description, og_description=None, alterna
         'feed_title': esc(T[lang]['feed_title']),
         'og_type': og_type,
         'og_locale': T[lang]['locale'],
-        'image': image or DEFAULT_IMAGE,
+        'image': image or (SITE + '/img/og.ru.png' if lang == 'ru' else DEFAULT_IMAGE),
         'robots': '  <meta name="robots" content="noindex" />\n' if noindex else '',
         'jsonld': jsonld(*jsonld_items),
         'alt_url': alt_url,
@@ -347,7 +353,7 @@ def post_page(p, alternates):
     </article>
   </main>
 '''
-    image = (SITE + p['image']) if p['image'] and p['image'].startswith('/') else (p['image'] or DEFAULT_IMAGE)
+    image = (SITE + p['image']) if p['image'] and p['image'].startswith('/') else p['image']  # none: the language's default card (render)
     posting = {
         '@context': 'https://schema.org', '@type': 'BlogPosting',
         'headline': p['title'], 'description': p['description'],

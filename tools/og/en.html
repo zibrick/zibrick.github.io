@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/style.css">
+<style>
+html,body{margin:0;background:#000}
+.card{width:1200px;height:630px;position:relative;overflow:hidden;box-sizing:border-box;background-color:#07070c;
+background-image:linear-gradient(#15151d 1px,transparent 1px),linear-gradient(90deg,#15151d 1px,transparent 1px);background-size:40px 40px;font-family:var(--display)}
+.glow{position:absolute;right:-120px;top:60px;width:760px;height:560px;background:radial-gradient(closest-side,rgba(198,255,61,.16),transparent);}
+.left{position:absolute;left:64px;top:64px;width:500px;display:flex;flex-direction:column;gap:26px}
+.brand{display:flex;align-items:center;gap:18px;font-weight:700;font-size:40px;letter-spacing:.14em;color:#f2f2f5}
+.brand svg{width:76px;height:76px;fill:#c6ff3d;filter:drop-shadow(0 0 10px #c6ff3d)}
+h1{margin:0;font-size:46px;line-height:1.12;text-transform:uppercase;color:#f2f2f5;font-weight:700}
+.sub{font-family:var(--mono);font-size:20px;color:#a3a0b8;letter-spacing:.04em}
+.url{position:absolute;left:64px;bottom:56px;font-family:var(--mono);font-size:24px;color:#c6ff3d;letter-spacing:.08em}
+.shot{position:absolute;left:600px;top:110px;width:700px;margin:0;border:1px solid #33333f;background:#101016;padding:8px}
+.shot img{width:100%;display:block}
+.shot::before,.shot::after{content:'';position:absolute;width:22px;height:22px;border:2px solid #c6ff3d}
+.shot::before{left:-9px;top:-9px;border-right:0;border-bottom:0}.shot::after{right:-9px;bottom:-9px;border-left:0;border-top:0}
+</style></head><body><div class="card">
+<div class="glow"></div>
+<div class="left">
+<div class="brand"><svg viewBox="10 12 80 80"><rect x="26" y="13" width="10" height="6" rx="1.5"/><rect x="44" y="13" width="10" height="6" rx="1.5"/><rect x="20" y="19" width="46" height="13" rx="2"/><rect x="42" y="35" width="38" height="13" rx="2"/><rect x="22" y="51" width="38" height="13" rx="2"/><polygon points="34,67 62,67 36,90"/></svg>ZIBRICK</div>
+<h1>Drive and program robot kits in the browser</h1>
+<div class="sub">No install, free and open source</div>
+</div>
+<div class="url">zibrick.app</div>
+<figure class="shot"><img src="/img/car.png"></figure>
+</div></body></html>
