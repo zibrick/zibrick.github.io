@@ -331,7 +331,7 @@ def post_page(p, alternates):
     extra.append(f'<a class="btn primary" href="{APP}">{esc(t["open_app"])}</a>')
     other = [l for l in alternates if l != lang]
     other_link = (f'<p class="small"><a href="{root(other[0])}{alternates[other[0]]}" hreflang="{other[0]}" '
-                  f'lang="{other[0]}">{esc(T[lang]["other_lang"])}</a></p>') if other else ''
+                  f'lang="{other[0]}" data-lang="{other[0]}">{esc(T[lang]["other_lang"])}</a></p>') if other else ''
     main = f'''  <main class="blog">
     <article class="post">
       <div class="wrap narrow">
