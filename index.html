@@ -16,6 +16,17 @@
   <meta property="og:image" content="https://zibrick.com/img/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="style.css" />
+  <!-- analytics: Google Tag Manager (the app has its own container).
+       Consent Mode v2: analytics is denied until the visitor allows it in the cookie banner,
+       ad storage is always denied. The choice is kept in localStorage (consent.js). -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+    try { if (localStorage.getItem('zibrick.consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
+    gtag('js', new Date());
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MC73HWW9"></script>
 </head>
 <body>
   <header class="top">
@@ -198,10 +209,22 @@
   <footer>
     <div class="wrap">
       <p>© 2026 Evgenij Spitsyn and Zibrick contributors · <a href="https://github.com/zibrick/zibrick/blob/HEAD/LICENSE">MIT</a></p>
+      <p class="small"><button type="button" class="linkish" data-consent-open data-i18n="consent.settings">Cookie settings</button></p>
       <p class="small" data-i18n="footer.tm">LEGO®, MINDSTORMS® and SPIKE™ are trademarks of the LEGO Group, which does not sponsor, authorize or endorse this site. Xiaomi and Mi are trademarks of Xiaomi Inc.; Zibrick is not affiliated with Xiaomi.</p>
     </div>
   </footer>
 
+  <div class="consent" role="region" aria-label="Cookies" hidden>
+    <div class="wrap consent-row">
+      <p data-i18n="consent.text">We'd like to use cookies to collect usage statistics with Google Analytics, so we can see which parts of the site people use. No advertising cookies.</p>
+      <div class="consent-btns">
+        <button type="button" class="btn primary" data-consent="granted" data-i18n="consent.accept">Allow</button>
+        <button type="button" class="btn" data-consent="denied" data-i18n="consent.decline">Decline</button>
+      </div>
+    </div>
+  </div>
+
   <script src="i18n.js"></script>
+  <script src="consent.js"></script>
 </body>
 </html>

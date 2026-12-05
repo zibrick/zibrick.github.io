@@ -159,3 +159,13 @@ footer p { margin: 0 0 8px; }
 .why-num { font: 700 14px var(--mono); color: var(--muted); letter-spacing: 0.1em; }
 .why-item h3 { margin: 8px 0 8px; }
 .why-item p { margin: 0; color: var(--muted); }
+
+/* cookie banner */
+.consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(11, 11, 17, 0.97); border-top: 1px solid var(--line-strong); padding: 16px 0 calc(16px + env(safe-area-inset-bottom, 0px)); }
+.consent[hidden] { display: none; }
+.consent-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.consent-row p { margin: 0; flex: 1 1 420px; font-size: 15px; color: var(--muted); }
+.consent-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.consent .btn { min-height: 44px; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); text-decoration: underline; cursor: pointer; min-height: 24px; }
+.linkish:hover { color: var(--ink); }
