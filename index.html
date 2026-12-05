@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zibrick — drive and program robot kits from the browser</title>
+  <meta name="description" content="Free, open-source web app to drive and program LEGO MINDSTORMS NXT, EV3 and Xiaomi Mi Robot Builder from Chrome. Blocks for kids, a simulator, works offline. No install, no account." />
+  <link rel="canonical" href="https://zibrick.com/" />
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="img/apple-icon-180x180.png" />
+  <meta name="theme-color" content="#0b0b11" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zibrick.com/" />
+  <meta property="og:title" content="Zibrick — drive and program robot kits from the browser" />
+  <meta property="og:description" content="LEGO MINDSTORMS NXT, EV3 and Xiaomi Mi Robot Builder in Chrome: remote control, blocks for kids, a simulator. Free and open source." />
+  <meta property="og:image" content="https://zibrick.com/img/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="logo" href="#"><span class="logo-mark" aria-hidden="true"></span>Zibrick</a>
+      <nav>
+        <a href="#kits" data-i18n="nav.kits">Kits</a>
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#start" data-i18n="nav.start">Get started</a>
+        <a href="https://github.com/zibrick/zibrick">GitHub</a>
+        <button class="lang" type="button" aria-label="Language">RU</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1 data-i18n="hero.title">Drive and program robot kits in the browser</h1>
+          <p class="lead" data-i18n="hero.lead">Works in Chrome on a phone, tablet or computer. Nothing to install and no account needed. After the first visit it also works offline.</p>
+          <div class="works">
+            <span class="works-label" data-i18n="hero.works">Works with</span>
+            <ul class="chips">
+              <li>LEGO® MINDSTORMS® NXT</li>
+              <li>LEGO® MINDSTORMS® EV3</li>
+              <li>Xiaomi Mi Robot Builder</li>
+              <li class="soon"><span>LEGO® SPIKE™</span> <span data-i18n="hero.soon">(soon)</span></li>
+            </ul>
+          </div>
+          <div class="cta">
+            <a class="btn primary" href="https://zibrick.app" data-i18n="hero.open">Open the app</a>
+            <a class="btn" href="https://zibrick.app/#/drive?sim" data-i18n="hero.sim">Try without a robot</a>
+          </div>
+          <p class="small" data-i18n="hero.note">Free and open source (MIT). The simulator works in any browser, even on iPhone.</p>
+        </div>
+        <figure class="shot hero-shot">
+          <img src="img/drive.png" alt="Zibrick: joystick and the simulator field" data-i18n-alt="shot.drive" width="1038" height="651" />
+        </figure>
+      </div>
+    </section>
+
+    <section id="why" class="alt">
+      <div class="wrap">
+        <h2 data-i18n="why.title">Why Zibrick exists</h2>
+        <div class="why">
+          <div class="why-item">
+            <span class="why-num">01</span>
+            <h3 data-i18n="why.1t">The kits still work</h3>
+            <p data-i18n="why.1p">MINDSTORMS NXT, EV3 and Mi Robot Builder come with motors, sensors and a programmable brick. Plenty of families and schools still have them, and the hardware is fine.</p>
+          </div>
+          <div class="why-item">
+            <span class="why-num">02</span>
+            <h3 data-i18n="why.2t">The software doesn't</h3>
+            <p data-i18n="why.2p">LEGO discontinued MINDSTORMS at the end of 2022. The official apps no longer get updates and often won't install on current phones and computers. The Mi Robot Builder app doesn't run on many newer phones either.</p>
+          </div>
+          <div class="why-item">
+            <span class="why-num">03</span>
+            <h3 data-i18n="why.3t">One app for every kit</h3>
+            <p data-i18n="why.3p">Each kit had its own app and its own way of programming. Zibrick uses the same remote and the same blocks for all of them, so a program can be moved from one robot to another. It runs in the browser, and the code is open (MIT), so anyone can keep it working.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kits">
+      <div class="wrap">
+        <h2 data-i18n="kits.title">Supported kits</h2>
+        <div class="kits">
+          <article class="kit">
+            <span class="badge ok" data-i18n="kits.ok">Supported</span>
+            <h3>LEGO® MINDSTORMS® NXT</h3>
+            <p data-i18n="kits.nxt">Bluetooth or USB. Motors, all NXT sensors, sound, files, programs on the brick, messages.</p>
+          </article>
+          <article class="kit">
+            <span class="badge beta" data-i18n="kits.beta">Beta</span>
+            <h3>LEGO® MINDSTORMS® EV3</h3>
+            <p data-i18n="kits.ev3">Bluetooth or USB. Four motors, sensors detected automatically: touch, color, ultrasonic, gyro, infrared.</p>
+          </article>
+          <article class="kit">
+            <span class="badge beta" data-i18n="kits.beta">Beta</span>
+            <h3>Xiaomi Mi Robot Builder</h3>
+            <p data-i18n="kits.mi">Rover and the self-balancing robot over Bluetooth LE. Handy if the official app no longer runs on your phone.</p>
+          </article>
+          <article class="kit muted">
+            <span class="badge" data-i18n="kits.planned">Planned</span>
+            <h3>LEGO® SPIKE™ / Robot Inventor</h3>
+            <p data-i18n="kits.spike">Sensors and programs first. Want it sooner? Tell us on GitHub.</p>
+          </article>
+        </div>
+        <p class="small" data-i18n="kits.betaNote">Beta: built from the published protocols, not yet tried on many real robots. If something doesn't work, the app has a packet log you can send us.</p>
+      </div>
+    </section>
+
+    <section id="features" class="alt">
+      <div class="wrap">
+        <h2 data-i18n="features.title">What it can do</h2>
+        <div class="features">
+          <div class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
+            <h3 data-i18n="f.drive.t">Drive</h3>
+            <p data-i18n="f.drive.p">Joystick on the screen, keyboard, gamepad or tilt the phone. A full-screen remote and macros.</p>
+          </div>
+          <div class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4z"/></svg></div>
+            <h3 data-i18n="f.blocks.t">Program with blocks</h3>
+            <p data-i18n="f.blocks.p">Scratch-like blocks: move, turn, wait for a sensor, play music, repeat. The running block lights up.</p>
+          </div>
+          <div class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M8 10h.01M16 10h.01M8.5 15c2 2 5 2 7 0"/></svg></div>
+            <h3 data-i18n="f.kids.t">For little ones</h3>
+            <p data-i18n="f.kids.p">An icon mode with big blocks for children who can't read yet.</p>
+          </div>
+          <div class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/></svg></div>
+            <h3 data-i18n="f.wizard.t">"What goes where?"</h3>
+            <p data-i18n="f.wizard.p">A wizard spins each motor and checks each sensor, then remembers which wheel is which.</p>
+          </div>
+          <div class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></div>
+            <h3 data-i18n="f.sim.t">Simulator</h3>
+            <p data-i18n="f.sim.p">A virtual robot on a field with a line and walls. Try programs before the robot is built.</p>
+          </div>
+          <div class="feature">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 20h14"/></svg></div>
+            <h3 data-i18n="f.offline.t">Works offline</h3>
+            <p data-i18n="f.offline.p">Install it as an app. After the first visit it works without internet. Programs stay on your device.</p>
+          </div>
+        </div>
+        <div class="shots">
+          <figure class="shot"><img src="img/blocks.png" alt="Block programming" data-i18n-alt="shot.blocks" width="1038" height="651" loading="lazy" /></figure>
+          <figure class="shot phone"><img src="img/phone.png" alt="The app on a phone" data-i18n-alt="shot.phone" width="338" height="706" loading="lazy" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="start">
+      <div class="wrap">
+        <h2 data-i18n="start.title">Getting started</h2>
+        <ol class="steps">
+          <li><strong data-i18n="s1.t">Open zibrick.app in Chrome</strong><span data-i18n="s1.p">On Android, Windows, macOS, Linux or ChromeOS. Edge works too.</span></li>
+          <li><strong data-i18n="s2.t">Press "Connect"</strong><span data-i18n="s2.p">Choose your kit, then Bluetooth or USB. No robot? Pick the simulator.</span></li>
+          <li><strong data-i18n="s3.t">Drive, test, program</strong><span data-i18n="s3.p">The Test tab checks every motor and sensor; the Programs tab is for blocks.</span></li>
+        </ol>
+        <div class="faq">
+          <details>
+            <summary data-i18n="q1.q">Does it work on iPhone or iPad?</summary>
+            <p data-i18n="q1.a">Only the simulator: browsers on iOS can't talk to Bluetooth or USB devices.</p>
+          </details>
+          <details>
+            <summary data-i18n="q2.q">Do I need to install anything?</summary>
+            <p data-i18n="q2.a">No. You can install it as an app from the browser menu for quick access and offline use, but it's optional.</p>
+          </details>
+          <details>
+            <summary data-i18n="q3.q">Where are my programs saved?</summary>
+            <p data-i18n="q3.a">In your browser, on your device. Nothing is sent anywhere. Use "Download" in the Programs tab to keep a copy or move it to another device.</p>
+          </details>
+          <details>
+            <summary data-i18n="q4.q">Is this an official LEGO or Xiaomi app?</summary>
+            <p data-i18n="q4.a">No. Zibrick is an independent open-source project.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="wrap oss">
+        <div>
+          <h2 data-i18n="oss.title">Open source</h2>
+          <p data-i18n="oss.p">The code is on GitHub under the MIT license. Report a problem, suggest a kit, translate it into your language or send a pull request.</p>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/zibrick/zibrick" data-i18n="oss.code">Source code</a>
+          <a class="btn" href="https://github.com/zibrick/zibrick/issues/new/choose" data-i18n="oss.issue">Report a problem</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Evgenij Spitsyn and Zibrick contributors · <a href="https://github.com/zibrick/zibrick/blob/HEAD/LICENSE">MIT</a></p>
+      <p class="small" data-i18n="footer.tm">LEGO®, MINDSTORMS® and SPIKE™ are trademarks of the LEGO Group, which does not sponsor, authorize or endorse this site. Xiaomi and Mi are trademarks of Xiaomi Inc.; Zibrick is not affiliated with Xiaomi.</p>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+</body>
+</html>
