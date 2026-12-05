@@ -1,47 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Zibrick — drive and program robot kits from the browser</title>
-  <meta name="description" content="Free, open-source web app to drive and program LEGO MINDSTORMS NXT, EV3 and Xiaomi Mi Robot Builder from Chrome. Blocks for kids, a simulator, works offline. No install, no account." />
-  <link rel="canonical" href="https://zibrick.com/" />
-  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png" />
-  <link rel="apple-touch-icon" href="img/apple-icon-180x180.png" />
-  <meta name="theme-color" content="#0b0b11" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://zibrick.com/" />
-  <meta property="og:title" content="Zibrick — drive and program robot kits from the browser" />
-  <meta property="og:description" content="LEGO MINDSTORMS NXT, EV3 and Xiaomi Mi Robot Builder in Chrome: remote control, blocks for kids, a simulator. Free and open source." />
-  <meta property="og:image" content="https://zibrick.com/img/og.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="style.css" />
-  <!-- analytics: Google Tag Manager (the app has its own container).
-       Consent Mode v2: analytics is denied until the visitor allows it in the cookie banner,
-       ad storage is always denied. The choice is kept in localStorage (consent.js). -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
-    try { if (localStorage.getItem('zibrick.consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
-    gtag('js', new Date());
-  </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MC73HWW9"></script>
-</head>
-<body>
-  <header class="top">
-    <div class="wrap top-row">
-      <a class="logo" href="#"><span class="logo-mark" aria-hidden="true"></span>Zibrick</a>
-      <nav>
-        <a href="#kits" data-i18n="nav.kits">Kits</a>
-        <a href="#features" data-i18n="nav.features">Features</a>
-        <a href="#start" data-i18n="nav.start">Get started</a>
-        <a href="https://github.com/zibrick/zibrick">GitHub</a>
-        <button class="lang" type="button" aria-label="Language">RU</button>
-      </nav>
-    </div>
-  </header>
-
   <main>
     <section class="hero">
       <div class="wrap hero-grid">
@@ -54,7 +10,9 @@
               <li>LEGO® MINDSTORMS® NXT</li>
               <li>LEGO® MINDSTORMS® EV3</li>
               <li>Xiaomi Mi Robot Builder</li>
-              <li class="soon"><span>LEGO® SPIKE™</span> <span data-i18n="hero.soon">(soon)</span></li>
+              <li>LEGO® SPIKE™</li>
+              <li>LEGO® BOOST / Powered Up</li>
+              <li>LEGO® Education WeDo 2.0</li>
             </ul>
           </div>
           <div class="cta">
@@ -64,7 +22,7 @@
           <p class="small" data-i18n="hero.note">Free and open source (MIT). The simulator works in any browser, even on iPhone.</p>
         </div>
         <figure class="shot hero-shot">
-          <img src="img/drive.png" alt="Zibrick: joystick and the simulator field" data-i18n-alt="shot.drive" width="1038" height="651" />
+          <img src="/img/drive.png" alt="Zibrick: joystick and the simulator field" data-i18n-alt="shot.drive" width="1038" height="651" />
         </figure>
       </div>
     </section>
@@ -111,10 +69,20 @@
             <h3>Xiaomi Mi Robot Builder</h3>
             <p data-i18n="kits.mi">Rover and the self-balancing robot over Bluetooth LE. Handy if the official app no longer runs on your phone.</p>
           </article>
-          <article class="kit muted">
-            <span class="badge" data-i18n="kits.planned">Planned</span>
+          <article class="kit">
+            <span class="badge beta" data-i18n="kits.beta">Beta</span>
             <h3>LEGO® SPIKE™ / Robot Inventor</h3>
-            <p data-i18n="kits.spike">Sensors and programs first. Want it sooner? Tell us on GitHub.</p>
+            <p data-i18n="kits.spike">Prime, Essential and Robot Inventor over Bluetooth. Sensors and battery live, block programs run on the hub. With the Pybricks firmware you can drive it live too.</p>
+          </article>
+          <article class="kit">
+            <span class="badge beta" data-i18n="kits.beta">Beta</span>
+            <h3>LEGO® BOOST / Technic Hub / City Hub</h3>
+            <p data-i18n="kits.pup">Powered Up hubs with their own firmware: live driving, motors, color and distance sensors. The Powered Up remote (88010) can drive any robot.</p>
+          </article>
+          <article class="kit">
+            <span class="badge beta" data-i18n="kits.beta">Beta</span>
+            <h3>LEGO® Education WeDo 2.0</h3>
+            <p data-i18n="kits.wedo">Motors, the motion and tilt sensors, the hub light and sound.</p>
           </article>
         </div>
         <p class="small" data-i18n="kits.betaNote">Beta: built from the published protocols, not yet tried on many real robots. If something doesn't work, the app has a packet log you can send us.</p>
@@ -138,7 +106,7 @@
           <div class="feature">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M8 10h.01M16 10h.01M8.5 15c2 2 5 2 7 0"/></svg></div>
             <h3 data-i18n="f.kids.t">For little ones</h3>
-            <p data-i18n="f.kids.p">An icon mode with big blocks for children who can't read yet.</p>
+            <p data-i18n="f.kids.p">Picture tiles in a row for children who can't read yet: no words, big buttons.</p>
           </div>
           <div class="feature">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/></svg></div>
@@ -157,8 +125,8 @@
           </div>
         </div>
         <div class="shots">
-          <figure class="shot"><img src="img/blocks.png" alt="Block programming" data-i18n-alt="shot.blocks" width="1038" height="651" loading="lazy" /></figure>
-          <figure class="shot phone"><img src="img/phone.png" alt="The app on a phone" data-i18n-alt="shot.phone" width="338" height="706" loading="lazy" /></figure>
+          <figure class="shot"><img src="/img/blocks.png" alt="Block programming" data-i18n-alt="shot.blocks" width="1038" height="651" loading="lazy" /></figure>
+          <figure class="shot phone"><img src="/img/phone.png" alt="The app on a phone" data-i18n-alt="shot.phone" width="338" height="706" loading="lazy" /></figure>
         </div>
       </div>
     </section>
@@ -182,7 +150,7 @@
           </details>
           <details>
             <summary data-i18n="q3.q">Where are my programs saved?</summary>
-            <p data-i18n="q3.a">In your browser, on your device. Nothing is sent anywhere. Use "Download" in the Programs tab to keep a copy or move it to another device.</p>
+            <p data-i18n="q3.a">In your browser, on your device. Nothing is sent anywhere. In the Programs tab you can download one program or all of them in one file, to keep a backup or move them to another device.</p>
           </details>
           <details>
             <summary data-i18n="q4.q">Is this an official LEGO or Xiaomi app?</summary>
@@ -205,26 +173,3 @@
       </div>
     </section>
   </main>
-
-  <footer>
-    <div class="wrap">
-      <p>© 2026 Evgenij Spitsyn and Zibrick contributors · <a href="https://github.com/zibrick/zibrick/blob/HEAD/LICENSE">MIT</a></p>
-      <p class="small"><button type="button" class="linkish" data-consent-open data-i18n="consent.settings">Cookie settings</button></p>
-      <p class="small" data-i18n="footer.tm">LEGO®, MINDSTORMS® and SPIKE™ are trademarks of the LEGO Group, which does not sponsor, authorize or endorse this site. Xiaomi and Mi are trademarks of Xiaomi Inc.; Zibrick is not affiliated with Xiaomi.</p>
-    </div>
-  </footer>
-
-  <div class="consent" role="region" aria-label="Cookies" hidden>
-    <div class="wrap consent-row">
-      <p data-i18n="consent.text">We'd like to use cookies to collect usage statistics with Google Analytics, so we can see which parts of the site people use. No advertising cookies.</p>
-      <div class="consent-btns">
-        <button type="button" class="btn primary" data-consent="granted" data-i18n="consent.accept">Allow</button>
-        <button type="button" class="btn" data-consent="denied" data-i18n="consent.decline">Decline</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="i18n.js"></script>
-  <script src="consent.js"></script>
-</body>
-</html>
