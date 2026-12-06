@@ -256,3 +256,19 @@ html.js .car-splash {
 .dot { width: 28px; height: 44px; padding: 0; background: transparent; border: 0; cursor: pointer; position: relative; }
 .dot::after { content: ''; position: absolute; left: 4px; right: 4px; top: 20px; height: 4px; background: var(--line-strong); }
 .dot[aria-current="true"]::after { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+/* video on the home page: our own poster until play is pressed (video.js) */
+.video { position: relative; aspect-ratio: 16 / 9; background: #0b0b11 url(img/video-poster.png) center / cover no-repeat; border: 1px solid var(--line-strong); clip-path: var(--chamfer); }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-play { position: absolute; inset: 0; width: 100%; height: 100%; display: grid; place-items: center; background: rgba(7, 7, 12, 0.25); border: 0; cursor: pointer; }
+.video-play svg { width: 96px; height: 68px; filter: drop-shadow(0 0 18px rgba(198, 255, 61, 0.45)); transition: transform 0.15s; }
+.video-play svg path { fill: rgba(7, 7, 12, 0.85); stroke: var(--accent); stroke-width: 2; }
+.video-play svg .tri { fill: var(--accent); stroke: none; }
+.video-play:hover svg, .video-play:focus-visible svg { transform: scale(1.08); }
+.video-play:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.video-note { position: absolute; right: 14px; bottom: 10px; font: 13px var(--mono); color: var(--muted); pointer-events: none; }
+.video-link { margin: 14px 0 0; font-family: var(--mono); font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .video-play svg { transition: none; } }
+
+/* the kit's brick or hub in thin lines, above its name (tools/kitart.py) */
+.kit-art { display: block; height: 96px; width: auto; max-width: 100%; margin: 0 0 16px; color: var(--accent); overflow: visible; }

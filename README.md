@@ -1,6 +1,6 @@
 # zibrick.com
 
-The project site of [Zibrick](https://github.com/zibrick/zibrick), the browser app for driving and programming
+The project site of [ZiBrick](https://github.com/zibrick/zibrick), the browser app for driving and programming
 LEGO® robot kits (MINDSTORMS®, SPIKE™, BOOST, WeDo) and Xiaomi Mi Robot Builder. The app itself is at [zibrick.app](https://zibrick.app).
 
 A static site in English and Russian, built by one Python script (standard library only):
@@ -23,7 +23,7 @@ English pages are at `/`, Russian at `/ru/`. The build also writes the RSS feeds
 
 ```markdown
 ---
-title: Zibrick 1.2: …
+title: ZiBrick 1.2: …
 description: One or two sentences for search results and the feed.
 version: 1.2.0        # optional: links the release on GitHub
 draft: true           # optional: not published until removed

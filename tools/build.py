@@ -22,6 +22,7 @@ Preview: cd _site && python3 -m http.server 8000
 """
 import html
 import json
+import kitart  # tools/kitart.py: the kit drawings on the home page
 import re
 import shutil
 import sys
@@ -34,24 +35,25 @@ OUT = ROOT / '_site'
 SITE = 'https://zibrick.com'
 APP = 'https://zibrick.app'
 REPO = 'https://github.com/zibrick/zibrick'
-STATIC = ['style.css', 'consent.js', 'lang.js', 'carousel.js', 'CNAME', 'img', 'fonts']
+VIDEO = 'ISkRExWzsrw'  # the home page video (YouTube id), also in _pages/home.html
+STATIC = ['style.css', 'consent.js', 'lang.js', 'carousel.js', 'video.js', 'CNAME', 'img', 'fonts']
 LANGS = ['en', 'ru']
 DEFAULT_IMAGE = SITE + '/img/og.png'  # link previews, 1200×630; og.ru.png for /ru/. Source: tools/og/*.html
 
 # texts of the pages the build makes itself (the home page texts are in _pages and i18n/)
 T = {
     'en': {
-        'title': 'Zibrick — drive and program robot kits from the browser',
-        'description': 'Free, open-source web app to drive and program LEGO MINDSTORMS NXT, EV3, SPIKE, BOOST, WeDo 2.0 '
-                       'and Xiaomi Mi Robot Builder from Chrome. Blocks for kids, a simulator, works offline. No install, no account.',
-        'og_description': 'LEGO MINDSTORMS NXT, EV3, SPIKE, BOOST, WeDo 2.0 and Xiaomi Mi Robot Builder in Chrome: remote control, blocks for kids, '
-                          'a simulator. Free and open source.',
+        'title': 'ZiBrick — drive and program robot kits from the browser',
+        'description': 'Free, open-source web app to drive and program LEGO MINDSTORMS NXT and EV3, SPIKE, Technic, BOOST, DUPLO trains, WeDo, '
+                       'Sphero, ROBOTIS and Xiaomi Mi Robot Builder from Chrome. Blocks for kids, a simulator. No install, no account.',
+        'og_description': 'LEGO MINDSTORMS, SPIKE, Technic, BOOST, DUPLO, WeDo, Sphero, ROBOTIS and Xiaomi Mi Robot Builder in Chrome: remote control, '
+                          'blocks for kids, a simulator. Free and open source.',
         'blog': 'Blog',
-        'blog_title': 'Zibrick blog: what’s new',
+        'blog_title': 'ZiBrick blog: what’s new',
         'blog_lead': 'What’s new in each version of the app, and plans.',
-        'blog_description': 'Release notes and news of Zibrick, the free browser app for LEGO robot kits (MINDSTORMS, SPIKE, '
-                            'BOOST, WeDo) and Xiaomi Mi Robot Builder.',
-        'feed_title': 'Zibrick blog',
+        'blog_description': 'Release notes and news of ZiBrick, the free browser app for LEGO robot kits (MINDSTORMS, SPIKE, '
+                            'Technic, BOOST, DUPLO, WeDo), Sphero, ROBOTIS and Xiaomi Mi Robot Builder.',
+        'feed_title': 'ZiBrick blog',
         'rss': 'RSS feed',
         'all_posts': '← All posts',
         'release': 'Version {v} on GitHub',
@@ -63,11 +65,11 @@ T = {
     },
     'ru': {
         'blog': 'Блог',
-        'blog_title': 'Блог Zibrick: что нового',
+        'blog_title': 'Блог ZiBrick: что нового',
         'blog_lead': 'Что нового в каждой версии приложения и что в планах.',
-        'blog_description': 'Список изменений и новости Zibrick — бесплатного приложения в браузере для конструкторов LEGO (MINDSTORMS, SPIKE, '
-                            'BOOST, WeDo) и Xiaomi Mi Robot Builder.',
-        'feed_title': 'Блог Zibrick',
+        'blog_description': 'Список изменений и новости ZiBrick — бесплатного приложения в браузере для конструкторов LEGO (MINDSTORMS, SPIKE, '
+                            'Technic, BOOST, DUPLO, WeDo), Sphero, ROBOTIS и Xiaomi Mi Robot Builder.',
+        'feed_title': 'Блог ZiBrick',
         'rss': 'RSS-лента',
         'all_posts': '← Все записи',
         'release': 'Версия {v} на GitHub',
@@ -267,6 +269,7 @@ def write(rel, text):
 
 def home(lang):
     main = (ROOT / '_pages' / 'home.html').read_text(encoding='utf-8').replace('{{root}}', root(lang))
+    main = re.sub(r'<!--kitart:(\w+)-->', lambda m: kitart.svg(m.group(1)), main)  # line drawings of the kits
     main = translate(main, lang)
     title = T['en']['title'] if lang == 'en' else RU['_title']
     description = T['en']['description'] if lang == 'en' else RU['_desc']
@@ -276,7 +279,7 @@ def home(lang):
     app = {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
-        'name': 'Zibrick',
+        'name': 'ZiBrick',
         'url': APP,
         'description': description,
         'applicationCategory': 'EducationalApplication',
@@ -289,10 +292,21 @@ def home(lang):
         'codeRepository': REPO,
         'image': DEFAULT_IMAGE,
     }
-    site = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Zibrick', 'url': url(lang), 'inLanguage': lang}
+    site = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'ZiBrick', 'url': url(lang), 'inLanguage': lang}
+    video = {
+        '@context': 'https://schema.org',
+        '@type': 'VideoObject',
+        'name': 'LEGO Mindstorms NXT, Technic, DUPLO & Xiaomi Mi Robot — Free App to Control & Code from Your Phone',
+        'description': 'ZiBrick on real robots: a LEGO Technic Audi RS Q e-tron with a joystick and by voice, a DUPLO train, '
+                       'two robots from a phone and a tablet at once, a block program on a MINDSTORMS NXT and the Xiaomi Mi Robot Builder.',
+        'thumbnailUrl': [f'https://i.ytimg.com/vi/{VIDEO}/maxresdefault.jpg', f'{SITE}/img/video-poster.png'],
+        'uploadDate': '2026-12-06',
+        'contentUrl': f'https://www.youtube.com/watch?v={VIDEO}',
+        'embedUrl': f'https://www.youtube.com/embed/{VIDEO}',
+    }
     return render(lang, '', main, title=title, description=description, og_description=og_description,
                   alternates={l: '' for l in LANGS},
-                  jsonld_items=[site, app, {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': faq}])
+                  jsonld_items=[site, app, video, {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': faq}])
 
 
 def post_path(p):
@@ -360,8 +374,8 @@ def post_page(p, alternates):
         'datePublished': p['date'].isoformat(), 'dateModified': p['date'].isoformat(),
         'url': url(lang, post_path(p)), 'mainEntityOfPage': url(lang, post_path(p)),
         'inLanguage': lang, 'image': image,
-        'author': {'@type': 'Organization', 'name': 'Zibrick contributors', 'url': SITE},
-        'publisher': {'@type': 'Organization', 'name': 'Zibrick', 'url': SITE,
+        'author': {'@type': 'Organization', 'name': 'ZiBrick contributors', 'url': SITE},
+        'publisher': {'@type': 'Organization', 'name': 'ZiBrick', 'url': SITE,
                       'logo': {'@type': 'ImageObject', 'url': SITE + '/img/apple-icon-180x180.png'}},
     }
     crumbs = {
@@ -372,7 +386,7 @@ def post_page(p, alternates):
             {'@type': 'ListItem', 'position': 3, 'name': p['title'], 'item': url(lang, post_path(p))},
         ],
     }
-    return render(lang, post_path(p), main, title=f'{p["title"]} — Zibrick', description=p['description'],
+    return render(lang, post_path(p), main, title=f'{p["title"]} — ZiBrick', description=p['description'],
                   alternates=alternates, og_type='article', image=image, jsonld_items=[posting, crumbs])
 
 
@@ -419,7 +433,7 @@ def not_found():
     </section>
   </main>
 '''
-    return render('en', '404.html', main, title='Page not found — Zibrick', description='Page not found',
+    return render('en', '404.html', main, title='Page not found — ZiBrick', description='Page not found',
                   alternates={}, noindex=True)
 
 
@@ -472,7 +486,7 @@ def main():
             pages.append((by_slug[p['slug']], p['date']))
     write('404.html', not_found())
     write('sitemap.xml', sitemap(pages))
-    write('robots.txt', f'# Zibrick: all crawlers welcome.\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+    write('robots.txt', f'# ZiBrick: all crawlers welcome.\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
     print(f'built {len(posts)} posts into {OUT.relative_to(ROOT)}/' + (' (with drafts)' if drafts else ''))
 
 
