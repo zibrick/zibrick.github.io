@@ -25,6 +25,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build the site (home page and blog, English and Russian)
         run: python3 tools/build.py
+      # the attempt number in the name: "Re-run" uploads again in the same run, and two
+      # artifacts with one name make deploy-pages fail
       - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-${{ github.run_attempt }}
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

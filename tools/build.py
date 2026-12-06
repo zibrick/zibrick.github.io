@@ -318,7 +318,8 @@ def blog_index(lang, posts):
     items = []
     for p in posts:
         items.append(
-            f'<li class="post-item"><time datetime="{p["date"]}">{t["date"](p["date"])}</time>'
+            # no visible dates (decision 2026-12-07): the version says more; dates stay in JSON-LD, RSS and the sitemap
+            f'<li class="post-item">'
             f'<h2><a href="{root(lang)}{post_path(p)}">{esc(p["title"])}</a></h2>'
             f'<p>{esc(p["description"])}</p></li>')
     main = f'''  <main class="blog">
@@ -357,7 +358,7 @@ def post_page(p, alternates):
       <div class="wrap narrow">
         <p class="small"><a href="{root(lang)}blog/">{esc(t["all_posts"])}</a></p>
         <h1>{esc(p["title"])}</h1>
-        <p class="post-meta"><time datetime="{p["date"]}">{t["date"](p["date"])}</time></p>
+        {f'<p class="post-meta">v{esc(p["version"])}</p>' if p.get("version") else ''}
         {other_link}
         <div class="prose">
 {p["html"]}
