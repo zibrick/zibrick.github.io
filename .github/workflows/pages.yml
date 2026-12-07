@@ -35,3 +35,13 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # tell Bing, Yandex and other IndexNow engines that pages changed; a failure here
+  # doesn't fail the deploy
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build.py && python3 tools/indexnow.py

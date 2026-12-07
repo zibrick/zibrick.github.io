@@ -1,0 +1,46 @@
+---
+name: LEGO® MINDSTORMS® EV3
+title: LEGO MINDSTORMS EV3 app for Android and PC — free, in the browser
+description: Drive and program a LEGO MINDSTORMS EV3 (31313, 45544) from Chrome over Bluetooth or USB. Blocks, sensors detected automatically, sound, files. A replacement for the retired EV3 apps.
+h1: LEGO MINDSTORMS EV3 app in the browser
+sim: ev3
+art: ev3
+status: beta
+---
+LEGO retired MINDSTORMS in 2022, and the EV3 apps no longer install on many new phones and computers. ZiBrick runs in Chrome and talks to the EV3 brick directly, with the stock firmware.
+
+## What works
+
+- Driving with a joystick, keyboard, gamepad or phone tilt; cars and tanks.
+- Block programs and picture tiles; programs run in the browser.
+- Four motors with rotation sensors: turn by degrees, drive a set distance.
+- Sensors are detected automatically: touch, color, ultrasonic, gyro, infrared. Charts and CSV.
+- Sound, files and programs on the brick, renaming the brick.
+
+## How to connect
+
+1. On the EV3 open the settings tab (the wrench) → Bluetooth: tick *Visibility* and *Bluetooth*, leave *iPhone/iPad/iPod* unticked.
+2. Pair the EV3 in the system Bluetooth settings (PIN `1234`, confirm with the centre button).
+3. Open [zibrick.app](https://zibrick.app), choose EV3, press **Connect → Bluetooth / serial port** and pick the brick.
+
+From a computer the USB cable works too: plug it into the port marked PC.
+
+## Browsers
+
+- **Android:** Chrome 137 or newer, over Bluetooth.
+- **Computer:** Chrome or Edge on Windows, macOS, Linux, ChromeOS (Bluetooth or USB).
+- **iPhone / iPad:** iOS can't reach the EV3. The simulator works.
+
+## FAQ
+
+### Does it work with the Home (31313) and Education (45544) sets?
+
+Yes, the brick is the same.
+
+### Do I need ev3dev or another firmware?
+
+No, the stock LEGO firmware.
+
+### What does "beta" mean?
+
+The driver follows LEGO's published communication protocol, but few real robots have tried it yet. If something doesn't work, the packet log from the Brick tab helps fix it.

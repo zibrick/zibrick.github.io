@@ -1,0 +1,39 @@
+---
+name: LEGO® SPIKE™ Prime / Essential / Robot Inventor
+title: LEGO SPIKE Prime, Essential and Robot Inventor app in the browser — free
+description: Program a LEGO SPIKE Prime (45678), SPIKE Essential (45345) or Robot Inventor (51515) hub with blocks from Chrome, see sensors live. With Pybricks, drive it live. Opens LEGO .llsp3 files.
+h1: LEGO SPIKE and Robot Inventor in the browser
+sim: spike
+art: spike
+status: beta
+---
+ZiBrick connects to the SPIKE hub over Bluetooth with the stock LEGO firmware. Robot Inventor (51515) uses the same hub. The app turns block programs into MicroPython and runs them on the hub.
+
+## What works
+
+- Block programs and picture tiles that run on the hub itself.
+- Sensors and battery live: color, distance, force, the hub's tilt.
+- Programs from the LEGO apps (`.llsp3`, `.llsp`, `.lms`) open and convert into ZiBrick blocks; export back to `.llsp3`.
+- With the free Pybricks firmware: live driving with a joystick, keyboard or gamepad, like other kits.
+
+## How to connect
+
+1. Switch the hub on with the centre button, then press the Bluetooth button: the light blinks.
+2. Turn on Bluetooth. No pairing in the system settings.
+3. Open [zibrick.app](https://zibrick.app), choose SPIKE Prime / Robot Inventor or SPIKE Essential, press **Connect → Bluetooth LE** and pick the hub.
+
+## Browsers
+
+- **Android:** Chrome.
+- **Computer:** Chrome or Edge.
+- **iPhone / iPad:** the free Bluefy browser.
+
+## FAQ
+
+### Why no joystick with the stock firmware?
+
+The LEGO protocol for the SPIKE hub has no live motor commands, only programs. Install Pybricks (code.pybricks.com) to drive it live.
+
+### Do my SPIKE App projects open?
+
+Word-block projects open with **Open** on the Programs tab. Blocks without a counterpart are marked; Python projects don't convert yet.

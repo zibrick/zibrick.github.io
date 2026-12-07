@@ -357,20 +357,34 @@ def robotis():
 
 
 def buwizz():
-    """BuWizz 3.0 Pro (as in its product photos): a box like a battery box, studs on top, a frame of
-    round holes on the long side, the four Powered Up ports on the end."""
+    """BuWizz 3.0 Pro (as in its product photos): a tall dark brick standing up, the studded face to the
+    front: four Powered Up ports in the corners, two columns of studs, USB-C with the button in the
+    middle, the logo marks between, a coloured side panel."""
     a = Art()
-    w, h, d = 100, 34, 52
-    a.block(0, 0, w, h, d, r=4)
-    for t in (13, 26, 39):                  # studs
-        for u in (12, 28, 44, 60, 76, 92):
-            stud(a, 0, 0, d, u - 2, t)
-    for row in (11, 23):                    # round holes along the front
-        for i in range(8):
-            a.circle(10 + i * 11.4, row, 3.2)
-    for v in (8, 20):                       # Powered Up ports on the end
-        for k in (6, 26):
-            a.poly([a.side(0, 0, w, k, v), a.side(0, 0, w, k + 14, v), a.side(0, 0, w, k + 14, v + 7), a.side(0, 0, w, k, v + 7)])
+    w, h, d = 46, 112, 22
+    a.block(0, 0, w, h, d, r=3)
+    xs = (7.5, 17.8, 28.2, 38.5)
+    for y in (4, 96):                        # the Powered Up ports, two at each end
+        for x in (3, 25):
+            a.rect(x, y, 18, 12, 1.5)
+            a.rect(x + 3, y + 3, 12, 6, 1)
+    def studs(y, cols):
+        for c in cols:
+            a.circle(xs[c], y, 3.8)
+            a.circle(xs[c], y, 2.2)
+    for y in (24, 35, 79, 90):               # studs along both edges
+        studs(y, (0, 3))
+    for y in (46, 68):                       # full rows of four
+        studs(y, (0, 1, 2, 3))
+    studs(57, (0,))
+    a.rect(13, 54, 18, 6, 3)                 # USB-C
+    a.circle(38.5, 57, 2.4)                  # the button
+    for y in (35, 79):                       # logo marks between the studs
+        a.line(15, y - 2, 31, y - 2)
+        a.line(23, y - 2, 23, y + 3)
+        a.line(17, y + 3, 29, y + 3)
+    for v in (6, h - 6):                     # the side panel
+        a.line(*a.side(0, 0, w, 3, v), *a.side(0, 0, w, d - 3, v))
     return a
 
 

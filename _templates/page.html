@@ -17,8 +17,10 @@
   <meta property="og:title" content="{{title}}" />
   <meta property="og:description" content="{{og_description}}" />
   <meta property="og:image" content="{{image}}" />
+{{image_size}}  <meta property="og:locale:alternate" content="{{og_locale_alt}}" />
   <meta name="twitter:card" content="summary_large_image" />
-{{robots}}  <link rel="stylesheet" href="/style.css" />
+{{robots}}  <link rel="preload" href="/fonts/tektur-{{font_subset}}-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/style.css" />
 {{jsonld}}  <!-- analytics: Google Tag Manager (the app has its own container).
        Consent Mode v2: analytics is denied until the visitor allows it in the cookie banner,
        ad storage is always denied. The choice is kept in localStorage (consent.js). -->
@@ -59,7 +61,7 @@
 
   <div class="consent" role="region" aria-label="Cookies" hidden>
     <div class="wrap consent-row">
-      <p data-i18n="consent.text">We'd like to use cookies to collect usage statistics with Google Analytics, so we can see which parts of the site people use. No advertising cookies.</p>
+      <p data-i18n="consent.text">Cookies are used for visit statistics with Google Analytics: they show which parts of the site people use. No advertising cookies.</p>
       <div class="consent-btns">
         <button type="button" class="btn primary" data-consent="granted" data-i18n="consent.accept">Allow</button>
         <button type="button" class="btn" data-consent="denied" data-i18n="consent.decline">Decline</button>

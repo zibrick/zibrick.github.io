@@ -7,12 +7,14 @@ Python 3 standard library only, so it runs the same locally and in GitHub Action
   _pages/home.html       the home page content (English, with data-i18n keys)
   i18n/ru.json           Russian texts for those keys
   _posts/*.md            blog posts: YYYY-MM-DD-slug.en.md and YYYY-MM-DD-slug.ru.md
+  _kits/*.md             a page per kit: slug.en.md and slug.ru.md (what works, how to connect, FAQ)
 
 Writes:
   index.html, ru/index.html                       home page
   blog/index.html, ru/blog/index.html             list of posts
   blog/<slug>/index.html, ru/blog/<slug>/...      posts
   blog/feed.xml, ru/blog/feed.xml                 RSS 2.0
+  kits/index.html, kits/<slug>/index.html, ru/…   kit pages
   sitemap.xml (with hreflang alternates), robots.txt, 404.html
 and copies the static files.
 
@@ -20,6 +22,7 @@ and copies the static files.
   python3 tools/build.py --drafts   also posts with "draft: true"
 Preview: cd _site && python3 -m http.server 8000
 """
+import hashlib
 import html
 import json
 import kitart  # tools/kitart.py: the kit drawings on the home page
@@ -33,8 +36,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / '_site'
 SITE = 'https://zibrick.com'
+# IndexNow (Bing, Yandex and others): the key is public, the file {key}.txt proves the site is ours
+INDEXNOW_KEY = '333b460f668dd4f3d6422613c3a2c9e5'
 APP = 'https://zibrick.app'
 REPO = 'https://github.com/zibrick/zibrick'
+YOUTUBE = 'https://www.youtube.com/@zibrickapp'
 VIDEO = 'ISkRExWzsrw'  # the home page video (YouTube id), also in _pages/home.html
 STATIC = ['style.css', 'consent.js', 'lang.js', 'carousel.js', 'video.js', 'CNAME', 'img', 'fonts']
 LANGS = ['en', 'ru']
@@ -43,7 +49,7 @@ DEFAULT_IMAGE = SITE + '/img/og.png'  # link previews, 1200×630; og.ru.png for 
 # texts of the pages the build makes itself (the home page texts are in _pages and i18n/)
 T = {
     'en': {
-        'title': 'ZiBrick — drive and program robot kits from the browser',
+        'title': 'ZiBrick — LEGO MINDSTORMS, SPIKE and Technic app in the browser',
         'description': 'Free, open-source web app to drive and program LEGO MINDSTORMS NXT and EV3, SPIKE, Technic, BOOST, DUPLO trains, WeDo, '
                        'Sphero, ROBOTIS, BuWizz and Xiaomi Mi Robot Builder from Chrome. Blocks for kids, a simulator. No install, no account.',
         'og_description': 'LEGO MINDSTORMS, SPIKE, Technic, BOOST, DUPLO, WeDo, Sphero, ROBOTIS, BuWizz and Xiaomi Mi Robot Builder in Chrome: remote control, '
@@ -60,6 +66,18 @@ T = {
         'open_app': 'Open the app',
         'other_lang': 'Читать по-русски',
         'home': 'Home',
+        'kits': 'Kits',
+        'kits_title': 'Supported robot kits — ZiBrick',
+        'kits_h1': 'Supported kits',
+        'kits_lead': 'What works with each kit and how to connect it.',
+        'kits_description': 'LEGO MINDSTORMS NXT and EV3, SPIKE, BOOST, Technic, WeDo, DUPLO trains, Xiaomi Mi Robot Builder, Sphero, ROBOTIS and BuWizz '
+                            'in the free ZiBrick browser app: what works and how to connect each kit.',
+        'try_sim': 'Try in the simulator',
+        'ok': 'Supported',
+        'beta': 'Beta',
+        'beta_note': 'Beta: built from published protocols. If something doesn\u2019t work, post the packet log from the Brick tab in the discussions.',
+        'more': 'More',
+        'other_kits': 'Other kits',
         'date': lambda d: f'{d:%B} {d.day}, {d.year}',
         'locale': 'en_US',
     },
@@ -76,6 +94,18 @@ T = {
         'open_app': 'Открыть приложение',
         'other_lang': 'Read in English',
         'home': 'Главная',
+        'kits': 'Наборы',
+        'kits_title': 'Поддерживаемые наборы роботов — ZiBrick',
+        'kits_h1': 'Поддерживаемые наборы',
+        'kits_lead': 'Что работает с каждым набором и как его подключить.',
+        'kits_description': 'LEGO MINDSTORMS NXT и EV3, SPIKE, BOOST, Technic, WeDo, поезда DUPLO, Xiaomi Mi Robot Builder, Sphero, ROBOTIS и BuWizz '
+                            'в бесплатном приложении ZiBrick в браузере: что работает и как подключить каждый набор.',
+        'try_sim': 'Попробовать в симуляторе',
+        'ok': 'Поддерживается',
+        'beta': 'Бета',
+        'beta_note': 'Бета: сделано по опубликованным протоколам. Если что-то не работает, выложите журнал пакетов с вкладки «Брик» в обсуждениях.',
+        'more': 'Подробнее',
+        'other_kits': 'Другие наборы',
         'date': lambda d: f'{d.day} {RU_MONTHS[d.month - 1]} {d.year}',
         'locale': 'ru_RU',
     },
@@ -84,6 +114,8 @@ RU_MONTHS = ['января', 'февраля', 'марта', 'апреля', 'м
              'ноября', 'декабря']
 
 esc = html.escape
+# changes when any of the static scripts or the stylesheet changes: browsers don't keep a stale copy
+ASSET_V = hashlib.sha1(b''.join((ROOT / n).read_bytes() for n in ('style.css', 'consent.js', 'lang.js', 'carousel.js', 'video.js'))).hexdigest()[:8]
 
 
 def root(lang):
@@ -250,6 +282,10 @@ def render(lang, path, main, *, title, description, og_description=None, alterna
         'og_type': og_type,
         'og_locale': T[lang]['locale'],
         'image': image or (SITE + '/img/og.ru.png' if lang == 'ru' else DEFAULT_IMAGE),
+        # the default cards are 1200×630; a post's own picture may be any size
+        'image_size': '' if image else '  <meta property="og:image:width" content="1200" />\n  <meta property="og:image:height" content="630" />\n',
+        'og_locale_alt': T['ru' if lang == 'en' else 'en']['locale'],
+        'font_subset': 'cyrillic' if lang == 'ru' else 'latin',
         'robots': '  <meta name="robots" content="noindex" />\n' if noindex else '',
         'jsonld': jsonld(*jsonld_items),
         'alt_url': alt_url,
@@ -258,6 +294,7 @@ def render(lang, path, main, *, title, description, og_description=None, alterna
         'main': main,
     }
     page = re.sub(r'\{\{(\w+)\}\}', lambda m: values[m.group(1)], TEMPLATE)
+    page = re.sub(r'(/(?:style\.css|consent\.js|lang\.js|carousel\.js|video\.js))"', lambda m: f'{m.group(1)}?v={ASSET_V}"', page)
     return translate(page, lang)
 
 
@@ -291,8 +328,13 @@ def home(lang):
         'license': 'https://opensource.org/licenses/MIT',
         'codeRepository': REPO,
         'image': DEFAULT_IMAGE,
+        'screenshot': [f'{SITE}/img/{n}.png' for n in ('drive', 'car', 'blocks', 'tiles', 'sensors')],
+        'publisher': {'@id': SITE + '/#org'},
     }
-    site = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'ZiBrick', 'url': url(lang), 'inLanguage': lang}
+    org = {'@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#org', 'name': 'ZiBrick', 'url': SITE,
+           'logo': SITE + '/img/apple-icon-180x180.png', 'sameAs': ['https://github.com/zibrick', YOUTUBE]}
+    site = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'ZiBrick', 'url': url(lang), 'inLanguage': lang,
+            'publisher': {'@id': SITE + '/#org'}}
     video = {
         '@context': 'https://schema.org',
         '@type': 'VideoObject',
@@ -306,7 +348,7 @@ def home(lang):
     }
     return render(lang, '', main, title=title, description=description, og_description=og_description,
                   alternates={l: '' for l in LANGS},
-                  jsonld_items=[site, app, video, {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': faq}])
+                  jsonld_items=[org, site, app, video, {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': faq}])
 
 
 def post_path(p):
@@ -391,6 +433,144 @@ def post_page(p, alternates):
                   alternates=alternates, og_type='article', image=image, jsonld_items=[posting, crumbs])
 
 
+# ---- kit pages ----
+
+KIT_ORDER = ['lego-mindstorms-nxt', 'lego-mindstorms-ev3', 'lego-spike', 'lego-boost-technic-hub', 'lego-technic-move-hub',
+             'lego-wedo', 'lego-duplo-train', 'xiaomi-mi-robot-builder', 'sphero', 'robotis-dream', 'buwizz']
+
+
+def front_matter(path):
+    text = path.read_text(encoding='utf-8')
+    meta, body = {}, text
+    if text.startswith('---\n'):
+        head, body = text[4:].split('\n---\n', 1)
+        for line in head.splitlines():
+            if ':' in line:
+                k, v = line.split(':', 1)
+                meta[k.strip()] = v.strip()
+    return meta, body
+
+
+def load_kits():
+    kits = {}
+    for path in sorted((ROOT / '_kits').glob('*.md')):
+        m = re.match(r'(.+)\.(\w\w)\.md$', path.name)
+        meta, body = front_matter(path)
+        for need in ('name', 'title', 'description', 'h1', 'sim', 'art', 'status'):
+            if need not in meta:
+                sys.exit(f'{path.name}: front matter needs "{need}"')
+        kits.setdefault(m.group(1), {})[m.group(2)] = {**meta, 'slug': m.group(1), 'lang': m.group(2), 'html': markdown(body)}
+    unknown = set(kits) - set(KIT_ORDER)
+    if unknown:
+        sys.exit(f'_kits: add {", ".join(sorted(unknown))} to KIT_ORDER')
+    return [kits[s] for s in KIT_ORDER if s in kits]
+
+
+def kit_path(slug):
+    return f'kits/{slug}/'
+
+
+def kit_faq(page_html):
+    """Questions are the h3 after the last h2 (FAQ / Вопросы), answers the paragraphs after each."""
+    tail = page_html.rsplit('<h2>', 1)[-1]
+    return [{'@type': 'Question', 'name': html.unescape(re.sub('<[^>]+>', '', q)),
+             'acceptedAnswer': {'@type': 'Answer', 'text': html.unescape(re.sub('<[^>]+>', '', a))}}
+            for q, a in re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>', tail, re.S)]
+
+
+def badge(lang, status):
+    return f'<span class="badge {"ok" if status == "ok" else "beta"}">{esc(T[lang]["ok" if status == "ok" else "beta"])}</span>'
+
+
+def crumbs_ld(lang, items):
+    return {'@context': 'https://schema.org', '@type': 'BreadcrumbList',
+            'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]}
+
+
+KIT_CARD = {'lego-mindstorms-nxt': 'kits.nxt', 'lego-mindstorms-ev3': 'kits.ev3', 'xiaomi-mi-robot-builder': 'kits.mi', 'lego-spike': 'kits.spike', 'lego-boost-technic-hub': 'kits.pup', 'lego-technic-move-hub': 'kits.move', 'lego-wedo': 'kits.wedo', 'lego-duplo-train': 'kits.duplo', 'sphero': 'kits.sphero', 'robotis-dream': 'kits.robotis', 'buwizz': 'kits.buwizz'}  # the kit's card text on the home page (data-i18n key)
+
+
+def card_text(lang, slug):
+    key = KIT_CARD[slug]
+    if lang != 'en' and key in RU:
+        return RU[key]
+    m = re.search(r'data-i18n="' + re.escape(key) + r'">(.*?)</p>', (ROOT / '_pages' / 'home.html').read_text(encoding='utf-8'), re.S)
+    return html.unescape(m.group(1).strip())
+
+
+def kits_index(lang, kits):
+    t = T[lang]
+    cards = []
+    for k in kits:
+        k = k.get(lang) or k['en']
+        cards.append(f'''<article class="kit">
+            <a class="kit-link" href="{root(lang)}{kit_path(k["slug"])}">{kitart.svg(k["art"])}</a>
+            {badge(lang, k["status"])}
+            <h2 class="h3"><a href="{root(lang)}{kit_path(k["slug"])}">{esc(k["name"])}</a></h2>
+            <p>{esc(card_text(lang, k["slug"]))}</p>
+          </article>''')
+    main = f'''  <main class="kits-page">
+    <section>
+      <div class="wrap">
+        <h1>{esc(t["kits_h1"])}</h1>
+        <p class="lead">{esc(t["kits_lead"])}</p>
+        <div class="kits">
+          {"".join(cards)}
+        </div>
+        <p class="small">{esc(t["beta_note"])}</p>
+      </div>
+    </section>
+  </main>
+'''
+    items = {'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'url': url(lang, kit_path(k[lang]['slug'] if lang in k else k['en']['slug'])),
+         'name': (k.get(lang) or k['en'])['name']} for i, k in enumerate(kits)]}
+    crumbs = crumbs_ld(lang, [(t['home'], url(lang)), (t['kits'], url(lang, 'kits/'))])
+    return render(lang, 'kits/', main, title=t['kits_title'], description=t['kits_description'],
+                  alternates={l: 'kits/' for l in LANGS}, jsonld_items=[items, crumbs])
+
+
+def kit_page(k, kits):
+    lang, t = k['lang'], T[k['lang']]
+    others = ''.join(f'<li><a href="{root(lang)}{kit_path(o[lang]["slug"])}">{esc(o[lang]["name"])}</a></li>'
+                     for o in kits if lang in o and o[lang]['slug'] != k['slug'])
+    main = f'''  <main class="kit-page">
+    <article>
+      <div class="wrap narrow">
+        <nav class="crumbs small" aria-label="Breadcrumb"><a href="{root(lang)}">{esc(t["home"])}</a> › <a href="{root(lang)}kits/">{esc(t["kits"])}</a></nav>
+        <div class="kit-head">
+          <div class="kit-head-art">{kitart.svg(k["art"])}</div>
+          <div>
+            {badge(lang, k["status"])}
+            <h1>{esc(k["h1"])}</h1>
+            <div class="cta">
+              <a class="btn primary" href="{APP}">{esc(t["open_app"])}</a>
+              <a class="btn" href="{APP}/#/drive?sim={esc(k["sim"])}">{esc(t["try_sim"])}</a>
+            </div>
+          </div>
+        </div>
+        <div class="prose">
+{k["html"]}
+        </div>
+        {f'<p class="small">{esc(t["beta_note"])}</p>' if k["status"] != "ok" else ""}
+        <div class="cta post-cta">
+          <a class="btn primary" href="{APP}">{esc(t["open_app"])}</a>
+          <a class="btn" href="{APP}/#/drive?sim={esc(k["sim"])}">{esc(t["try_sim"])}</a>
+        </div>
+        <h2>{esc(t["other_kits"])}</h2>
+        <ul class="kit-links">{others}</ul>
+      </div>
+    </article>
+  </main>
+'''
+    alternates = {l: kit_path(k['slug']) for l in LANGS if l in next(x for x in kits if (x.get(lang) or {}).get('slug') == k['slug'])}
+    crumbs = crumbs_ld(lang, [(t['home'], url(lang)), (t['kits'], url(lang, 'kits/')), (k['name'], url(lang, kit_path(k['slug'])))])
+    faq = kit_faq(k['html'])
+    ld = [crumbs] + ([{'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': faq}] if faq else [])
+    return render(lang, kit_path(k['slug']), main, title=k['title'], description=k['description'],
+                  alternates=alternates, jsonld_items=ld)
+
+
 def feed(lang, posts):
     t = T[lang]
     items = []
@@ -472,12 +652,19 @@ def main():
     by_slug = {}
     for p in posts:
         by_slug.setdefault(p['slug'], {})[p['lang']] = post_path(p)
-    pages = [({l: '' for l in LANGS}, None), ({l: 'blog/' for l in LANGS}, posts[0]['date'] if posts else None)]
+    latest = posts[0]['date'] if posts else None
+    kits = load_kits()
+    pages = [({l: '' for l in LANGS}, latest), ({l: 'blog/' for l in LANGS}, latest), ({l: 'kits/' for l in LANGS}, latest)]
+    pages += [({l: kit_path(k[l]['slug']) for l in LANGS if l in k}, latest) for k in kits]
     for lang in LANGS:
         mine = [p for p in posts if p['lang'] == lang]
         write(f'{root(lang)[1:]}index.html', home(lang))
         write(f'{root(lang)[1:]}blog/index.html', blog_index(lang, mine))
         write(f'{root(lang)[1:]}blog/feed.xml', feed(lang, mine))
+        write(f'{root(lang)[1:]}kits/index.html', kits_index(lang, kits))
+        for k in kits:
+            if lang in k:
+                write(f'{root(lang)[1:]}{kit_path(k[lang]["slug"])}index.html', kit_page(k[lang], kits))
         for p in mine:
             write(f'{root(lang)[1:]}{post_path(p)}index.html', post_page(p, by_slug[p['slug']]))
     seen = set()
@@ -487,8 +674,9 @@ def main():
             pages.append((by_slug[p['slug']], p['date']))
     write('404.html', not_found())
     write('sitemap.xml', sitemap(pages))
+    write(f'{INDEXNOW_KEY}.txt', INDEXNOW_KEY + '\n')
     write('robots.txt', f'# ZiBrick: all crawlers welcome.\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
-    print(f'built {len(posts)} posts into {OUT.relative_to(ROOT)}/' + (' (with drafts)' if drafts else ''))
+    print(f'built {len(kits)} kits, {len(posts)} posts into {OUT.relative_to(ROOT)}/' + (' (with drafts)' if drafts else ''))
 
 
 if __name__ == '__main__':
