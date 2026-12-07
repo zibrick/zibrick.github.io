@@ -356,8 +356,26 @@ def robotis():
     return a
 
 
+def buwizz():
+    """BuWizz 3.0 Pro (as in its product photos): a box like a battery box, studs on top, a frame of
+    round holes on the long side, the four Powered Up ports on the end."""
+    a = Art()
+    w, h, d = 100, 34, 52
+    a.block(0, 0, w, h, d, r=4)
+    for t in (13, 26, 39):                  # studs
+        for u in (12, 28, 44, 60, 76, 92):
+            stud(a, 0, 0, d, u - 2, t)
+    for row in (11, 23):                    # round holes along the front
+        for i in range(8):
+            a.circle(10 + i * 11.4, row, 3.2)
+    for v in (8, 20):                       # Powered Up ports on the end
+        for k in (6, 26):
+            a.poly([a.side(0, 0, w, k, v), a.side(0, 0, w, k + 14, v), a.side(0, 0, w, k + 14, v + 7), a.side(0, 0, w, k, v + 7)])
+    return a
+
+
 KITS = {'nxt': nxt, 'ev3': ev3, 'spike': spike, 'technichub': technichub, 'technicmove': technicmove,
-        'wedo2': wedo2, 'duplo': duplo, 'mirobot': mirobot, 'sphero': sphero, 'robotis': robotis}
+        'wedo2': wedo2, 'duplo': duplo, 'mirobot': mirobot, 'sphero': sphero, 'robotis': robotis, 'buwizz': buwizz}
 
 
 def svg(kit):

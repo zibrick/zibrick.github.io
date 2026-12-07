@@ -45,14 +45,14 @@ T = {
     'en': {
         'title': 'ZiBrick — drive and program robot kits from the browser',
         'description': 'Free, open-source web app to drive and program LEGO MINDSTORMS NXT and EV3, SPIKE, Technic, BOOST, DUPLO trains, WeDo, '
-                       'Sphero, ROBOTIS and Xiaomi Mi Robot Builder from Chrome. Blocks for kids, a simulator. No install, no account.',
-        'og_description': 'LEGO MINDSTORMS, SPIKE, Technic, BOOST, DUPLO, WeDo, Sphero, ROBOTIS and Xiaomi Mi Robot Builder in Chrome: remote control, '
+                       'Sphero, ROBOTIS, BuWizz and Xiaomi Mi Robot Builder from Chrome. Blocks for kids, a simulator. No install, no account.',
+        'og_description': 'LEGO MINDSTORMS, SPIKE, Technic, BOOST, DUPLO, WeDo, Sphero, ROBOTIS, BuWizz and Xiaomi Mi Robot Builder in Chrome: remote control, '
                           'blocks for kids, a simulator. Free and open source.',
         'blog': 'Blog',
         'blog_title': 'ZiBrick blog: what’s new',
         'blog_lead': 'What’s new in each version of the app, and plans.',
         'blog_description': 'Release notes and news of ZiBrick, the free browser app for LEGO robot kits (MINDSTORMS, SPIKE, '
-                            'Technic, BOOST, DUPLO, WeDo), Sphero, ROBOTIS and Xiaomi Mi Robot Builder.',
+                            'Technic, BOOST, DUPLO, WeDo), Sphero, ROBOTIS, BuWizz and Xiaomi Mi Robot Builder.',
         'feed_title': 'ZiBrick blog',
         'rss': 'RSS feed',
         'all_posts': '← All posts',
@@ -68,7 +68,7 @@ T = {
         'blog_title': 'Блог ZiBrick: что нового',
         'blog_lead': 'Что нового в каждой версии приложения и что в планах.',
         'blog_description': 'Список изменений и новости ZiBrick — бесплатного приложения в браузере для конструкторов LEGO (MINDSTORMS, SPIKE, '
-                            'Technic, BOOST, DUPLO, WeDo), Sphero, ROBOTIS и Xiaomi Mi Robot Builder.',
+                            'Technic, BOOST, DUPLO, WeDo), Sphero, ROBOTIS, BuWizz и Xiaomi Mi Robot Builder.',
         'feed_title': 'Блог ZiBrick',
         'rss': 'RSS-лента',
         'all_posts': '← Все записи',

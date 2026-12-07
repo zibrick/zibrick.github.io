@@ -12,7 +12,8 @@
   var alt = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
   if (!bot && want && want !== here && alt) {
     try { localStorage.setItem(KEY, want); } catch (e) {}
-    location.replace(alt.href);
+    var u = new URL(alt.href); // same site: stay on this host (local preview, staging)
+    location.replace(u.pathname + u.search + location.hash);
     return;
   }
   document.addEventListener('click', function (e) {

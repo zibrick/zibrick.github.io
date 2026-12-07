@@ -61,13 +61,13 @@
  "consent.settings": "Настройки cookies",
  "oss.code": "Исходный код",
  "oss.issue": "Сообщить о проблеме",
- "footer.tm": "LEGO®, MINDSTORMS®, SPIKE™, BOOST, Powered Up и WeDo — товарные знаки LEGO Group, которая не спонсирует и не поддерживает этот сайт. Xiaomi и Mi — товарные знаки Xiaomi Inc., Sphero — Sphero, Inc., ROBOTIS и DREAM — ROBOTIS Co., Ltd.; ZiBrick с этими компаниями не связан.",
+ "footer.tm": "LEGO®, MINDSTORMS®, SPIKE™, BOOST, Powered Up и WeDo — товарные знаки LEGO Group, которая не спонсирует и не поддерживает этот сайт. Xiaomi и Mi — товарные знаки Xiaomi Inc., Sphero — Sphero, Inc., ROBOTIS и DREAM — ROBOTIS Co., Ltd., BuWizz — Fortronik; ZiBrick с этими компаниями не связан.",
  "shot.drive": "Езда джойстиком по полю симулятора",
  "shot.blocks": "Программирование блоками",
  "shot.phone": "Плитки с картинками на телефоне",
  "_title": "ZiBrick — пульт и программирование роботов-конструкторов в браузере",
- "_desc": "Бесплатное веб-приложение с открытым кодом: пульт и программирование LEGO MINDSTORMS NXT и EV3, SPIKE, Technic, BOOST, поездов DUPLO, WeDo, Sphero, ROBOTIS и Xiaomi Mi Robot Builder в Chrome. Блоки и плитки для детей, симулятор. Без установки и регистрации.",
- "_ogdesc": "LEGO MINDSTORMS, SPIKE, Technic, BOOST, DUPLO, WeDo, Sphero, ROBOTIS и Xiaomi Mi Robot Builder в Chrome: пульт, блоки для детей, симулятор. Бесплатно и с открытым кодом.",
+ "_desc": "Бесплатное веб-приложение с открытым кодом: пульт и программирование LEGO MINDSTORMS NXT и EV3, SPIKE, Technic, BOOST, поездов DUPLO, WeDo, Sphero, ROBOTIS, BuWizz и Xiaomi Mi Robot Builder в Chrome. Блоки и плитки для детей, симулятор. Без установки и регистрации.",
+ "_ogdesc": "LEGO MINDSTORMS, SPIKE, Technic, BOOST, DUPLO, WeDo, Sphero, ROBOTIS, BuWizz и Xiaomi Mi Robot Builder в Chrome: пульт, блоки для детей, симулятор. Бесплатно и с открытым кодом.",
  "nav.blog": "Блог",
  "kits.pup": "Родная прошивка LEGO: управление вживую, моторы, датчик цвета и расстояния, машины Technic с рулём, гироскоп Technic Hub. Пульт Powered Up (88010), LEGO Mario и micro:bit управляют любым роботом в приложении.",
  "kits.wedo": "WeDo 2.0 по Bluetooth: моторы, датчики движения и наклона, свет и звук хаба. WeDo 1.0 на своём USB-кабеле, с компьютера: моторы, световой кубик, датчики наклона и движения.",
@@ -86,5 +86,10 @@
  "video.link": "Смотреть на YouTube",
  "kits.move": "Хаб со встроенными моторами из Porsche GT4 e-Performance (42176) и других новых машин Technic с управлением из приложения: ездит как машина, сам находит упоры руля, включает фары.",
  "kits.sphero": "Шары-роботы по Bluetooth: ездят как танк от джойстика, плиток или блоков, меняют цвет, показывают заряд.",
- "kits.robotis": "Контроллеры CM-150 и CM-151 по USB-кабелю или через модуль BT-210: два мотора-редуктора, датчики касания и расстояния. Своя программа роботу не нужна."
+ "kits.robotis": "Контроллеры CM-150 и CM-151 по USB-кабелю или через модуль BT-210: два мотора-редуктора, датчики касания и расстояния. Своя программа роботу не нужна.",
+ "kits.buwizz": "Аккумулятор и Bluetooth-контроллер, который любят строители Technic на радиоуправлении: моторы Powered Up с датчиками оборотов у BuWizz 3.0, Power Functions у 2.0. Машины с рулём, танки, свой пульт.",
+ "f.remote.t": "Свой пульт",
+ "f.remote.p": "Ползунки, кнопки и переключатели для любых моторов своей модели, на нескольких хабах сразу: кран, экскаватор, поезд с двумя хабами. Клавиши и геймпад тоже.",
+ "f.chart.t": "Графики датчиков",
+ "f.chart.p": "Каждый датчик на графике за последние две минуты, с паузой и файлом CSV для таблицы."
 }
