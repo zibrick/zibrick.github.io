@@ -289,3 +289,4 @@ html.js .car-splash {
 .kit-page > article h2:not(.prose h2) { font-size: 22px; margin: 48px 0 12px; text-transform: none; }
 .kit-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
 @media (max-width: 600px) { .kit-head { grid-template-columns: 1fr; } .kit-head-art { max-width: 160px; } }
+.steps + .start-cta { margin: -16px 0 48px; }

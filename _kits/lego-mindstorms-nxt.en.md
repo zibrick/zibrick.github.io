@@ -16,6 +16,7 @@ LEGO no longer updates the NXT software, and the NXT apps for phones are gone fr
 - All NXT sensors: touch, light, sound, ultrasonic, color (NXT 2.0), plus charts and CSV export.
 - Motors with rotation sensors: turn by degrees, drive a set distance.
 - Sound: tones, piano, melodies, sound files on the brick.
+- A block program can be saved to the NXT and started from the brick itself, without a phone (beta).
 - Files and programs on the brick, messages between the brick and the phone.
 - leJOS firmware via the MINDdroid connector.
 
@@ -42,6 +43,10 @@ No. The stock LEGO firmware works. leJOS works too.
 ### Does it work with the NXT 2.0 (8547) and the Education set (9797)?
 
 Yes, it's the same brick. The color sensor of the NXT 2.0 is supported.
+
+### Can the robot run without the phone?
+
+Yes: "Save to the brick" on the Programs tab uploads the program to the NXT. Start it on the brick: My Files → Software files → program name → Run.
 
 ### Can I try it without the robot?
 
