@@ -1,7 +1,7 @@
 ---
 name: LEGO® MINDSTORMS® EV3
 title: LEGO MINDSTORMS EV3 app for Android and PC — free, in the browser
-description: Drive and program a LEGO MINDSTORMS EV3 (31313, 45544) from Chrome over Bluetooth or USB. Blocks, sensors detected automatically, sound, files. A replacement for the retired EV3 apps.
+description: Drive and program a LEGO MINDSTORMS EV3 (31313, 45544) from Chrome over Bluetooth or USB. Blocks, programs on the brick, sensors detected automatically, sound, files. A replacement for the retired EV3 apps.
 h1: LEGO MINDSTORMS EV3 app in the browser
 sim: ev3
 art: ev3
@@ -12,7 +12,7 @@ LEGO retired MINDSTORMS in 2022, and the EV3 apps no longer install on many new 
 ## What works
 
 - Driving with a joystick, keyboard, gamepad or phone tilt; cars and tanks.
-- Block programs and picture tiles; programs run in the browser.
+- Block programs and picture tiles; programs run in the browser or are saved to the brick and run without a phone.
 - Four motors with rotation sensors: turn by degrees, drive a set distance.
 - Sensors are detected automatically: touch, color, ultrasonic, gyro, infrared. Charts and CSV.
 - Sound, files and programs on the brick, renaming the brick.
@@ -36,6 +36,10 @@ From a computer the USB cable works too: plug it into the port marked PC.
 ### Does it work with the Home (31313) and Education (45544) sets?
 
 Yes, the brick is the same.
+
+### Can the robot run without the phone?
+
+Yes: "Save to the brick" on the Programs tab uploads the program to the EV3. Start it on the brick: File Navigation → Zibrick → program name.
 
 ### Do I need ev3dev or another firmware?
 
