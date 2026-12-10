@@ -15,6 +15,7 @@ LEGO retired MINDSTORMS in 2022, and the EV3 apps no longer install on many new 
 - Block programs and picture tiles; programs run in the browser or are saved to the brick and run without a phone.
 - Four motors with rotation sensors: turn by degrees, drive a set distance.
 - Sensors are detected automatically: touch, color, ultrasonic, gyro, infrared. Charts and CSV.
+- IR beacon: a remote for driving and blocks for heading / distance to the beacon and its buttons.
 - Sound, files and programs on the brick, renaming the brick.
 
 ## How to connect
@@ -40,6 +41,10 @@ Yes, the brick is the same.
 ### Can the robot run without the phone?
 
 Yes: "Save to the brick" on the Programs tab uploads the program to the EV3. Start it on the brick: File Navigation → Zibrick → program name.
+
+### Can I drive with the IR beacon?
+
+Yes. Turn on "IR beacon as a remote" on the Drive tab: red buttons drive the left side, blue the right side, the big button stops. The IR sensor can be on any port.
 
 ### Do I need ev3dev or another firmware?
 

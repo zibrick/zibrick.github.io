@@ -14,6 +14,7 @@ The Xiaomi app for the Mi Robot Builder doesn't run on many new phones. ZiBrick 
 - The Rover and the self-balancing robot: driving with a joystick, keyboard, gamepad or phone tilt.
 - Block programs and picture tiles.
 - The controller's built-in sounds and volume.
+- Battery level and its chart.
 - Balance settings for the self-balancing build.
 
 ## How to connect
