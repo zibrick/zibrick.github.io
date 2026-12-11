@@ -388,8 +388,35 @@ def buwizz():
     return a
 
 
+
+def clementoni():
+    # the RoboMaker START control unit from above (by photos): a tall white box with notched
+    # corners and pin holes down both sides, the IR sensor's two eyes at the front, and the
+    # button panel: a column of 3 round keys (E, ST, S) and the motor keys around the power button
+    a = Art()
+    w, h = 58, 88
+    x0, y0 = -w / 2, -h / 2
+    n = 5
+    a.out.append('<path d="M{0} {1} H{2} L{3} {4} V{5} L{2} {6} H{0} L{7} {5} V{4} Z"/>'.format(
+        x0 + n, y0, -x0 - n, -x0, y0 + n, -y0 - n, -y0, x0))
+    for side in (x0 + 4.5, -x0 - 4.5):      # pin holes along the sides
+        for k in range(7):
+            a.circle(side, y0 + 14 + k * 10.5, 1.8)
+    a.circle(-5, y0 + 12, 3.4)              # the IR sensor: emitter and receiver
+    a.circle(5, y0 + 12, 3.4)
+    a.out.append(f'<path d="M-6 {y0 + 3} A6 4 0 0 0 6 {y0 + 3}" fill="none"/>')  # the mark at the front edge
+    a.rect(-19, -8, 38, 30, 2, fill=True)   # the button panel
+    a.rect(-17, -6, 10, 26, 1.5)            # E / ST / S
+    for k in range(3):
+        a.circle(-12, -1 + k * 8, 2.6)
+    a.circle(6.5, -1, 3)                    # power
+    for cx in (1.5, 11.5):                  # motor 1 / motor 2: forward, backward
+        for cy in (8, 16):
+            a.rect(cx - 3, cy - 2.6, 6, 5.2, 1)
+    return a
+
 KITS = {'nxt': nxt, 'ev3': ev3, 'spike': spike, 'technichub': technichub, 'technicmove': technicmove,
-        'wedo2': wedo2, 'duplo': duplo, 'mirobot': mirobot, 'sphero': sphero, 'robotis': robotis, 'buwizz': buwizz}
+        'wedo2': wedo2, 'duplo': duplo, 'mirobot': mirobot, 'sphero': sphero, 'robotis': robotis, 'buwizz': buwizz, 'clementoni': clementoni}
 
 
 def svg(kit):

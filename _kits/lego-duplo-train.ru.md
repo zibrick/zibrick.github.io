@@ -5,7 +5,7 @@ description: Управление поездами LEGO DUPLO с Bluetooth — �
 h1: Поезда LEGO DUPLO в браузере
 sim: duplotrain
 art: duplo
-status: beta
+status: ok
 ---
 ZiBrick управляет поездами DUPLO с Bluetooth из Chrome. Крупные кнопки и плитки-картинки подходят детям, которые ещё не читают.
 

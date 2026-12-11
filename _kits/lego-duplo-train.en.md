@@ -5,7 +5,7 @@ description: Drive the Bluetooth LEGO DUPLO Steam Train (10874), Cargo Train (10
 h1: LEGO DUPLO trains in the browser
 sim: duplotrain
 art: duplo
-status: beta
+status: ok
 ---
 ZiBrick drives the Bluetooth DUPLO trains from Chrome. Big buttons and picture tiles suit children who can't read yet.
 

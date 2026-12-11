@@ -5,7 +5,7 @@ description: Приложение Mi Robot Builder не запускается �
 h1: Xiaomi Mi Robot Builder без приложения Mi
 sim: mirobot
 art: mirobot
-status: beta
+status: ok
 ---
 Приложение Xiaomi для Mi Robot Builder не запускается на многих новых телефонах. ZiBrick подключается к контроллеру из Chrome по Bluetooth LE.
 

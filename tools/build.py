@@ -8,6 +8,7 @@ Python 3 standard library only, so it runs the same locally and in GitHub Action
   i18n/ru.json           Russian texts for those keys
   _posts/*.md            blog posts: YYYY-MM-DD-slug.en.md and YYYY-MM-DD-slug.ru.md
   _kits/*.md             a page per kit: slug.en.md and slug.ru.md (what works, how to connect, FAQ)
+  _info/*.md             plain pages such as the privacy policy: slug.en.md and slug.ru.md → /slug/
 
 Writes:
   index.html, ru/index.html                       home page
@@ -15,6 +16,7 @@ Writes:
   blog/<slug>/index.html, ru/blog/<slug>/...      posts
   blog/feed.xml, ru/blog/feed.xml                 RSS 2.0
   kits/index.html, kits/<slug>/index.html, ru/…   kit pages
+  <slug>/index.html, ru/<slug>/index.html         plain pages from _info/
   sitemap.xml (with hreflang alternates), robots.txt, 404.html
 and copies the static files.
 
@@ -51,17 +53,19 @@ T = {
     'en': {
         'title': 'ZiBrick — LEGO MINDSTORMS, SPIKE and Technic app in the browser',
         'description': 'Free, open-source web app to drive and program LEGO MINDSTORMS NXT and EV3, SPIKE, Technic, BOOST, DUPLO trains, WeDo, '
-                       'Sphero, ROBOTIS, BuWizz and Xiaomi Mi Robot Builder from Chrome. Blocks for kids, a simulator. No install, no account.',
-        'og_description': 'LEGO MINDSTORMS, SPIKE, Technic, BOOST, DUPLO, WeDo, Sphero, ROBOTIS, BuWizz and Xiaomi Mi Robot Builder in Chrome: remote control, '
+                       'Sphero, ROBOTIS, BuWizz, Clementoni and Xiaomi Mi Robot Builder from Chrome. Blocks for kids, a simulator. No install, no account.',
+        'og_description': 'LEGO MINDSTORMS, SPIKE, Technic, BOOST, DUPLO, WeDo, Sphero, ROBOTIS, BuWizz, Clementoni and Xiaomi Mi Robot Builder in Chrome: remote control, '
                           'blocks for kids, a simulator. Free and open source.',
         'blog': 'Blog',
         'blog_title': 'ZiBrick blog: what’s new',
         'blog_lead': 'What’s new in each version of the app, and plans.',
         'blog_description': 'Release notes and news of ZiBrick, the free browser app for LEGO robot kits (MINDSTORMS, SPIKE, '
-                            'Technic, BOOST, DUPLO, WeDo), Sphero, ROBOTIS, BuWizz and Xiaomi Mi Robot Builder.',
+                            'Technic, BOOST, DUPLO, WeDo), Sphero, ROBOTIS, BuWizz, Clementoni and Xiaomi Mi Robot Builder.',
         'feed_title': 'ZiBrick blog',
         'rss': 'RSS feed',
         'all_posts': '← All posts',
+        'older': 'Previous post',
+        'newer': 'Next post',
         'release': 'Version {v} on GitHub',
         'open_app': 'Open the app',
         'other_lang': 'Читать по-русски',
@@ -70,7 +74,7 @@ T = {
         'kits_title': 'Supported robot kits — ZiBrick',
         'kits_h1': 'Supported kits',
         'kits_lead': 'What works with each kit and how to connect it.',
-        'kits_description': 'LEGO MINDSTORMS NXT and EV3, SPIKE, BOOST, Technic, WeDo, DUPLO trains, Xiaomi Mi Robot Builder, Sphero, ROBOTIS and BuWizz '
+        'kits_description': 'LEGO MINDSTORMS NXT and EV3, SPIKE, BOOST, Technic, WeDo, DUPLO trains, Xiaomi Mi Robot Builder, Sphero, ROBOTIS, BuWizz and Clementoni '
                             'in the free ZiBrick browser app: what works and how to connect each kit.',
         'try_sim': 'Try in the simulator',
         'ok': 'Supported',
@@ -86,10 +90,12 @@ T = {
         'blog_title': 'Блог ZiBrick: что нового',
         'blog_lead': 'Что нового в каждой версии приложения и что в планах.',
         'blog_description': 'Список изменений и новости ZiBrick — бесплатного приложения в браузере для конструкторов LEGO (MINDSTORMS, SPIKE, '
-                            'Technic, BOOST, DUPLO, WeDo), Sphero, ROBOTIS, BuWizz и Xiaomi Mi Robot Builder.',
+                            'Technic, BOOST, DUPLO, WeDo), Sphero, ROBOTIS, BuWizz, Clementoni и Xiaomi Mi Robot Builder.',
         'feed_title': 'Блог ZiBrick',
         'rss': 'RSS-лента',
         'all_posts': '← Все записи',
+        'older': 'Предыдущая запись',
+        'newer': 'Следующая запись',
         'release': 'Версия {v} на GitHub',
         'open_app': 'Открыть приложение',
         'other_lang': 'Read in English',
@@ -98,7 +104,7 @@ T = {
         'kits_title': 'Поддерживаемые наборы роботов — ZiBrick',
         'kits_h1': 'Поддерживаемые наборы',
         'kits_lead': 'Что работает с каждым набором и как его подключить.',
-        'kits_description': 'LEGO MINDSTORMS NXT и EV3, SPIKE, BOOST, Technic, WeDo, поезда DUPLO, Xiaomi Mi Robot Builder, Sphero, ROBOTIS и BuWizz '
+        'kits_description': 'LEGO MINDSTORMS NXT и EV3, SPIKE, BOOST, Technic, WeDo, поезда DUPLO, Xiaomi Mi Robot Builder, Sphero, ROBOTIS, BuWizz и Clementoni '
                             'в бесплатном приложении ZiBrick в браузере: что работает и как подключить каждый набор.',
         'try_sim': 'Попробовать в симуляторе',
         'ok': 'Поддерживается',
@@ -139,13 +145,38 @@ def inline(text):
     return re.sub(r'\0(\d+)\0', lambda m: f'<code>{codes[int(m.group(1))]}</code>', text)
 
 
+def image_size(src):
+    """Width and height of a site image (PNG or WebP; for .webp the PNG next to it is read), or None."""
+    path = ROOT / src.lstrip('/')
+    png = path.with_suffix('.png')
+    if png.exists():
+        head = png.read_bytes()[:24]
+        return int.from_bytes(head[16:20], 'big'), int.from_bytes(head[20:24], 'big')
+    return None
+
+
+def figure(line):
+    """A paragraph that is only an image: a figure, its alt text shown as the caption below."""
+    m = re.fullmatch(r'!\[([^\]]+)\]\(([^)\s]+)\)', line.strip())
+    if not m:
+        return None
+    alt, src = m.group(1), m.group(2)
+    size = image_size(src)
+    dims = f' width="{size[0]}" height="{size[1]}"' if size else ''
+    tall = ' class="tall"' if size and size[1] > size[0] else ''
+    return (f'<figure{tall}><img src="{esc(src)}" alt="{esc(alt)}"{dims} loading="lazy" />'
+            f'<figcaption>{inline(alt)}</figcaption></figure>')
+
+
 def markdown(src):
     out, para, items, kind = [], [], [], None
     lines = src.strip('\n').split('\n')
 
     def flush():
         nonlocal para, items, kind
-        if para:
+        if len(para) == 1 and (fig := figure(para[0])):
+            out.append(fig)
+        elif para:
             out.append(f'<p>{inline(" ".join(para))}</p>')
         if items:
             out.append(f'<{kind}>' + ''.join(f'<li>{inline(i)}</li>' for i in items) + f'</{kind}>')
@@ -194,17 +225,16 @@ def read_post(path):
     m = re.match(r'(\d{4}-\d{2}-\d{2})-(.+)\.(\w\w)\.md$', path.name)
     if not m:
         sys.exit(f'{path.name}: name it YYYY-MM-DD-slug.en.md or .ru.md')
-    text = path.read_text(encoding='utf-8')
-    meta, body = {}, text
-    if text.startswith('---\n'):
-        head, body = text[4:].split('\n---\n', 1)
-        for line in head.splitlines():
-            if ':' in line:
-                k, v = line.split(':', 1)
-                meta[k.strip()] = v.strip()
+    meta, body = front_matter(path)
     for need in ('title', 'description'):
         if need not in meta:
             sys.exit(f'{path.name}: front matter needs "{need}"')
+    image = meta.get('image')
+    if not image and meta.get('version'):
+        # the release's cover (tools/covers): 1.9.0 → cover-1.9.png, 1.7.1 → cover-1.7.1.png
+        v = re.sub(r'\.0$', '', meta['version'])
+        if (ROOT / 'img' / 'blog' / f'cover-{v}.png').exists():
+            image = f'/img/blog/cover-{v}.png'
     return {
         'date': date.fromisoformat(m.group(1)),
         'slug': m.group(2),
@@ -212,7 +242,8 @@ def read_post(path):
         'title': meta['title'],
         'description': meta['description'],
         'version': meta.get('version'),
-        'image': meta.get('image'),
+        'image': image,
+        'cover': image if image and '/cover-' in image else None,
         'draft': meta.get('draft', '').lower() in ('true', 'yes'),
         'html': markdown(body),
     }
@@ -361,9 +392,11 @@ def blog_index(lang, posts):
     for p in posts:
         items.append(
             # no visible dates (decision 2026-12-07): the version says more; dates stay in JSON-LD, RSS and the sitemap
-            f'<li class="post-item">'
-            f'<h2><a href="{root(lang)}{post_path(p)}">{esc(p["title"])}</a></h2>'
-            f'<p>{esc(p["description"])}</p></li>')
+            f'<li class="post-item{" has-cover" if p.get("cover") else ""}">'
+            + (f'<a class="post-thumb" href="{root(lang)}{post_path(p)}" tabindex="-1" aria-hidden="true">'
+               f'<img src="{esc(p["cover"][:-4])}.webp" width="1200" height="630" alt="" loading="lazy"></a>' if p.get('cover') else '')
+            + f'<div><h2><a href="{root(lang)}{post_path(p)}">{esc(p["title"])}</a></h2>'
+            f'<p>{esc(p["description"])}</p></div></li>')
     main = f'''  <main class="blog">
     <section>
       <div class="wrap narrow">
@@ -386,7 +419,26 @@ def blog_index(lang, posts):
                   alternates={l: 'blog/' for l in LANGS}, jsonld_items=[blog])
 
 
-def post_page(p, alternates):
+def post_images(p):
+    """Absolute URLs of a post's pictures for search engines: the cover, then the screenshots (PNG beside the WebP)."""
+    out = [SITE + p['cover']] if p.get('cover') else []
+    for src in re.findall(r'<img src="(/img/[^"]+)"', p['html']):
+        png = re.sub(r'\.webp$', '.png', src)
+        out.append(SITE + (png if (ROOT / png.lstrip('/')).exists() else src))
+    return list(dict.fromkeys(out))
+
+
+def post_nav(lang, older, newer):
+    """Links to the neighbouring posts, so each post leads to the next one."""
+    t = T[lang]
+    cell = lambda q, key, cls: (f'<a class="{cls}" href="{root(lang)}{post_path(q)}"><span class="small">{esc(t[key])}</span>'
+                                f'{esc(q["title"])}</a>') if q else '<span></span>'
+    if not (older or newer):
+        return ''
+    return f'<nav class="post-nav">{cell(older, "older", "older")}{cell(newer, "newer", "newer")}</nav>'
+
+
+def post_page(p, alternates, older=None, newer=None):
     lang, t = p['lang'], T[p['lang']]
     extra = []
     if p['version']:
@@ -402,10 +454,12 @@ def post_page(p, alternates):
         <h1>{esc(p["title"])}</h1>
         {f'<p class="post-meta">v{esc(p["version"])}</p>' if p.get("version") else ''}
         {other_link}
+        {f'<img class="post-cover" src="{esc(p["cover"][:-4])}.webp" width="1200" height="630" alt="">' if p.get("cover") else ''}
         <div class="prose">
 {p["html"]}
         </div>
         <div class="cta post-cta">{"".join(extra)}</div>
+        {post_nav(lang, older, newer)}
       </div>
     </article>
   </main>
@@ -416,7 +470,7 @@ def post_page(p, alternates):
         'headline': p['title'], 'description': p['description'],
         'datePublished': p['date'].isoformat(), 'dateModified': p['date'].isoformat(),
         'url': url(lang, post_path(p)), 'mainEntityOfPage': url(lang, post_path(p)),
-        'inLanguage': lang, 'image': image,
+        'inLanguage': lang, 'image': post_images(p) or image,
         'author': {'@type': 'Organization', 'name': 'ZiBrick contributors', 'url': SITE},
         'publisher': {'@type': 'Organization', 'name': 'ZiBrick', 'url': SITE,
                       'logo': {'@type': 'ImageObject', 'url': SITE + '/img/apple-icon-180x180.png'}},
@@ -436,7 +490,7 @@ def post_page(p, alternates):
 # ---- kit pages ----
 
 KIT_ORDER = ['lego-mindstorms-nxt', 'lego-mindstorms-ev3', 'lego-spike', 'lego-boost-technic-hub', 'lego-technic-move-hub',
-             'lego-wedo', 'lego-duplo-train', 'xiaomi-mi-robot-builder', 'sphero', 'robotis-dream', 'buwizz']
+             'lego-wedo', 'lego-duplo-train', 'xiaomi-mi-robot-builder', 'sphero', 'robotis-dream', 'buwizz', 'clementoni']
 
 
 def front_matter(path):
@@ -447,7 +501,10 @@ def front_matter(path):
         for line in head.splitlines():
             if ':' in line:
                 k, v = line.split(':', 1)
-                meta[k.strip()] = v.strip()
+                v = v.strip()
+                if len(v) >= 2 and v[0] == v[-1] and v[0] in '"\'':
+                    v = v[1:-1]  # YAML-style quotes, needed when the value has a colon
+                meta[k.strip()] = v
     return meta, body
 
 
@@ -487,7 +544,7 @@ def crumbs_ld(lang, items):
             'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]}
 
 
-KIT_CARD = {'lego-mindstorms-nxt': 'kits.nxt', 'lego-mindstorms-ev3': 'kits.ev3', 'xiaomi-mi-robot-builder': 'kits.mi', 'lego-spike': 'kits.spike', 'lego-boost-technic-hub': 'kits.pup', 'lego-technic-move-hub': 'kits.move', 'lego-wedo': 'kits.wedo', 'lego-duplo-train': 'kits.duplo', 'sphero': 'kits.sphero', 'robotis-dream': 'kits.robotis', 'buwizz': 'kits.buwizz'}  # the kit's card text on the home page (data-i18n key)
+KIT_CARD = {'lego-mindstorms-nxt': 'kits.nxt', 'lego-mindstorms-ev3': 'kits.ev3', 'xiaomi-mi-robot-builder': 'kits.mi', 'lego-spike': 'kits.spike', 'lego-boost-technic-hub': 'kits.pup', 'lego-technic-move-hub': 'kits.move', 'lego-wedo': 'kits.wedo', 'lego-duplo-train': 'kits.duplo', 'sphero': 'kits.sphero', 'robotis-dream': 'kits.robotis', 'buwizz': 'kits.buwizz', 'clementoni': 'kits.clementoni'}  # the kit's card text on the home page (data-i18n key)
 
 
 def card_text(lang, slug):
@@ -571,6 +628,36 @@ def kit_page(k, kits):
                   alternates=alternates, jsonld_items=ld)
 
 
+def load_info():
+    """Plain pages ({slug: {lang: page}}): title, description and h1 in the front matter, Markdown below."""
+    pages = {}
+    for path in sorted((ROOT / '_info').glob('*.md')):
+        m = re.match(r'(.+)\.(\w\w)\.md$', path.name)
+        meta, body = front_matter(path)
+        for need in ('title', 'description', 'h1'):
+            if need not in meta:
+                sys.exit(f'{path.name}: front matter needs "{need}"')
+        pages.setdefault(m.group(1), {})[m.group(2)] = {**meta, 'slug': m.group(1), 'lang': m.group(2), 'html': markdown(body)}
+    return pages
+
+
+def info_page(page, langs):
+    lang = page['lang']
+    main = f'''  <main class="kit-page">
+    <article>
+      <div class="wrap narrow">
+        <h1>{esc(page["h1"])}</h1>
+        <div class="prose">
+{page["html"]}
+        </div>
+      </div>
+    </article>
+  </main>
+'''
+    return render(lang, f'{page["slug"]}/', main, title=page['title'], description=page['description'],
+                  alternates={l: f'{page["slug"]}/' for l in langs})
+
+
 def feed(lang, posts):
     t = T[lang]
     items = []
@@ -598,6 +685,20 @@ def feed(lang, posts):
 '''
 
 
+# old addresses → where that content lives now (path relative to each language's root)
+REDIRECTS = {
+    'blog/zibrick-1-0-1/': 'blog/zibrick-1-0/',  # the 1.0.1 post was merged into 1.0 (2026-12-11)
+}
+
+
+def redirect_page(lang, target):
+    to = url(lang, target)
+    return (f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8"><title>ZiBrick</title>'
+            f'<link rel="canonical" href="{to}"><meta name="robots" content="noindex">'
+            f'<meta http-equiv="refresh" content="0; url={to}"></head>'
+            f'<body><a href="{to}">{to}</a></body></html>\n')
+
+
 def not_found():
     main = '''  <main>
     <section class="not-found">
@@ -618,10 +719,12 @@ def not_found():
                   alternates={}, noindex=True)
 
 
-def sitemap(pages):
-    """pages: list of ({lang: path}, lastmod or None)"""
+def sitemap(pages, images=None):
+    """pages: list of ({lang: path}, lastmod or None); images: (lang, path) → picture URLs (Google image sitemap)"""
+    images = images or {}
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"'
+           ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     for alternates, lastmod in pages:
         for lang, path in alternates.items():
             out.append('  <url>')
@@ -631,6 +734,8 @@ def sitemap(pages):
             if len(alternates) > 1:
                 for l, p in alternates.items():
                     out.append(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{url(l, p)}" />')
+            for img in images.get((lang, path), []):
+                out.append(f'    <image:image><image:loc>{esc(img)}</image:loc></image:image>')
             out.append('  </url>')
     out.append('</urlset>')
     return '\n'.join(out) + '\n'
@@ -656,6 +761,9 @@ def main():
     kits = load_kits()
     pages = [({l: '' for l in LANGS}, latest), ({l: 'blog/' for l in LANGS}, latest), ({l: 'kits/' for l in LANGS}, latest)]
     pages += [({l: kit_path(k[l]['slug']) for l in LANGS if l in k}, latest) for k in kits]
+    info = load_info()
+    pages += [({l: f'{slug}/' for l in by_lang}, None) for slug, by_lang in info.items()]
+    images = {}  # (lang, path) → picture URLs, for the sitemap
     for lang in LANGS:
         mine = [p for p in posts if p['lang'] == lang]
         write(f'{root(lang)[1:]}index.html', home(lang))
@@ -665,15 +773,24 @@ def main():
         for k in kits:
             if lang in k:
                 write(f'{root(lang)[1:]}{kit_path(k[lang]["slug"])}index.html', kit_page(k[lang], kits))
-        for p in mine:
-            write(f'{root(lang)[1:]}{post_path(p)}index.html', post_page(p, by_slug[p['slug']]))
+        for slug, by_lang in info.items():
+            if lang in by_lang:
+                write(f'{root(lang)[1:]}{slug}/index.html', info_page(by_lang[lang], list(by_lang)))
+        for i, p in enumerate(mine):  # newest first
+            older = mine[i + 1] if i + 1 < len(mine) else None
+            newer = mine[i - 1] if i else None
+            write(f'{root(lang)[1:]}{post_path(p)}index.html', post_page(p, by_slug[p['slug']], older, newer))
+            images[(lang, post_path(p))] = post_images(p)
     seen = set()
     for p in posts:
         if p['slug'] not in seen:
             seen.add(p['slug'])
             pages.append((by_slug[p['slug']], p['date']))
+    for old_path, target in REDIRECTS.items():
+        for lang in LANGS:
+            write(f'{root(lang)[1:]}{old_path}index.html', redirect_page(lang, target))
     write('404.html', not_found())
-    write('sitemap.xml', sitemap(pages))
+    write('sitemap.xml', sitemap(pages, images))
     write(f'{INDEXNOW_KEY}.txt', INDEXNOW_KEY + '\n')
     write('robots.txt', f'# ZiBrick: all crawlers welcome.\nUser-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
     print(f'built {len(kits)} kits, {len(posts)} posts into {OUT.relative_to(ROOT)}/' + (' (with drafts)' if drafts else ''))
