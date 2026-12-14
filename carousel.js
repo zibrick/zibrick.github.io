@@ -44,7 +44,7 @@
     setTimeout(function () {
       root.classList.add('ready');
       if (!reduced && !touched) timer = setInterval(function () { if (!document.hidden) go(current + 1); }, 5000);
-    }, reduced ? 0 : Math.max(0, 1750 - (Date.now() - t0)));
+    }, reduced ? 0 : Math.max(0, 2000 - (Date.now() - t0)));
   }
   if (first.complete) ready();
   else { first.addEventListener('load', ready); first.addEventListener('error', ready); }

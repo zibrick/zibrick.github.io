@@ -1,7 +1,8 @@
 # Link preview cards (og.png, og.ru.png)
 
-`en.html` and `ru.html` are the 1200×630 cards behind `img/og.png` and `img/og.ru.png`.
-To redo them: copy both files into `_site/_og/`, serve `_site` (`python3 -m http.server 8000`),
-open `http://localhost:8000/_og/en.html` and take a 1200×630 screenshot of the top-left corner
-(Chrome DevTools: device toolbar 1200×630, "Capture screenshot"). They use `/style.css` for the
-fonts and the screenshots in `img/`.
+1200×630 cards, drawn as SVG and rendered with resvg (no browser):
+
+    python3 tools/og/og.py DIR && node tools/og/render.mjs DIR
+
+The logo comes from `webnxt/src/lib/logo.js`, the screenshot from `img/car[.ru].png`, the fonts from `fonts/`.
+`en.html` and `ru.html` are the older HTML versions of the cards (kept in sync by `webnxt/scripts/sync-logo.mjs`).

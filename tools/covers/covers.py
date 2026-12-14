@@ -26,10 +26,9 @@ FILL = kitart.FILL
 LEGO = {'red': '#ff3b5c', 'green': '#3ddc84', 'yellow': '#ffd23d', 'blue': '#3d8bff', 'white': '#e6e9ee'}
 ROBOTS = [LIME, '#29b6f6', '#ff4fd8', '#ffb300']  # the robot colors of the app (stores/fleet.js)
 
-# the app's logo: three bricks and the point of a lightning bolt (viewBox 0..100)
-LOGO = ('<rect x="26" y="13" width="10" height="6" rx="1.5"/><rect x="44" y="13" width="10" height="6" rx="1.5"/>'
-        '<rect x="20" y="19" width="46" height="13" rx="2"/><rect x="42" y="35" width="38" height="13" rx="2"/>'
-        '<rect x="22" y="51" width="38" height="13" rx="2"/><polygon points="34,67 62,67 36,90"/>')
+# the app's logo with see-through holes (webnxt/src/lib/logo.js, logoCutout({id: 'logo-cut', fill: '#c6ff3d'})):
+# a Technic brick, a shock absorber, a beam and the point of a lightning bolt (viewBox 0..100)
+LOGO = '<mask id="logo-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><g fill="#fff" color="#fff"><g class="zl-all"><g transform="translate(7,3.67)"><g class="zl-brick"><rect x="20" y="19" width="46" height="13" rx="2"/><circle cx="26.5" cy="25.5" r="3.6" style="fill:#000"/><circle cx="43" cy="25.5" r="3.6" style="fill:#000"/><circle cx="59.5" cy="25.5" r="3.6" style="fill:#000"/><rect class="zl-s1" x="26" y="13" width="10" height="6" rx="1.5"/><rect class="zl-s2" x="44" y="13" width="10" height="6" rx="1.5"/></g><g class="zl-beam"><rect x="23.83" y="48.17" width="29.5" height="13" rx="6.5"/><circle cx="30.33" cy="54.67" r="3.6" style="fill:#000"/><circle cx="46.83" cy="54.67" r="3.6" style="fill:#000"/></g><g transform="translate(30.33,54.67) rotate(-45)"><g class="zl-shock"><g style="fill:#000;stroke:#000" stroke-width="5.2" stroke-linejoin="round"><circle cx="0" cy="0" r="6.2"/><rect x="4" y="-1.5" width="15.8" height="3"/></g><g class="zl-up"><g style="fill:#000;stroke:#000" stroke-width="5.2" stroke-linejoin="round"><circle cx="41.25" cy="0" r="6.2"/><rect x="19.8" y="-4.8" width="17.45" height="9.6"/><rect x="18.6" y="-5.6" width="2.2" height="11.2"/></g></g><circle cx="0" cy="0" r="6.2"/><rect x="4" y="-1.5" width="15.8" height="3"/><g class="zl-up"><circle cx="41.25" cy="0" r="6.2"/><rect x="19.8" y="-4.8" width="17.45" height="9.6"/><rect x="18.6" y="-5.6" width="2.2" height="11.2"/><circle cx="41.25" cy="0" r="3.1" style="fill:#000"/></g><circle cx="0" cy="0" r="3.1" style="fill:#000"/></g></g><polygon class="zl-tip" points="29.33,63.67 51.83,63.67 31.33,83.67"/></g></g></g></mask><rect width="100" height="100" fill="#c6ff3d" mask="url(#logo-cut)"/>'
 
 # ---- feature icons: line drawings in a 100×100 box, stroke = the accent
 
@@ -78,6 +77,13 @@ ICONS = {
                '<path d="M16,44 L30,46 L42,52 L56,54 L68,62 L76,64"/>',
     'profiles': f'<rect x="28" y="8" width="56" height="70" rx="4" fill="{FILL}"/><rect x="14" y="22" width="56" height="70" rx="4" fill="{FILL}"/>'
                 '<circle cx="42" cy="46" r="11"/><path d="M24,82 a18,16 0 0 1 36,0"/>',
+    # a gamepad seen from above: d-pad on the left, four face buttons on the right
+    'gamepad': f'<path d="M26,30 H74 C88,30 96,42 98,60 C100,78 92,88 82,84 C76,82 72,74 66,70 H34 C28,74 24,82 18,84 C8,88 0,78 2,60 C4,42 12,30 26,30 Z" fill="{FILL}"/>'
+               '<path d="M18,52 h16 M26,44 v16"/><circle cx="74" cy="44" r="4"/><circle cx="74" cy="60" r="4"/>'
+               '<circle cx="66" cy="52" r="4"/><circle cx="82" cy="52" r="4" fill="#ff3b5c" stroke="none"/>',
+    # a motor's turning reversed: two arrows going round the opposite ways
+    'flip': '<path d="M20,40 a32,24 0 0 1 60,0"/><path d="M80,26 v14 h-14"/>'
+            '<path d="M80,62 a32,24 0 0 1 -60,0"/><path d="M20,76 v-14 h14"/>',
     'fleet': ''.join(f'<rect x="{x}" y="{y}" width="40" height="40" rx="6" fill="{FILL}" stroke="{c}"/>'
                      f'<text x="{x + 20}" y="{y + 29}" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="26" fill="{c}" stroke="none">{n}</text>'
                      for n, (x, y, c) in enumerate(((6, 6, ROBOTS[0]), (54, 6, ROBOTS[1]), (6, 54, ROBOTS[2]), (54, 54, ROBOTS[3])), 1)),
@@ -97,6 +103,7 @@ RELEASES = {
     '1.7.1': ['ev3', 'keycap'],
     '1.8':   ['ev3', 'beacon', 'battery'],
     '2.0':   ['fleet', 'clementoni', 'profiles'],
+    '2.1':   ['sphero', 'gamepad', 'flip'],
 }
 
 
@@ -146,7 +153,7 @@ def cover(version):
 <g stroke="#ffffff" stroke-opacity=".045" stroke-width="1">{grid}</g>
 <rect width="{W}" height="{H}" fill="url(#spot)"/>
 <path d="{frame}" fill="none" stroke="{LIME}" stroke-opacity=".35" stroke-width="2"/>
-<g transform="translate(60,58) scale(.62)" fill="{LIME}">{LOGO}</g>
+<g transform="translate(60,58) scale(.62)">{LOGO}</g>
 <text x="128" y="103" font-family="Tektur" font-weight="800" font-size="34" letter-spacing="3" fill="#ffffff">ZIBRICK</text>
 <text x="60" y="{372 + size * 0.1:.0f}" font-family="Tektur" font-weight="800" font-size="{size:.0f}" fill="{LIME}" filter="url(#glow)" opacity=".55">{version}</text>
 <text x="60" y="{372 + size * 0.1:.0f}" font-family="Tektur" font-weight="800" font-size="{size:.0f}" fill="{LIME}">{version}</text>
