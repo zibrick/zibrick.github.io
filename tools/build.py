@@ -44,7 +44,7 @@ APP = 'https://zibrick.app'
 REPO = 'https://github.com/zibrick/zibrick'
 YOUTUBE = 'https://www.youtube.com/@zibrickapp'
 VIDEO = 'ISkRExWzsrw'  # the home page video (YouTube id), also in _pages/home.html
-STATIC = ['style.css', 'consent.js', 'lang.js', 'carousel.js', 'video.js', 'CNAME', 'img', 'fonts']
+STATIC = ['style.css', 'consent.js', 'lang.js', 'carousel.js', 'video.js', 'intro.js', 'bots.js', 'CNAME', 'img', 'fonts']
 LANGS = ['en', 'ru']
 DEFAULT_IMAGE = SITE + '/img/og.png'  # link previews, 1200×630; og.ru.png for /ru/. Source: tools/og/*.html
 
@@ -121,7 +121,7 @@ RU_MONTHS = ['января', 'февраля', 'марта', 'апреля', 'м
 
 esc = html.escape
 # changes when any of the static scripts or the stylesheet changes: browsers don't keep a stale copy
-ASSET_V = hashlib.sha1(b''.join((ROOT / n).read_bytes() for n in ('style.css', 'consent.js', 'lang.js', 'carousel.js', 'video.js'))).hexdigest()[:8]
+ASSET_V = hashlib.sha1(b''.join((ROOT / n).read_bytes() for n in ('style.css', 'consent.js', 'lang.js', 'carousel.js', 'video.js', 'intro.js', 'bots.js'))).hexdigest()[:8]
 
 
 def root(lang):
@@ -325,7 +325,7 @@ def render(lang, path, main, *, title, description, og_description=None, alterna
         'main': main,
     }
     page = re.sub(r'\{\{(\w+)\}\}', lambda m: values[m.group(1)], TEMPLATE)
-    page = re.sub(r'(/(?:style\.css|consent\.js|lang\.js|carousel\.js|video\.js))"', lambda m: f'{m.group(1)}?v={ASSET_V}"', page)
+    page = re.sub(r'(/(?:style\.css|consent\.js|lang\.js|carousel\.js|video\.js|intro\.js|bots\.js))"', lambda m: f'{m.group(1)}?v={ASSET_V}"', page)
     return translate(page, lang)
 
 

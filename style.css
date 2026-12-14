@@ -216,14 +216,14 @@ footer p { margin: 0 0 8px; }
 /* the logo "lands" on load (header and the carousel preloader, same as the app's splash):
    it falls onto the beam, the shock absorber takes the hit and springs back with the brick,
    then the lightning strikes. Parts: zl-* classes from webnxt/src/lib/logo.js. */
-.logo-mark g, .logo-mark polygon, .splash-logo g, .splash-logo polygon { transform-box: view-box; }
+.logo-mark g, .logo-mark polygon, .splash-logo g, .splash-logo polygon, .intro-mark g, .intro-mark polygon { transform-box: view-box; }
 .zl-all { animation: zl-fall 2s cubic-bezier(0.5, 0, 0.9, 0.6) both; }
 .zl-brick { animation: zl-brick 2s both; }
 .zl-up { animation: zl-up 2s both; }
 @keyframes zl-fall { 0% { transform: translateY(-70px); opacity: 0; } 6% { opacity: 1; } 22%, 100% { transform: none; opacity: 1; } }
 @keyframes zl-brick { 0%, 22% { transform: none; } 30% { transform: translate(-2.8px, 2.8px); } 40% { transform: translate(1.1px, -1.1px); } 50% { transform: translate(-0.6px, 0.6px); } 58%, 100% { transform: none; } }
 @keyframes zl-up { 0%, 22% { transform: none; } 30% { transform: translateX(-4px); } 40% { transform: translateX(1.5px); } 50% { transform: translateX(-0.8px); } 58%, 100% { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .logo-mark *, .splash-logo * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .logo-mark *, .splash-logo *, .intro-mark * { animation: none !important; } }
 
 /* preloader in the screenshot carousel (home page, carousel.js):
    the logo lands (see above), then the screenshots fade in. Only with JS. */
@@ -301,3 +301,22 @@ html.js .car-splash {
 .post-nav .newer { text-align: right; }
 .post-nav .small { color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-size: 12px; }
 @media (max-width: 640px) { .post-nav { grid-template-columns: 1fr; } .post-nav .newer { text-align: left; } }
+
+/* home page first screen: the big logo in the middle; intro.js flies it into the header on scroll */
+.intro { min-height: calc(100svh - 61px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; position: relative; padding: 40px 0 90px; }
+.intro-mark { width: min(46vw, 40vh, 240px); height: auto; color: var(--accent); fill: var(--accent); overflow: visible; position: relative; z-index: 11; transform-origin: 0 0; animation: sp-glow 2s both; }
+.intro-name { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 6vw, 46px); letter-spacing: 0.3em; padding-left: 0.3em; color: var(--ink); opacity: 0; animation: sp-fade 0.4s 1.2s forwards; }
+.intro-down { position: absolute; bottom: 28px; left: 50%; margin-left: -22px; width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); opacity: 0; animation: sp-fade 0.4s 1.8s forwards, intro-bob 2s 2.2s ease-in-out infinite; }
+.intro-down svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; }
+.intro-down:hover { color: var(--accent); }
+/* after the fade-in (intro.js fades them out on scroll) */
+.intro-name.shown { animation: none; opacity: 1; }
+.intro-down.shown { opacity: 1; animation: intro-bob 2s ease-in-out infinite; }
+@keyframes intro-bob { 0%, 100% { transform: none; } 50% { transform: translateY(6px); } }
+/* robots driving behind the logo (bots.js) */
+.intro-bots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.intro-name, .intro-down { position: relative; z-index: 1; }
+.intro-down { position: absolute; }
+/* until the big logo arrives, the header has no logo of its own (intro.js shows it) */
+.js body:has(.intro-mark) .top .logo { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .intro-name, .intro-down { animation: none; opacity: 1; } }
