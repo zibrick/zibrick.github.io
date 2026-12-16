@@ -84,6 +84,12 @@ ICONS = {
     # a motor's turning reversed: two arrows going round the opposite ways
     'flip': '<path d="M20,40 a32,24 0 0 1 60,0"/><path d="M80,26 v14 h-14"/>'
             '<path d="M80,62 a32,24 0 0 1 -60,0"/><path d="M20,76 v-14 h14"/>',
+    # languages: a globe with meridians and parallels
+    'globe': f'<circle cx="50" cy="50" r="40" fill="{FILL}"/><ellipse cx="50" cy="50" rx="17" ry="40"/>'
+             '<path d="M10,50 h80 M16,30 h68 M16,70 h68"/>',
+    # a tile that speaks: a speaker with sound waves
+    'speaker': f'<path d="M14,38 h16 l22,-18 v60 l-22,-18 h-16 z" fill="{FILL}"/>'
+               '<path d="M64,38 a14,14 0 0 1 0,24 M72,28 a28,28 0 0 1 0,44 M80,18 a42,42 0 0 1 0,64"/>',
     'fleet': ''.join(f'<rect x="{x}" y="{y}" width="40" height="40" rx="6" fill="{FILL}" stroke="{c}"/>'
                      f'<text x="{x + 20}" y="{y + 29}" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="26" fill="{c}" stroke="none">{n}</text>'
                      for n, (x, y, c) in enumerate(((6, 6, ROBOTS[0]), (54, 6, ROBOTS[1]), (6, 54, ROBOTS[2]), (54, 54, ROBOTS[3])), 1)),
@@ -104,6 +110,7 @@ RELEASES = {
     '1.8':   ['ev3', 'beacon', 'battery'],
     '2.0':   ['fleet', 'clementoni', 'profiles'],
     '2.1':   ['sphero', 'gamepad', 'flip'],
+    '2.2':   ['tiles', 'globe', 'speaker'],
 }
 
 
