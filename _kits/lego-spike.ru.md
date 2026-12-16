@@ -19,9 +19,9 @@ ZiBrick подключается к хабу SPIKE по Bluetooth с родно�
 
 ## Как подключить
 
-1. Включите хаб центральной кнопкой, потом нажмите кнопку Bluetooth: огонёк замигает.
-2. Включите Bluetooth. Сопрягать в настройках не нужно.
-3. Откройте [zibrick.app](https://zibrick.app), выберите SPIKE Prime / Robot Inventor или SPIKE Essential, нажмите **Подключить → Bluetooth LE** и выберите хаб.
+1. Включи хаб центральной кнопкой, потом нажми кнопку Bluetooth: огонёк замигает.
+2. Включи Bluetooth. Сопрягать в настройках не нужно.
+3. Открой [zibrick.app](https://zibrick.app), выбери SPIKE Prime / Robot Inventor или SPIKE Essential, нажми **Подключить → Bluetooth LE** и выбери хаб.
 
 ## Браузеры
 
@@ -33,7 +33,7 @@ ZiBrick подключается к хабу SPIKE по Bluetooth с родно�
 
 ### Почему у SPIKE Prime с родной прошивкой нет джойстика?
 
-В протоколе LEGO для хаба Prime нет команд моторам вживую, только программы. Для езды вживую поставьте Pybricks (code.pybricks.com).
+В протоколе LEGO для хаба Prime нет команд моторам вживую, только программы. Для езды вживую поставь Pybricks (code.pybricks.com).
 
 ### Откроются мои проекты из SPIKE App?
 
