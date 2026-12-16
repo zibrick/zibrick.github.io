@@ -1,13 +1,13 @@
 ---
 name: LEGO® MINDSTORMS® NXT
-title: LEGO MINDSTORMS NXT app for Android, Windows, Mac — free, in the browser
+title: LEGO MINDSTORMS NXT app for Android, Windows, Mac: free, in the browser
 description: Drive and program a LEGO MINDSTORMS NXT (8527, 8547, 9797) from Chrome on Android or a computer, over Bluetooth or USB. Blocks, sensors, sound, files. Free, no install.
 h1: LEGO MINDSTORMS NXT app in the browser
 sim: nxt
 art: nxt
 status: ok
 ---
-LEGO no longer updates the NXT software, and the NXT apps for phones are gone from the stores. ZiBrick opens in Chrome and connects to the NXT brick directly, with the stock LEGO firmware.
+LEGO no longer updates the NXT software, and the NXT apps for phones are gone from the stores. ZiBrick opens in Chrome and connects to the NXT brick with the stock LEGO firmware.
 
 ## What works
 
@@ -16,7 +16,7 @@ LEGO no longer updates the NXT software, and the NXT apps for phones are gone fr
 - All NXT sensors: touch, light, sound, ultrasonic, color (NXT 2.0), plus charts and CSV export.
 - Motors with rotation sensors: turn by degrees, drive a set distance.
 - Sound: tones, piano, melodies, sound files on the brick.
-- A block program can be saved to the NXT and started from the brick itself, without a phone (beta).
+- You can save a block program to the NXT and start it from the brick itself, without a phone (beta).
 - Files and programs on the brick, messages between the brick and the phone.
 - leJOS firmware via the MINDdroid connector.
 
@@ -42,7 +42,7 @@ No. The stock LEGO firmware works. leJOS works too.
 
 ### Does it work with the NXT 2.0 (8547) and the Education set (9797)?
 
-Yes, it's the same brick. The color sensor of the NXT 2.0 is supported.
+Yes, it's the same brick. ZiBrick supports the NXT 2.0 color sensor.
 
 ### Can the robot run without the phone?
 

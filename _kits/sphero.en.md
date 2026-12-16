@@ -1,6 +1,6 @@
 ---
 name: Sphero Mini / BOLT / SPRK+ / 2.0
-title: Sphero Mini, BOLT, SPRK+ and Sphero 2.0 app in the browser — drive and program, free
+title: Sphero Mini, BOLT, SPRK+ and Sphero 2.0 app in the browser: drive and program, free
 description: Drive and program Sphero Mini, BOLT, SPRK+, Sphero 2.0 and SPRK robot balls from Chrome over Bluetooth: joystick, picture tiles, blocks, LED color, battery. Free, no install, no account.
 h1: Sphero Mini, BOLT, SPRK+ and Sphero 2.0 in the browser
 sim: spheroMini
@@ -25,7 +25,7 @@ ZiBrick drives the Sphero robot balls from Chrome, with the same blocks and pict
 
 **Sphero 2.0 and SPRK** (the first balls, classic Bluetooth):
 
-1. Wake the ball: take it off the charger or tap it twice. It flashes three colors; in Bluetooth it is named Sphero- and the first letters of those colors.
+1. Wake the ball: take it off the charger or tap it twice. It flashes three colors; its Bluetooth name is Sphero- plus the first letters of those colors.
 2. Pair it in the system Bluetooth settings.
 3. In [zibrick.app](https://zibrick.app) choose **Sphero 2.0 / SPRK**, press **Connect → Bluetooth / serial port** and pick it.
 
@@ -33,7 +33,7 @@ ZiBrick drives the Sphero robot balls from Chrome, with the same blocks and pict
 
 - **Android:** Chrome (Sphero 2.0: Chrome 137+).
 - **Computer:** Chrome or Edge (Sphero 2.0: version 117+).
-- **iPhone / iPad:** Mini, BOLT and SPRK+ in the free Bluefy browser. Sphero 2.0 doesn't work: iOS browsers have no Web Serial.
+- **iPhone / iPad:** Mini, BOLT and SPRK+ work in the free Bluefy browser. Sphero 2.0 doesn't work: iOS browsers have no Web Serial.
 
 ## FAQ
 

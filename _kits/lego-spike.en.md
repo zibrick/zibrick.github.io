@@ -1,6 +1,6 @@
 ---
 name: LEGO® SPIKE™ Prime / Essential / Robot Inventor
-title: LEGO SPIKE Prime, Essential and Robot Inventor app in the browser — free
+title: LEGO SPIKE Prime, Essential and Robot Inventor app in the browser, free
 description: Program a LEGO SPIKE Prime (45678), SPIKE Essential (45345) or Robot Inventor (51515) hub with blocks from Chrome, see sensors live. SPIKE Essential drives live with a joystick. Opens LEGO .llsp3 files.
 h1: LEGO SPIKE and Robot Inventor in the browser
 sim: spike
@@ -37,4 +37,4 @@ The LEGO protocol for the Prime hub has no live motor commands, only programs. I
 
 ### Do my SPIKE App projects open?
 
-Word-block projects open with **Open** on the Programs tab. Blocks without a counterpart are marked; Python projects don't convert yet.
+Word-block projects open with **Open** on the Programs tab. ZiBrick marks blocks without a counterpart; Python projects don't convert yet.

@@ -1,6 +1,6 @@
 ---
 name: LEGO® Technic Move Hub
-title: Приложение для LEGO Technic Move Hub (Porsche 42176) — бесплатно, в браузере
+title: Приложение для LEGO Technic Move Hub (Porsche 42176): бесплатно, в браузере
 description: Управление LEGO Technic Move Hub из Porsche GT4 e-Performance (42176) и других машин Technic с приложением из Chrome: руль, фары, блоки, свой пульт. Бесплатно, без установки.
 h1: LEGO Technic Move Hub в браузере
 sim: technicmove

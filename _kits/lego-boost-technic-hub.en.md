@@ -1,6 +1,6 @@
 ---
 name: LEGO® BOOST / Technic Hub / City Hub
-title: LEGO BOOST, Technic Hub and Powered Up app — free, in the browser
+title: LEGO BOOST, Technic Hub and Powered Up app: free, in the browser
 description: Drive and program LEGO BOOST (17101), Technic Hub (Control+ cars like 42160, 42099, 42109) and City Hub from Chrome. Steering cars, gyro, color and distance sensor, blocks. A replacement for the retired BOOST app.
 h1: LEGO BOOST, Technic Hub and City Hub in the browser
 sim: technichub
@@ -34,7 +34,7 @@ The LEGO BOOST app is retired, and the Control+ app only knows the official mode
 
 ### Does it work with the Audi RS Q e-tron (42160)?
 
-Yes: the Technic Hub of the 42160 has been driven with ZiBrick, steering included.
+Yes: ZiBrick has driven the Technic Hub of a 42160, steering included.
 
 ### Can I control two hubs at once?
 

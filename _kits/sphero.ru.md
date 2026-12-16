@@ -1,6 +1,6 @@
 ---
 name: Sphero Mini / BOLT / SPRK+ / 2.0
-title: Приложение для Sphero Mini, BOLT, SPRK+ и Sphero 2.0 в браузере — управление и программирование, бесплатно
+title: Приложение для Sphero Mini, BOLT, SPRK+ и Sphero 2.0 в браузере: управление и программирование, бесплатно
 description: Управление и программирование шаров-роботов Sphero Mini, BOLT, SPRK+, Sphero 2.0 и SPRK из Chrome по Bluetooth: джойстик, плитки-картинки, блоки, цвет светодиода, заряд. Бесплатно, без установки и аккаунта.
 h1: Sphero Mini, BOLT, SPRK+ и Sphero 2.0 в браузере
 sim: spheroMini
@@ -31,9 +31,9 @@ ZiBrick управляет шарами-роботами Sphero из Chrome, с 
 
 ## Браузеры
 
-- **Android:** Chrome (Sphero 2.0 — Chrome 137+).
-- **Компьютер:** Chrome или Edge (Sphero 2.0 — версия 117+).
-- **iPhone / iPad:** Mini, BOLT и SPRK+ — в бесплатном браузере Bluefy. Sphero 2.0 не подключится: в браузерах iOS нет Web Serial.
+- **Android:** Chrome (для Sphero 2.0 нужен Chrome 137+).
+- **Компьютер:** Chrome или Edge (для Sphero 2.0 нужна версия 117+).
+- **iPhone / iPad:** Mini, BOLT и SPRK+ работают в бесплатном браузере Bluefy. Sphero 2.0 не подключится: в браузерах iOS нет Web Serial.
 
 ## Вопросы
 
@@ -43,4 +43,4 @@ ZiBrick управляет шарами-роботами Sphero из Chrome, с 
 
 ### Какой у меня Sphero?
 
-Sphero 2.0 (2013) и прозрачный SPRK работают по классическому Bluetooth и видны в настройках Bluetooth системы как Sphero-XXX. SPRK+ (с плюсом), Mini и BOLT — Bluetooth LE.
+Sphero 2.0 (2013) и прозрачный SPRK работают по классическому Bluetooth и видны в настройках Bluetooth системы как Sphero-XXX. SPRK+ (с плюсом), Mini и BOLT работают по Bluetooth LE.

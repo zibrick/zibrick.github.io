@@ -1,13 +1,13 @@
 ---
 name: ROBOTIS DREAM II
-title: ROBOTIS DREAM II app (CM-150, CM-151) — drive and program in the browser
+title: ROBOTIS DREAM II app (CM-150, CM-151): drive and program in the browser
 description: Drive and program ROBOTIS DREAM II robots with the CM-150 or CM-151 controller from Chrome, over the USB cable or BT-210: geared motors, touch and distance sensors, blocks. No program on the robot needed.
 h1: ROBOTIS DREAM II in the browser
 sim: robotisDream
 art: robotis
 status: beta
 ---
-ZiBrick talks to the CM-150 and CM-151 controllers directly, so the robot needs no program of its own.
+ZiBrick controls the CM-150 and CM-151 controllers over the cable or Bluetooth, so the robot needs no program of its own.
 
 ## What works
 

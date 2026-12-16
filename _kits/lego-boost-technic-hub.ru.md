@@ -1,6 +1,6 @@
 ---
 name: LEGO® BOOST / Technic Hub / City Hub
-title: Приложение для LEGO BOOST, Technic Hub и Powered Up — бесплатно, в браузере
+title: Приложение для LEGO BOOST, Technic Hub и Powered Up: бесплатно, в браузере
 description: Управление и программирование LEGO BOOST (17101), Technic Hub (машины Control+: 42160, 42099, 42109) и City Hub из Chrome. Машины с рулём, гироскоп, датчик цвета и расстояния, блоки. Замена закрытому приложению BOOST.
 h1: LEGO BOOST, Technic Hub и City Hub в браузере
 sim: technichub
@@ -34,7 +34,7 @@ status: beta
 
 ### Работает с Audi RS Q e-tron (42160)?
 
-Да: на Technic Hub от 42160 ZiBrick ездил, включая руль.
+Да: ZiBrick управлял Technic Hub от 42160, включая руль.
 
 ### Можно управлять двумя хабами сразу?
 

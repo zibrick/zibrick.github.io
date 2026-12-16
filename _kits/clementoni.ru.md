@@ -1,6 +1,6 @@
 ---
 name: Clementoni RoboMaker / Evolution Robot / Cyber Robot
-title: Приложение для роботов Clementoni RoboMaker, Evolution Robot и Cyber Robot в браузере — бесплатно
+title: Приложение для роботов Clementoni RoboMaker, Evolution Robot и Cyber Robot: бесплатно, в браузере
 description: Управление роботами Clementoni (RoboMaker START, Evolution Robot, Cyber Robot) из Chrome по Bluetooth: джойстик, блоки и плитки для детей, звуки, глаза и подсветка. Без установки.
 h1: Роботы Clementoni в браузере
 sim: robomaker
@@ -18,7 +18,7 @@ ZiBrick подключается к роботам Clementoni из Chrome по B
 - Программы из блоков и плитки-картинки выполняются в приложении.
 - Кнопка «Действие» переключает глаза или подсветку.
 
-Evolution Robot и Cyber Robot ездят только прямо или поворачиваются на месте: плавной дуги в их протоколе нет. Датчик RoboMaker START пока не читается.
+Evolution Robot и Cyber Robot ездят только прямо или поворачиваются на месте: плавной дуги в их протоколе нет. Датчик RoboMaker START приложение пока не читает.
 
 ## Как подключить
 
@@ -40,7 +40,7 @@ RoboMaker START (19132), Evolution Robot и Cyber Robot. Протоколы др
 
 ### Нужно что-то менять в роботе?
 
-Нет, родная прошивка.
+Нет, робот работает на родной прошивке.
 
 ### Что значит «бета»?
 

@@ -1,6 +1,6 @@
 ---
 name: BuWizz 3.0 Pro / 2.0
-title: BuWizz 3.0 Pro and BuWizz 2.0 app in the browser — your own remote, free
+title: BuWizz 3.0 Pro and BuWizz 2.0 app in the browser: your own remote, free
 description: Drive LEGO Technic builds with a BuWizz 3.0 Pro or BuWizz 2.0 from Chrome: Powered Up motors with rotation sensors, Power Functions, cars with steering, your own remote with sliders and buttons, blocks.
 h1: BuWizz 3.0 Pro and 2.0 in the browser
 sim: buwizz3

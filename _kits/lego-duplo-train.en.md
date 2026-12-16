@@ -1,6 +1,6 @@
 ---
 name: LEGO® DUPLO® trains
-title: LEGO DUPLO train app (10874, 10875) — drive the train from the browser
+title: LEGO DUPLO train app (10874, 10875): drive the train from the browser
 description: Drive the Bluetooth LEGO DUPLO Steam Train (10874), Cargo Train (10875) and newer DUPLO trains from Chrome: forward and back, horn, sounds, lights, colored action bricks, picture tiles for toddlers.
 h1: LEGO DUPLO trains in the browser
 sim: duplotrain
@@ -14,7 +14,7 @@ ZiBrick drives the Bluetooth DUPLO trains from Chrome. Big buttons and picture t
 - Forward, back and stop with big buttons or a joystick; also by voice.
 - The horn and the train's other sounds, the lights.
 - The colored action bricks on the track: choose what each color does (stop, station, reverse, horn, lights).
-- Picture-tile programs for children who can't read yet.
+- Programs made of picture tiles.
 
 ## How to connect
 

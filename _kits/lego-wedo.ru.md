@@ -1,6 +1,6 @@
 ---
 name: LEGO® Education WeDo 2.0 / 1.0
-title: Приложение для LEGO WeDo 2.0 и WeDo 1.0 — бесплатно, в браузере
+title: Приложение для LEGO WeDo 2.0 и WeDo 1.0: бесплатно, в браузере
 description: Программирование LEGO Education WeDo 2.0 (45300) по Bluetooth и старого WeDo 1.0 (9580) по USB из Chrome: моторы, датчики движения и наклона, блоки и плитки-картинки для детей. Бесплатно, без установки.
 h1: LEGO WeDo 2.0 и WeDo 1.0 в браузере
 sim: wedo2

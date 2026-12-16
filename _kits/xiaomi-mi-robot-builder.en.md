@@ -1,7 +1,7 @@
 ---
 name: Xiaomi Mi Robot Builder
-title: Xiaomi Mi Robot Builder app that works on new phones — free, in the browser
-description: The Mi Robot Builder app doesn't run on new phones? Drive the Rover and the self-balancing robot from Chrome over Bluetooth, program them with blocks. Free, no install.
+title: Xiaomi Mi Robot Builder app that works on new phones: free, in the browser
+description: Drive the Xiaomi Mi Robot Builder Rover and self-balancing robot from Chrome over Bluetooth when the Mi app won't run on your new phone. Program them with blocks. Free, no install.
 h1: Xiaomi Mi Robot Builder without the Mi app
 sim: mirobot
 art: mirobot
@@ -33,7 +33,7 @@ The Xiaomi app for the Mi Robot Builder doesn't run on many new phones. ZiBrick 
 
 ### Which Xiaomi kits work?
 
-The Mi Robot Builder (the controller with the Rover and the self-balancing builds). Other Xiaomi and MITU robots use protocols that aren't published.
+The Mi Robot Builder (the controller with the Rover and the self-balancing builds). Xiaomi hasn't published the protocols of its other robots, MITU included.
 
 ### Does the robot need new firmware?
 

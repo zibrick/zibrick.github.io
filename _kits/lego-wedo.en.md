@@ -1,6 +1,6 @@
 ---
 name: LEGO® Education WeDo 2.0 / 1.0
-title: LEGO WeDo 2.0 and WeDo 1.0 app — free, in the browser
+title: LEGO WeDo 2.0 and WeDo 1.0 app: free, in the browser
 description: Program LEGO Education WeDo 2.0 (45300) over Bluetooth and the old WeDo 1.0 (9580) over USB from Chrome: motors, motion and tilt sensors, blocks and picture tiles for kids. Free, no install.
 h1: LEGO WeDo 2.0 and WeDo 1.0 in the browser
 sim: wedo2

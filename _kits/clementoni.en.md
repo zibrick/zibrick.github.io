@@ -1,6 +1,6 @@
 ---
 name: Clementoni RoboMaker / Evolution Robot / Cyber Robot
-title: App for Clementoni RoboMaker, Evolution Robot and Cyber Robot in the browser — free
+title: App for Clementoni RoboMaker, Evolution Robot and Cyber Robot: free, in the browser
 description: Drive Clementoni robots (RoboMaker START, Evolution Robot, Cyber Robot) from Chrome over Bluetooth: joystick, blocks and picture tiles for kids, sounds, eyes and lights. No install.
 h1: Clementoni robots in the browser
 sim: robomaker
@@ -18,7 +18,7 @@ ZiBrick connects to Clementoni robots from Chrome over Bluetooth LE, without the
 - Block programs and picture tiles run in the app.
 - The Action button switches the eyes or lights.
 
-Evolution Robot and Cyber Robot only drive straight or turn on the spot: their protocol has no smooth curves. The RoboMaker START sensor isn't read yet.
+Evolution Robot and Cyber Robot only drive straight or turn on the spot: their protocol has no smooth curves. The app doesn't read the RoboMaker START sensor yet.
 
 ## How to connect
 
@@ -40,8 +40,8 @@ RoboMaker START (19132), Evolution Robot and Cyber Robot. The protocols of other
 
 ### Do I need to change anything on the robot?
 
-No, its own firmware.
+No, it runs on its own firmware.
 
 ### What does "beta" mean?
 
-Clementoni doesn't publish its protocols: the drivers are written from people's readings of the official apps' traffic and have seen little use on real robots. If something doesn't work, the packet log from the Brick tab helps fix it.
+Clementoni doesn't publish its protocols: the drivers follow other people's readings of the official apps' traffic, and few real robots have tried them. If something doesn't work, the packet log from the Brick tab helps fix it.
