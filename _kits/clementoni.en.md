@@ -44,4 +44,4 @@ No, it runs on its own firmware.
 
 ### What does "beta" mean?
 
-Clementoni doesn't publish its protocols: the drivers follow other people's readings of the official apps' traffic, and few real robots have tried them. If something doesn't work, the packet log from the Brick tab helps fix it.
+Clementoni doesn't publish its protocols: the drivers follow other people's readings of the official apps' traffic, and few people have tried them on real robots. If something doesn't work, the packet log from the Brick tab helps fix it.

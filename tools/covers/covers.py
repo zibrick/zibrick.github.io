@@ -85,11 +85,24 @@ ICONS = {
     'flip': '<path d="M20,40 a32,24 0 0 1 60,0"/><path d="M80,26 v14 h-14"/>'
             '<path d="M80,62 a32,24 0 0 1 -60,0"/><path d="M20,76 v-14 h14"/>',
     # languages: a globe with meridians and parallels
+    'chip': f'<rect x="24" y="24" width="52" height="52" rx="4" fill="{FILL}"/>'
+            '<path d="M36,24 v-14 M50,24 v-14 M64,24 v-14 M36,76 v14 M50,76 v14 M64,76 v14'
+            ' M24,36 h-14 M24,50 h-14 M24,64 h-14 M76,36 h14 M76,50 h14 M76,64 h14"/>'
+            '<path d="M50,36 v24 M40,52 l10,10 l10,-10"/>',
+    'archive': f'<rect x="12" y="30" width="76" height="58" rx="4" fill="{FILL}"/><rect x="6" y="14" width="88" height="16" rx="3" fill="{FILL}"/>'
+               '<path d="M40,46 h20"/>',
     'globe': f'<circle cx="50" cy="50" r="40" fill="{FILL}"/><ellipse cx="50" cy="50" rx="17" ry="40"/>'
              '<path d="M10,50 h80 M16,30 h68 M16,70 h68"/>',
     # a tile that speaks: a speaker with sound waves
     'speaker': f'<path d="M14,38 h16 l22,-18 v60 l-22,-18 h-16 z" fill="{FILL}"/>'
                '<path d="M64,38 a14,14 0 0 1 0,24 M72,28 a28,28 0 0 1 0,44 M80,18 a42,42 0 0 1 0,64"/>',
+    # micro:bit: the board with a 5×5 LED grid and buttons A and B
+    'microbit': f'<rect x="4" y="18" width="92" height="64" rx="8" fill="{FILL}"/><circle cx="16" cy="50" r="6"/><circle cx="84" cy="50" r="6"/>'
+                + ''.join(f'<rect x="{31 + 9 * i}" y="{29 + 9 * j}" width="4" height="4" fill="{LIME}"/>' for i in range(5) for j in range(5)),
+    # a motor box (SBrick, Circuit Cubes): a flat brick with studs and four ports
+    'motorbox': f'<rect x="8" y="30" width="84" height="56" rx="4" fill="{FILL}"/>'
+                + ''.join(f'<rect x="{14 + 20 * i}" y="20" width="12" height="10" rx="2" fill="{FILL}"/>' for i in range(4))
+                + ''.join(f'<rect x="{16 + 20 * i}" y="72" width="8" height="8"/>' for i in range(4)),
     'fleet': ''.join(f'<rect x="{x}" y="{y}" width="40" height="40" rx="6" fill="{FILL}" stroke="{c}"/>'
                      f'<text x="{x + 20}" y="{y + 29}" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="26" fill="{c}" stroke="none">{n}</text>'
                      for n, (x, y, c) in enumerate(((6, 6, ROBOTS[0]), (54, 6, ROBOTS[1]), (6, 54, ROBOTS[2]), (54, 54, ROBOTS[3])), 1)),
@@ -111,6 +124,10 @@ RELEASES = {
     '2.0':   ['fleet', 'clementoni', 'profiles'],
     '2.1':   ['sphero', 'gamepad', 'flip'],
     '2.2':   ['tiles', 'globe', 'speaker'],
+    # a drawing with a caption, then a list of names instead of drawings: (name, details)
+    '2.4':   {'art': ('coral', 'LEGO Education', ['Double Motor,', 'Single Motor']),
+              'list': [('micro:bit', 'Cutebot, Maqueen, Tiny:bit'), ('SBrick, Circuit Cubes', ''),
+                       ('Sphero', 'Ollie, RVR, BB-8, BB-9E, R2-D2, R2-Q5')]},
 }
 
 
@@ -129,7 +146,30 @@ def item(name, x, y, w, h):
             f' stroke-width="{3 / k * 1.6:.2f}">{ICONS[name]}</g>')
 
 
+def names(rows, y=None):
+    """The right side as a list: a lime square, the name, the details under it."""
+    X, out = 560, []
+    steps = [112 if sub else 76 for _, sub in rows]
+    if y is None:
+        y = 315 - (sum(steps) - 40) / 2  # the list centred on the version number
+    for (name, sub), step in zip(rows, steps):
+        out.append(f'<rect x="{X}" y="{y - 22}" width="16" height="16" fill="{LIME}"/>'
+                   f'<text x="{X + 34}" y="{y - 6}" font-family="Tektur" font-weight="700" font-size="36" fill="#ffffff">{name}</text>')
+        if sub:
+            out.append(f'<text x="{X + 34}" y="{y + 34}" font-family="JetBrains Mono" font-weight="600" font-size="23" fill="{MUTED}">{sub}</text>')
+        y += step
+    return ''.join(out)
+
+
 def art(items):
+    if isinstance(items, dict):
+        if 'art' not in items:
+            return names(items['list'])
+        kit, name, subs = items['art']
+        cap = (f'<text x="860" y="140" font-family="Tektur" font-weight="700" font-size="36" fill="#ffffff">{name}</text>'
+               + ''.join(f'<text x="860" y="{184 + 32 * i}" font-family="JetBrains Mono" font-weight="600" font-size="23" fill="{MUTED}">{t}</text>'
+                         for i, t in enumerate(subs)))
+        return item(kit, 560, 60, 270, 200) + cap + names(items['list'], 330)
     """The right side: the first item big, the rest in a column (or a 2-row grid for three)."""
     X, Y, AW, AH = 560, 70, 590, 490
     out = []

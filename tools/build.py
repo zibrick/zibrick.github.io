@@ -74,7 +74,7 @@ T = {
         'kits_title': 'Supported robot kits — ZiBrick',
         'kits_h1': 'Supported kits',
         'kits_lead': 'What works with each kit and how to connect it.',
-        'kits_description': 'LEGO MINDSTORMS NXT and EV3, SPIKE, BOOST, Technic, WeDo, DUPLO trains, Xiaomi Mi Robot Builder, Sphero, ROBOTIS, BuWizz and Clementoni '
+        'kits_description': 'LEGO MINDSTORMS NXT and EV3, SPIKE, BOOST, Technic, WeDo, DUPLO trains, LEGO Education Science, Xiaomi Mi Robot Builder, Sphero, ROBOTIS, BuWizz, SBrick, Circuit Cubes, Clementoni and micro:bit cars '
                             'in the free ZiBrick browser app: what works and how to connect each kit.',
         'try_sim': 'Try in the simulator',
         'ok': 'Supported',
@@ -104,7 +104,7 @@ T = {
         'kits_title': 'Поддерживаемые наборы роботов — ZiBrick',
         'kits_h1': 'Поддерживаемые наборы',
         'kits_lead': 'Что работает с каждым набором и как его подключить.',
-        'kits_description': 'LEGO MINDSTORMS NXT и EV3, SPIKE, BOOST, Technic, WeDo, поезда DUPLO, Xiaomi Mi Robot Builder, Sphero, ROBOTIS, BuWizz и Clementoni '
+        'kits_description': 'LEGO MINDSTORMS NXT и EV3, SPIKE, BOOST, Technic, WeDo, поезда DUPLO, LEGO Education Science, Xiaomi Mi Robot Builder, Sphero, ROBOTIS, BuWizz, SBrick, Circuit Cubes, Clementoni и машинки на micro:bit '
                             'в бесплатном приложении ZiBrick в браузере: что работает и как подключить каждый набор.',
         'try_sim': 'Попробовать в симуляторе',
         'ok': 'Поддерживается',
@@ -490,7 +490,8 @@ def post_page(p, alternates, older=None, newer=None):
 # ---- kit pages ----
 
 KIT_ORDER = ['lego-mindstorms-nxt', 'lego-mindstorms-ev3', 'lego-spike', 'lego-boost-technic-hub', 'lego-technic-move-hub',
-             'lego-wedo', 'lego-duplo-train', 'xiaomi-mi-robot-builder', 'sphero', 'robotis-dream', 'buwizz', 'clementoni']
+             'lego-wedo', 'lego-duplo-train', 'xiaomi-mi-robot-builder', 'sphero', 'robotis-dream', 'buwizz', 'clementoni',
+             'lego-education-science', 'microbit-cars', 'sbrick-circuit-cubes']
 
 
 def front_matter(path):
@@ -544,7 +545,7 @@ def crumbs_ld(lang, items):
             'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]}
 
 
-KIT_CARD = {'lego-mindstorms-nxt': 'kits.nxt', 'lego-mindstorms-ev3': 'kits.ev3', 'xiaomi-mi-robot-builder': 'kits.mi', 'lego-spike': 'kits.spike', 'lego-boost-technic-hub': 'kits.pup', 'lego-technic-move-hub': 'kits.move', 'lego-wedo': 'kits.wedo', 'lego-duplo-train': 'kits.duplo', 'sphero': 'kits.sphero', 'robotis-dream': 'kits.robotis', 'buwizz': 'kits.buwizz', 'clementoni': 'kits.clementoni'}  # the kit's card text on the home page (data-i18n key)
+KIT_CARD = {'lego-mindstorms-nxt': 'kits.nxt', 'lego-mindstorms-ev3': 'kits.ev3', 'xiaomi-mi-robot-builder': 'kits.mi', 'lego-spike': 'kits.spike', 'lego-boost-technic-hub': 'kits.pup', 'lego-technic-move-hub': 'kits.move', 'lego-wedo': 'kits.wedo', 'lego-duplo-train': 'kits.duplo', 'sphero': 'kits.sphero', 'robotis-dream': 'kits.robotis', 'buwizz': 'kits.buwizz', 'clementoni': 'kits.clementoni', 'lego-education-science': 'kits.coral', 'microbit-cars': 'kits.microbitcar', 'sbrick-circuit-cubes': 'kits.sbrick'}  # the kit's card text on the home page (data-i18n key)
 
 
 def card_text(lang, slug):

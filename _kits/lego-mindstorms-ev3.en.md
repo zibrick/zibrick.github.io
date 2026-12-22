@@ -14,7 +14,7 @@ LEGO retired MINDSTORMS in 2022, and the EV3 apps no longer install on many new 
 - Driving with a joystick, keyboard, gamepad or phone tilt; cars and tanks.
 - Block programs and picture tiles; a program runs in the browser, or you save it to the brick and it runs without a phone.
 - Four motors with rotation sensors: turn by degrees, drive a set distance.
-- The app detects sensors itself: touch, color, ultrasonic, gyro, infrared. Charts and CSV.
+- The app detects sensors by itself: touch, color, ultrasonic, gyro, infrared. Charts and CSV.
 - IR beacon: a remote for driving and blocks for heading / distance to the beacon and its buttons.
 - Sound, files and programs on the brick, renaming the brick.
 
