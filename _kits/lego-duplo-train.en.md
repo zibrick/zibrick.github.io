@@ -6,6 +6,7 @@ h1: LEGO DUPLO trains in the browser
 sim: duplotrain
 art: duplo
 status: ok
+tested: DUPLO train hub: connection, driving forward and back
 ---
 ZiBrick drives the Bluetooth DUPLO trains from Chrome. Big buttons and picture tiles suit children who can't read yet.
 

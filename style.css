@@ -326,3 +326,6 @@ html.js .car-splash {
 /* until the big logo arrives, the header has no logo of its own (intro.js shows it) */
 .js body:has(.intro-mark) .top .logo { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .intro-name, .intro-down { animation: none; opacity: 1; } }
+.tested { border: 1px solid var(--line-strong, #33333f); clip-path: var(--chamfer); padding: 4px 20px 8px; margin: 24px 0; }
+.tested h2 { margin-top: 16px; font-size: 1.1em; }
+.tested li::marker { content: '✓  '; color: var(--accent); }

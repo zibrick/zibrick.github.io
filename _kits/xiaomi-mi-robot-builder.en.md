@@ -6,6 +6,7 @@ h1: Xiaomi Mi Robot Builder without the Mi app
 sim: mirobot
 art: mirobot
 status: ok
+tested: Rover on tracks: driving with the joystick | Two robots from one phone: together with one joystick and one by one
 ---
 The Xiaomi app for the Mi Robot Builder doesn't run on many new phones. ZiBrick connects to the controller from Chrome over Bluetooth LE.
 

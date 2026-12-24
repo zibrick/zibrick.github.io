@@ -6,6 +6,7 @@ h1: Приложение для LEGO MINDSTORMS NXT в браузере
 sim: nxt
 art: nxt
 status: ok
+tested: NXT Education (9797): Bluetooth и USB, моторы и датчики набора | Обновление прошивки из приложения (Linux, USB)
 ---
 LEGO больше не обновляет программы для NXT, а приложений для телефона в магазинах не осталось. ZiBrick открывается в Chrome и подключается к блоку NXT с родной прошивкой LEGO.
 

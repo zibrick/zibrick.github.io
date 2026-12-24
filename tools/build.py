@@ -82,6 +82,7 @@ T = {
         'beta_note': 'Beta: built from published protocols. If something doesn\u2019t work, post the packet log from the Brick tab in the discussions.',
         'more': 'More',
         'other_kits': 'Other kits',
+        'tested': 'Tried on real hardware',
         'date': lambda d: f'{d:%B} {d.day}, {d.year}',
         'locale': 'en_US',
     },
@@ -112,6 +113,7 @@ T = {
         'beta_note': 'Бета: сделано по опубликованным протоколам. Если что-то не работает, выложи журнал пакетов с вкладки «Брик» в обсуждениях.',
         'more': 'Подробнее',
         'other_kits': 'Другие наборы',
+        'tested': 'Проверено на железе',
         'date': lambda d: f'{d.day} {RU_MONTHS[d.month - 1]} {d.year}',
         'locale': 'ru_RU',
     },
@@ -588,6 +590,18 @@ def kits_index(lang, kits):
                   alternates={l: 'kits/' for l in LANGS}, jsonld_items=[items, crumbs])
 
 
+def tested_html(k):
+    """'tested' in the front matter: what was tried on a real kit, items split by '|'. The list goes
+    after the first section (what works), before "how to connect"."""
+    items = [i.strip() for i in k.get('tested', '').split('|') if i.strip()]
+    if not items:
+        return k['html']
+    box = (f'<section class="tested"><h2>{esc(T[k["lang"]]["tested"])}</h2><ul>'
+           + ''.join(f'<li>{esc(i)}</li>' for i in items) + '</ul></section>\n')
+    first = k['html'].find('<h2', 1)
+    return k['html'] + box if first < 0 else k['html'][:first] + box + k['html'][first:]
+
+
 def kit_page(k, kits):
     lang, t = k['lang'], T[k['lang']]
     others = ''.join(f'<li><a href="{root(lang)}{kit_path(o[lang]["slug"])}">{esc(o[lang]["name"])}</a></li>'
@@ -608,7 +622,7 @@ def kit_page(k, kits):
           </div>
         </div>
         <div class="prose">
-{k["html"]}
+{tested_html(k)}
         </div>
         {f'<p class="small">{esc(t["beta_note"])}</p>' if k["status"] != "ok" else ""}
         <div class="cta post-cta">

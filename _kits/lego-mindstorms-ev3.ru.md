@@ -6,6 +6,7 @@ h1: Приложение для LEGO MINDSTORMS EV3 в браузере
 sim: ev3
 art: ev3
 status: beta
+tested: Блок EV3: подключение по Bluetooth (Linux), моторы
 ---
 LEGO закрыла MINDSTORMS в 2022 году, приложения для EV3 не ставятся на многие новые телефоны и компьютеры. ZiBrick работает в Chrome и подключается к блоку EV3 с родной прошивкой.
 

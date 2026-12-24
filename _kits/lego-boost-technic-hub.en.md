@@ -6,6 +6,7 @@ h1: LEGO BOOST, Technic Hub and City Hub in the browser
 sim: technichub
 art: technichub
 status: beta
+tested: Technic Hub in the Audi RS Q e-tron 42160: driving, steering with end stops found by the app
 ---
 The LEGO BOOST app is retired, and the Control+ app only knows the official models. ZiBrick drives the Powered Up hubs with the stock firmware, in official sets and in custom builds.
 

@@ -6,6 +6,7 @@ h1: LEGO SPIKE и Robot Inventor в браузере
 sim: spike
 art: spike
 status: beta
+tested: Хаб Robot Inventor с Pybricks 4.1.3: подключение, средний мотор, датчик силы
 ---
 ZiBrick подключается к хабу SPIKE по Bluetooth с родной прошивкой LEGO. У Robot Inventor (51515) тот же хаб. Приложение превращает программу из блоков в MicroPython и запускает её на хабе Prime. Хаб SPIKE Essential работает по другому протоколу LEGO (Powered Up) и управляется вживую, как Technic Hub.
 

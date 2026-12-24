@@ -6,6 +6,7 @@ h1: LEGO SPIKE and Robot Inventor in the browser
 sim: spike
 art: spike
 status: beta
+tested: Robot Inventor hub with Pybricks 4.1.3: connection, medium motor, force sensor
 ---
 ZiBrick connects to the SPIKE hub over Bluetooth with the stock LEGO firmware. Robot Inventor (51515) uses the same hub. The app turns block programs into MicroPython and runs them on the Prime hub. The SPIKE Essential hub speaks another LEGO protocol (Powered Up) and drives live, like the Technic Hub.
 

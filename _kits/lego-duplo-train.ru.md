@@ -6,6 +6,7 @@ h1: Поезда LEGO DUPLO в браузере
 sim: duplotrain
 art: duplo
 status: ok
+tested: Хаб DUPLO-поезда: подключение, езда вперёд и назад
 ---
 ZiBrick управляет поездами DUPLO с Bluetooth из Chrome. Крупные кнопки и плитки-картинки подходят детям, которые ещё не читают.
 

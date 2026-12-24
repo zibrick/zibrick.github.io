@@ -42,6 +42,10 @@ def tile(x, y, glyph):
 
 
 ICONS = {
+    'lock': f'<rect x="18" y="44" width="64" height="48" rx="6" fill="{FILL}"/><path d="M32,44 v-12 a18,18 0 0 1 36,0 v12"/>'
+            '<circle cx="50" cy="64" r="6"/><path d="M50,70 v10"/>',
+    'horizon': f'<circle cx="50" cy="50" r="40" fill="{FILL}"/><path d="M12,60 L88,40"/><path d="M36,50 h-12 M64,50 h12 M50,50 v8"/>'
+               '<circle cx="50" cy="50" r="3"/>',
     'tiles': tile(4, 37, '<path d="M0,6 v-12 M-5,-1 l5,-5 l5,5"/>') + tile(36, 37, '<path d="M-6,0 h12 M1,-5 l5,5 l-5,5"/>')
              + tile(68, 37, '<path d="M6,0 A6,6 0 1 1 0,-6"/><path d="M-2,-9 l3,3 l-3,3"/>'),
     'wheel': '<circle cx="50" cy="50" r="38" fill="#0d0d13"/><circle cx="50" cy="50" r="10"/>'
@@ -124,10 +128,8 @@ RELEASES = {
     '2.0':   ['fleet', 'clementoni', 'profiles'],
     '2.1':   ['sphero', 'gamepad', 'flip'],
     '2.2':   ['tiles', 'globe', 'speaker'],
-    # a drawing with a caption, then a list of names instead of drawings: (name, details)
-    '2.4':   {'art': ('coral', 'LEGO Education', ['Double Motor,', 'Single Motor']),
-              'list': [('micro:bit', 'Cutebot, Maqueen, Tiny:bit'), ('SBrick, Circuit Cubes', ''),
-                       ('Sphero', 'Ollie, RVR, BB-8, BB-9E, R2-D2, R2-Q5')]},
+    '2.4':   ['coral', 'sbrick', 'cubes', 'microbit', 'sphero'],
+    '2.5':   ['spike', 'lock', 'horizon'],
 }
 
 
@@ -140,7 +142,7 @@ def item(name, x, y, w, h):
         dw, dh = vb[2] * k, vb[3] * k
         s = s.replace('class="kit-art" ', '').replace('stroke="currentColor"', f'stroke="{LIME}"')
         s = s.replace('vector-effect="non-scaling-stroke"', '').replace('stroke-width="1.4"', f'stroke-width="{2.6 / k:.2f}"')
-        return s.replace('<svg ', f'<svg x="{x + (w - dw) / 2:.1f}" y="{y + (h - dh) / 2:.1f}" width="{dw:.1f}" height="{dh:.1f}" ', 1)
+        return s.replace('<svg ', f'<svg color="{LIME}" x="{x + (w - dw) / 2:.1f}" y="{y + (h - dh) / 2:.1f}" width="{dw:.1f}" height="{dh:.1f}" ', 1)
     k = min(w, h) / 100
     return (f'<g transform="translate({x + (w - 100 * k) / 2:.1f},{y + (h - 100 * k) / 2:.1f}) scale({k:.3f})" {S}'
             f' stroke-width="{3 / k * 1.6:.2f}">{ICONS[name]}</g>')

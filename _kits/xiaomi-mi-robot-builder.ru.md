@@ -6,6 +6,7 @@ h1: Xiaomi Mi Robot Builder без приложения Mi
 sim: mirobot
 art: mirobot
 status: ok
+tested: Ровер на гусеницах: езда джойстиком | Два робота с одного телефона: вместе одним джойстиком и по очереди
 ---
 Приложение Xiaomi для Mi Robot Builder не запускается на многих новых телефонах. ZiBrick подключается к контроллеру из Chrome по Bluetooth LE.
 

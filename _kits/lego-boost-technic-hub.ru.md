@@ -6,6 +6,7 @@ h1: LEGO BOOST, Technic Hub и City Hub в браузере
 sim: technichub
 art: technichub
 status: beta
+tested: Technic Hub в Audi RS Q e-tron 42160: езда, руль с поиском упоров
 ---
 Приложение LEGO BOOST закрыто, а Control+ знает только официальные модели. ZiBrick управляет хабами Powered Up с родной прошивкой, в официальных наборах и в самоделках.
 

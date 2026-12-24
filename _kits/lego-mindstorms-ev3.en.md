@@ -6,6 +6,7 @@ h1: LEGO MINDSTORMS EV3 app in the browser
 sim: ev3
 art: ev3
 status: beta
+tested: EV3 brick: Bluetooth connection (Linux), motors
 ---
 LEGO retired MINDSTORMS in 2022, and the EV3 apps no longer install on many new phones and computers. ZiBrick runs in Chrome and talks to the EV3 brick with the stock firmware.
 

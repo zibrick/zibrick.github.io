@@ -39,6 +39,14 @@ class Art:
             attrs += ' stroke-dasharray="2 2"'
         self.out.append(f'<{tag} points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}"{attrs}/>')
 
+    def tint(self, pts, tone):
+        """A face painted under the lines: the card colour, or a light tint of the stroke colour."""
+        pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+        self.out.append(f'<polygon points="{pts}" fill="{FILL}" stroke="none"/>')
+        if tone:
+            o = {'light': '.3', 'mid': '.13'}[tone]
+            self.out.append(f'<polygon points="{pts}" fill="currentColor" fill-opacity="{o}" stroke="none"/>')
+
     def line(self, x1, y1, x2, y2):
         self.poly([(x1, y1), (x2, y2)], close=False)
 
@@ -165,23 +173,37 @@ def axle(a, cx, cy, r):
 
 
 def ev3():
-    a = Art()
-    w, h, d = 84, 108, 34
-    a.block(0, 0, w, h, d, r=7)
-    a.poly([(7, 6), (77, 6), (77, 44), (57, 48), (42, 55), (27, 48), (7, 44)])  # the grey frame narrowing to the buttons
-    a.rect(17, 11, 50, 29, 1.5)             # screen
-    a.rect(9, 51, 11, 7, 2)                 # back button
-    a.rect(35, 56, 14, 12, 5)               # up, down, left, right around the centre button
-    a.rect(35, 80, 14, 12, 5)
-    a.rect(23, 67, 12, 14, 5)
-    a.rect(49, 67, 12, 14, 5)
-    a.rect(36, 68, 12, 12, 2)
-    a.rect(67, 95, 9, 6, 1)                 # the logo tile
-    a.line(9, 98, 22, 98)                   # the name
-    top_slots(a, 0, 0, d, [10, 28, 46, 64], 10)  # motor ports A–D on the top end
-    for v in (52, 58, 64, 70, 76):          # speaker
-        a.poly([a.side(0, 0, w, 9, v), a.side(0, 0, w, 25, v)], close=False)
-    return a
+    """LEGO MINDSTORMS EV3 brick from a product photo (2026-12-23), built as solids and seen like the
+    photo, from above the end with the sensor ports, hidden lines removed (solid.py): lying down, grey,
+    the white top with the screen at the far end and the button cross in the middle, both ends
+    bevelled, ports 1-4 in the near end, USB, SD and pin holes on the side. Units: studs; x from the
+    screen end to the port end, y across, z up."""
+    s = Scene((5.2, 4.2), (7.0, -2.9), (0, -5.8))
+    L, W, H, F = 11, 7, 5.0, 0.6                       # length, width, height, the feet underneath
+    s.box(1.5, L - 1.9, 0.8, W - 0.8, 0, F)            # the feet
+    s.tone = 'mid'
+    side = [(0.9, F), (L - 1.3, F), (L, F + 1.3), (L, H), (0, H), (0, F + 0.9)]
+    s.slab('y', side, 0, W, [side])                    # the grey body, bevelled underneath at both ends
+    s.tone = 'light'
+    s.box(0.3, L - 0.3, 0.7, W - 0.7, H, H + 0.06)     # the white top
+    s.tone = None
+    s.rect('z', H + 0.06, 1.2, 4.0, 1.4, W - 1.4)      # the screen
+    s.loop([(4.4, 0.9, H + 0.06), (4.4, W - 0.9, H + 0.06)], closed=False)   # the frame's lower edge
+    cx, cy, z = 6.6, W / 2, H + 0.06                   # the buttons: a lit outline, four around one
+    s.loop([(cx + 1.9 * math.cos(math.radians(a)), cy + 1.9 * math.sin(math.radians(a)), z) for a in range(0, 360, 45)])
+    s.rect('z', z, cx - 0.45, cx + 0.45, cy - 0.45, cy + 0.45)
+    for dx, dy in ((1.15, 0), (-1.15, 0), (0, 1.15), (0, -1.15)):
+        s.circle('z', (cx + dx, cy + dy, z), 0.5, n=24)
+    s.rect('z', z, 4.8, 5.4, 0.9, 2.0)                 # the back button
+    for y in (1.0, 2.7, 4.3, 5.95):                    # sensor ports 1-4 in the port end
+        s.rect('x', L, y - 0.65, y + 0.65, 2.4, 4.2)
+        s.rect('x', L, y - 0.4, y + 0.4, 2.8, 3.8)
+    for x in (1.3, L - 2.4):                           # pin holes on the side, three high
+        for zz in (2.2, 3.1, 4.0):
+            s.circle('y', (x, 0, zz), 0.28, n=20)
+    s.rect('y', 0, 2.8, 3.8, 3.3, 4.0)                 # USB
+    s.rect('y', 0, 5.2, 6.4, 2.5, 2.65)                # SD card slot
+    return s.render(Art())
 
 
 def spike():
@@ -203,43 +225,72 @@ def spike():
 
 
 def wedo2():
-    a = Art()
-    d = 46
-    low = (0, 28, 80, 18, d, 2)             # grey battery box
-    a.block_back(*low)
-    a.block(0, 2, 80, 28, d, r=6)           # the white top with studs
-    a.block_front(*low)
-    for t in (10, 23, 36):
-        for u in (14, 30, 46, 62):
-            stud(a, 0, 2, d, u, t)
-    a.rect(9, 9, 10, 8, 2)                  # the button
-    a.block(42, 29, 32, 14, 6, r=2)         # beam with three pin holes
-    for x in (50, 58, 66):
-        a.circle(x - 1, 36, 3)
-    for v in (8, 18):                       # two ports on the end
-        a.poly([a.side(0, 2, 80, 12, v), a.side(0, 2, 80, 30, v), a.side(0, 2, 80, 30, v + 7), a.side(0, 2, 80, 12, v + 7)])
-    return a
+    """LEGO WeDo 2.0 Smarthub from a product photo (2026-12-23), built as solids and seen from the port
+    end like the photo, hidden lines removed (solid.py): a grey battery box under a white top with
+    4 x 6 studs, only its top edge at the back end (away from the ports) rounded, the green button among the studs at the back, the two
+    ports side by side in the white end, a 1 x 4 Technic brick with three holes right in the middle of
+    the long side. Units: studs; x along the hub from the port end, y from the near side, z up."""
+    s = Scene((11.5, -5.0), (-7.5, -4.6), (0, -10.5))
+    L, W, ZW, H, R = 6, 4, 1.5, 3.6, 0.8               # length, width, top of the grey box, top, corner radius
+    s.tone = 'mid'
+    s.box(0, L, 0, W, 0, ZW)                           # grey battery box
+    s.tone = 'light'
+    arc = [(L - R + R * math.cos(math.radians(a)), H - R + R * math.sin(math.radians(a))) for a in range(0, 91, 15)]
+    prof = [(0, ZW), (L, ZW)] + arc + [(0, H)]
+    s.slab('y', prof, 0, W, [prof], smooth=set(range(2, 2 + len(arc))))   # the white top, rounded along its back top edge
+    button = {(3.5, 2.5), (4.5, 2.5)}
+    for x in (0.5, 1.5, 2.5, 3.5, 4.5, 5.5):
+        for y in (0.5, 1.5, 2.5, 3.5):
+            if (x, y) not in button:
+                s.cyl('z', (x, y), 0.3, H, H + 0.25, n=20)
+    s.tone = 'mid'
+    s.box(1, 5, -1, 0, ZW - 0.6, ZW + 0.6)             # the 1 x 4 Technic brick in the middle of the side, across the joint
+    for x in (1.5, 2.5, 3.5, 4.5):
+        s.cyl('z', (x, -0.5), 0.3, ZW + 0.6, ZW + 0.85, n=20)
+    s.tone = None
+    for x in (2, 3, 4):
+        s.circle('y', (x, -1, ZW), 0.28, n=20)
+    s.rect('z', H, 3.15, 4.85, 2.15, 2.85)             # the green button
+    for y in (W / 2 - 0.65, W / 2 + 0.65):             # two ports side by side in the middle of the white end
+        s.rect('x', 0, y - 0.5, y + 0.5, ZW + 0.75, ZW + 1.5)
+        s.rect('x', 0, y - 0.32, y + 0.32, ZW + 0.92, ZW + 1.3)
+    return s.render(Art())
 
 
 def mirobot():
-    a = Art()
-    w, h, d = 72, 44, 64
-    a.block(0, 0, w, h, d, r=7)
-    # white top, orange bottom: the line between them dips into a tab with the power button
-    a.poly([(0, 20), (24, 20), (26, 22), (26, 34), (28, 36), (44, 36), (46, 34), (46, 22), (48, 20), (72, 20)], close=False)
-    a.poly([a.side(0, 0, w, 0, 20), a.side(0, 0, w, d, 20)], close=False)
-    a.circle(36, 28.5, 4.5)
-    a.circle(36, 28.5, 2)
-    a.circle(36, 14, 1)                     # microphone
-    topq(a, 0, 0, d, 32, 44, 40, 52)        # the logo
-    for row in range(3):                    # speaker holes
+    """Xiaomi Mi Robot Builder controller from product photos (2026-12-23), built as solids and seen from
+    the front right above, hidden lines removed (solid.py): a box with rounded corners, white on top,
+    orange below; the white comes down in a tab at the front with the round power button; on top the
+    logo, speaker holes and four orange corner marks. Units: 1 = 1 cm, roughly."""
+    s = Scene((10, 2.5), (6, -4.5), (0, -10))
+    W, D, H, Z, R = 7.2, 6.4, 4.4, 2.4, 0.7            # width, depth, height, where the white begins, corner radius
+    rr = []
+    for cx, cy, a0 in ((W - R, R, -90), (W - R, D - R, 0), (R, D - R, 90), (R, R, 180)):
+        for i in range(7):
+            t = math.radians(a0 + i * 15)
+            rr.append((cx + R * math.cos(t), cy + R * math.sin(t)))
+    s.tone = 'mid'
+    s.prism(rr, 0, Z, [rr], smooth=True)              # orange below
+    s.tone = 'light'
+    s.prism(rr, Z, H, [rr], smooth=True)              # white on top
+    tab = [(2.6, -0.01, Z), (4.6, -0.01, Z), (4.6, -0.01, 0.8), (2.6, -0.01, 0.8)]
+    s.face(tab, edges=False)                          # the white tab coming down the front
+    s.tone = None
+    s.loop([(2.6, 0, Z), (2.6, 0, 0.8), (4.6, 0, 0.8), (4.6, 0, Z)], closed=False)
+    s.circle('y', (3.6, 0, 1.55), 0.45)               # the power button
+    s.circle('y', (3.6, 0, 1.55), 0.2, n=16)
+    s.circle('y', (3.6, 0, 3.1), 0.08, n=12)          # microphone
+    # the logo: a little figure with round ears
+    s.circle('z', (3.6, 3.9, H), 0.55, n=24)
+    for dx in (-0.45, 0.45):
+        s.circle('z', (3.6 + dx, 4.45, H), 0.2, n=16)
+    s.rect('z', H, 3.2, 4.0, 2.75, 3.3)
+    for row in range(3):                              # speaker holes
         for col in range(6):
-            cx, cy = a.top(0, 0, d, 26 + col * 4, 24 + row * 6)
-            a.circle(cx, cy, 0.7)
-    for u, t in ((6, 6), (66, 6), (6, 58), (66, 58)):  # the orange corner marks
-        p, q = a.top(0, 0, d, u - 2, t), a.top(0, 0, d, u + 2, t)
-        a.line(*p, *q)
-    return a
+            s.circle('z', (2.6 + col * 0.4, 1.4 + row * 0.35, H), 0.07, n=10)
+    for x, y, dx, dy in ((0.7, 0.7, 1, 1), (W - 0.7, 0.7, -1, 1), (0.7, D - 0.7, 1, -1), (W - 0.7, D - 0.7, -1, -1)):
+        s.loop([(x, y, H), (x + 0.35 * dx, y + 0.35 * dy, H)], closed=False)   # orange corner marks
+    return s.render(Art())
 
 
 def sphero():
@@ -256,24 +307,31 @@ def sphero():
 
 
 def robotis():
-    a = Art()
-    w, h, d = 84, 34, 66
-    a.block(0, 0, w, h, d, r=3)
-    # the U-shaped dip in the top between two raised sides
-    topq(a, 0, 0, d, 22, 14, 62, d)
-    p0, p1 = a.top(0, 0, d, 22, 14), a.top(0, 0, d, 62, 14)
-    a.line(p0[0], p0[1] + 6, p1[0], p1[1] + 6)
-    cx, cy = a.top(0, 0, d, 42, 40)
-    a.ellipse(cx, cy + 4, 5, 2.5)           # button
-    for u in (7, 15, 69, 77):               # pin holes on the raised sides
-        for t in (12, 26, 40, 54):
-            hx, hy = a.top(0, 0, d, u, t)
-            a.ellipse(hx, hy, 2.4, 1.2)
-    for i in range(9):                      # holes along the front
-        a.circle(8 + i * 8.5, 9, 2.4)
-    a.circle(34, 23, 5)                     # the two round windows
-    a.circle(50, 23, 5)
-    return a
+    """ROBOTIS DREAM II controller CM-150 from a product photo (2026-12-23), built as solids and seen
+    from the front right above, hidden lines removed (solid.py): a dark box, symmetric left to right, with a U-shaped cut in the
+    back, pin holes in rows on the top and the sides, two round infrared windows low on the front and
+    a round button on each back corner. Dark plastic: no tint. Units: studs."""
+    s = Scene((12, 2.5), (6.5, -4.5), (0, -12))
+    X, Y, H = 7, 6, 3
+    U0, U1, UY, UZ = 1.6, 5.4, 4.4, 1.95                # the U cut in the top: from, to, its front edge, its floor
+    s.box(0, X, 0, Y, 0, UZ)
+    out = [(0, 0), (X, 0), (X, Y), (U1, Y), (U1, UY), (U0, UY), (U0, Y), (0, Y)]
+    parts = [[(0, 0), (X, 0), (X, UY), (0, UY)], [(0, UY), (U0, UY), (U0, Y), (0, Y)], [(U1, UY), (X, UY), (X, Y), (U1, Y)]]
+    s.prism(out, UZ, H, parts)
+    for i in range(7):                                  # a row of holes high on the front
+        s.circle('y', (0.5 + i, 0, 2.48), 0.3, n=20)
+    s.rect('y', 0, 1.3, 5.7, 0.25, 1.7)                 # the lower panel with the infrared windows
+    for x in (X / 2 - 0.45, X / 2 + 0.45):
+        s.circle('y', (x, 0, 1.0), 0.33, n=20)
+    for i in range(6):                                  # a row of holes on the right side
+        s.circle('x', (X, 0.5 + i, 1.2), 0.3, n=20)
+    for y in (0.7, 1.6):                                # holes on the top, two rows along the front
+        for i in range(7):
+            s.circle('z', (0.5 + i * 1.0, y, H), 0.28, n=20)
+    s.rect('z', H, 3.0, 4.0, 3.3, 3.7)                  # the label
+    for x in (0.8, X - 0.8):                            # the buttons on the back corners
+        s.circle('z', (x, Y - 0.8, H), 0.45, n=24)
+    return s.render(Art())
 
 
 def buwizz():
@@ -310,30 +368,53 @@ def buwizz():
 
 
 def clementoni():
-    # the RoboMaker START control unit from above (by photos): a tall white box with notched
-    # corners and pin holes down both sides, the IR sensor's two eyes at the front, and the
-    # button panel: a column of 3 round keys (E, ST, S) and the motor keys around the power button
-    a = Art()
-    w, h = 58, 88
-    x0, y0 = -w / 2, -h / 2
-    n = 5
-    a.out.append('<path d="M{0} {1} H{2} L{3} {4} V{5} L{2} {6} H{0} L{7} {5} V{4} Z"/>'.format(
-        x0 + n, y0, -x0 - n, -x0, y0 + n, -y0 - n, -y0, x0))
-    for side in (x0 + 4.5, -x0 - 4.5):      # pin holes along the sides
-        for k in range(7):
-            a.circle(side, y0 + 14 + k * 10.5, 1.8)
-    a.circle(-5, y0 + 12, 3.4)              # the IR sensor: emitter and receiver
-    a.circle(5, y0 + 12, 3.4)
-    a.out.append(f'<path d="M-6 {y0 + 3} A6 4 0 0 0 6 {y0 + 3}" fill="none"/>')  # the mark at the front edge
-    a.rect(-19, -8, 38, 30, 2, fill=True)   # the button panel
-    a.rect(-17, -6, 10, 26, 1.5)            # E / ST / S
-    for k in range(3):
-        a.circle(-12, -1 + k * 8, 2.6)
-    a.circle(6.5, -1, 3)                    # power
-    for cx in (1.5, 11.5):                  # motor 1 / motor 2: forward, backward
-        for cy in (8, 16):
-            a.rect(cx - 3, cy - 2.6, 6, 5.2, 1)
-    return a
+    """Clementoni RoboMaker START control unit, from the kit's building instructions (pictures sent by
+    the user, 2026-12-23), built as solids and seen standing like there, hidden lines removed
+    (solid.py): a white unit with a flat front, thick at the bottom, its back curving forward to a thin
+    top; on the front the dark button panel (E, ST, S in a column; POWER; M1 and M2 two each) in a
+    white frame and the oval eye with two lenses above it; round axle connectors on the sides, three
+    on top, slots on the right. x across, z up, y into the depth (the front at y = 0)."""
+    s = Scene((9, 1.6), (5, -3.2), (0, -9))
+    X, Z, D, ZS, DT = 7, 11, 4, 5.6, 1.0               # width, height, thickness below, where the back curves, top thickness
+    arc = [(DT + (D - DT) * math.cos(math.radians(a)), ZS + (Z - ZS) * math.sin(math.radians(a))) for a in range(0, 91, 10)]
+    prof = [(0, 0), (D, 0)] + arc + [(0, Z)]
+    s.tone = 'light'
+    s.slab('x', prof, 0, X, [prof], smooth=set(range(3, 2 + len(arc))))
+    def boss(axis, x, y, z, sign, r=0.45):             # a round connector with an axle hole
+        c = {'x': (y, z), 'y': (x, z), 'z': (x, y)}[axis]
+        a0 = {'x': x, 'y': y, 'z': z}[axis]
+        s.cyl(axis, c, r, a0, a0 + r * sign, n=20)
+        e, k = a0 + r * sign, r * 0.55
+        s.rect(axis, e, c[0] - 0.06, c[0] + 0.06, c[1] - k, c[1] + k)
+        s.rect(axis, e, c[0] - k, c[0] + k, c[1] - 0.06, c[1] + 0.06)
+    for x, sign in ((X, 1), (0, -1)):                 # the same on both sides, mirrored
+        for z in (10.4, 9.5, 8.6, 1.3, 0.45):          # by the front edge: three at the very top, two at the bottom
+            boss('x', x, 0.6, z, sign)
+        for y in (1.5, 2.4):                           # and along the bottom
+            boss('x', x, y, 0.45, sign)
+    for x in (X / 2 - 0.65, X / 2, X / 2 + 0.65):    # three axle connectors in the middle of the top
+        boss('z', x, 0.5, Z, 1, r=0.28)
+    s.tone = None
+    for z in (5.0, 3.85, 2.7):                         # slots on the right side
+        s.rect('x', X, 0.3, 0.9, z - 0.35, z + 0.35)
+    panel = [(1.3, -0.01, 2.6), (6.0, -0.01, 2.6), (6.0, -0.01, 7.3), (1.3, -0.01, 7.3)]
+    s.face(panel)                                      # the dark button panel in a white frame
+    s.rect('y', 0, 1.0, 6.3, 2.35, 7.55)
+    s.loop([(2.9, 0, 2.6), (2.9, 0, 7.3)], closed=False)   # the edge of the yellow engine part
+    def button(x, z):
+        s.rect('y', 0, x - 0.3, x + 0.3, z - 0.3, z + 0.3)
+        s.circle('y', (x, 0, z), 0.16, n=14)
+    for z in (6.4, 5.5, 4.6):                          # E, ST, S
+        button(2.1, z)
+    button(3.8, 6.4)                                  # POWER
+    for x in (3.8, 5.1):                              # M2 and M1
+        for z in (4.7, 3.7):
+            button(x, z)
+    s.loop([(3.3 + 1.0 * math.cos(t * math.pi / 16), 0, 8.6 + 0.55 * math.sin(t * math.pi / 16)) for t in range(32)])
+    for dx in (-0.45, 0.45):                             # the eye: two lenses in an oval
+        s.circle('y', (3.3 + dx, 0, 8.6), 0.32, n=16)
+    s.rect('y', 0, 2.6, 4.0, 10.2, 10.5)               # the green mark at the top
+    return s.render(Art())
 
 
 def side_circle(a, x, y, w, t, v, r, fill=True):
@@ -463,12 +544,21 @@ def microbit():
         a.rect(x - 5, 29, 10, 10, 1.5)
         a.circle(x, 34, 3)
     a.ellipse(w / 2, 8, 5, 3)                # the logo
-    for i, x in enumerate((10, 26, 42, 58, 74)):  # the edge connector
-        a.circle(x, h - 8, 4.5 if i in (0, 1, 2, 3, 4) else 3)
-        a.circle(x, h - 8, 2)
-    for x in range(14, w - 10, 4):
-        if all(abs(x - c) > 6 for c in (10, 26, 42, 58, 74)):
-            a.line(x, h - 4, x, h - 1)
+    # the edge connector along the bottom: five big pads with a hole (0, 1, 2, 3V, GND), narrow strips
+    # between them, left to right: 1, big, 4, big, 5, big, 4, big, 2, big
+    seq = ['s', 'B'] + ['s'] * 4 + ['B'] + ['s'] * 5 + ['B'] + ['s'] * 4 + ['B'] + ['s'] * 2 + ['B']
+    BW, SW = 8, 1.5
+    gap = (w - 6 - BW * seq.count('B') - SW * seq.count('s')) / (len(seq) - 1)
+    x = 3
+    for k in seq:
+        if k == 'B':
+            r = a.rrect_pts(x, h - 13, BW, 26, 3)
+            a.poly([(x, h)] + r[21:28] + r[0:7] + [(x + BW, h)], close=False)   # rounded on top, open at the edge
+            a.circle(x + BW / 2, h - 7, 2.3)
+            x += BW + gap
+        else:
+            a.poly([(x, h), (x, h - 6), (x + SW, h - 6), (x + SW, h)], close=False)
+            x += SW + gap
     return a
 
 class Iso:
@@ -536,7 +626,9 @@ def technichub(EX=(57.89, 20.41), EY=(44.74, -29.89), EZ=(5.63, -60.52)):
              [(0.01, 0.62), (0.2, 0.62), (0.2, 1.0), (0.01, 1.0)],
              [(0.8, 0.62), (0.99, 0.62), (0.99, 1.0), (0.8, 1.0)]]
     sc = lambda poly: [(x, Y(y)) for x, y in poly]
+    s.tone = 'light'
     s.prism(sc(out), HB, T, [sc(p) for p in parts])
+    s.tone = None
     for x0, x1, wall in ((0.8, 1.0, 0.8), (0.0, 0.2, 0.2)):
         s.box(x0, x1, Y(0.0), Y(0.62), HB, HB + 0.12)          # the step under the ports, over the lug
         for g in (0.2, 0.4):                                   # two ports in the wall
@@ -553,17 +645,16 @@ def technichub(EX=(57.89, 20.41), EY=(44.74, -29.89), EZ=(5.63, -60.52)):
 
 
 def technicmove():
-    """LEGO Technic Move Hub 88019 from a product photo (move-hub.site; proportions also checked on a
-    Brickset photo of the other side; 2026-12-22): a parallel view fitted to the hub's corners in the
-    photo, every part checked by laying the wireframe over it, hidden lines removed (solid.py).
-    x along the hub from the motor C end, y from the near side, z up, in hub lengths. The hub is
-    mirrored across its length (the far side is hidden)."""
-    s = Scene((98.08, -14.56), (-41.38, -22.06), (-6.65, -100.79))
-    L, W, H, ZB, HT = 1.0, 0.35, 0.416, 0.353, 0.498          # from the camera fit
-    XC, XL, XR, YN, YF = 0.353, 0.308, 0.915, 0.071, 0.279
-
-    def hole(axis, c, r):
-        s.circle(axis, c, r)
+    """LEGO Technic Move Hub 88019 from product photos (move-hub.site and Brickset, both sides;
+    2026-12-23): sizes counted in studs by the Technic holes on it, seen like the first photo, from
+    the front left above, hidden lines removed (solid.py), the light grey parts tinted. x along the
+    hub from the motor C end, y from the near side, z up, in studs."""
+    k = 1 / 19                        # the same size on the page as the other drawings
+    s = Scene((98.08 * k, -14.56 * k), (-41.38 * k, -22.06 * k), (-6.65 * k, -100.79 * k))
+    L, XB, W = 19, 7, 6               # length, where the dark body starts, width
+    BZ0, BZ1, MZ, LZ = 0, 5.6, 5.1, 7.8     # body bottom (level with motor C) and top, motor C top, lid top
+    E = 0.6                           # the dark body is wider than motor C by this on each side
+    LX0, LX1, LY = 5.4, 18.6, 0.25     # the lid: from, to, its inset from the sides
 
     def slab_y(outline, y0, y1, sharp):
         for y in (y0, y1):
@@ -576,46 +667,42 @@ def technicmove():
             x, z = outline[i]
             s.edges.append(((x, y0, z), (x, y1, z)))
 
+    def liftarm_y(x0, n, z, y, cross=()):     # a beam lying on a side, its holes facing out
+        for i in range(n):
+            x = x0 + 0.5 + i
+            if i in cross:
+                s.circle('y', (x, y, z), 0.3, n=16)
+                s.rect('y', y, x - 0.1, x + 0.1, z - 0.24, z + 0.24); s.rect('y', y, x - 0.24, x + 0.24, z - 0.1, z + 0.1)
+            else:
+                s.circle('y', (x, y, z), 0.3)
+
     # the dark body, its bottom corner at the A end rounded
-    RX, RZ, Z0 = 0.24, 0.16, 0.04
-    arc = [(1 - RX + RX * math.cos(math.radians(a)), Z0 + RZ + RZ * math.sin(math.radians(a))) for a in range(-90, 1, 10)]
-    out = [(XC, Z0), *arc, (1, H), (XC, H)]
-    slab_y(out, 0, W, {0, len(arc), len(arc) + 1, len(arc) + 2})
-    # motor C, light, at the bottom of the C end; output C in the middle of its end face, two holes each side
-    s.box(0, XC, 0, W, 0.04, ZB)
-    s.box(-0.04, 0, 0.01, W - 0.01, 0.05, 0.34)                # the output plate standing out of it
-    hole('x', (-0.04, 0.22, 0.165), 0.022)                     # output C: an axle with four pin holes round it
-    for dy, dz in ((0.05, 0), (-0.05, 0), (0, 0.05), (0, -0.05)):
-        hole('x', (-0.04, 0.22 + dy, 0.165 + dz), 0.018)
-    for z in (0.09, 0.26):                                     # and two holes beside it
-        hole('x', (-0.04, 0.06, z), 0.026)
-    # the lid between two dark posts (mirrored: one each side); its end face comes down to motor C
-    for y0, y1 in ((-0.005, 0.045), (W - 0.045, W + 0.005)):
-        s.box(0.31, 0.41, y0, y1, ZB - 0.02, H)
-        for x in (0.33, 0.375):
-            for y in (y0, y1):
-                hole('y', (x, y, 0.34), 0.022)
-    s.box(XL, XR, YN, YF, H, HT)
-    s.box(XL, XC, YN, YF, ZB, H)
-    s.rect('z', HT, 0.6, 0.67, 0.13, 0.22)                    # the mark on the lid
-    # the near side (the far one is its mirror and hidden)
-    for x in (0.604, 0.722, 0.83):                             # a row of holes under the top
-        hole('y', (x, 0, 0.365), 0.024)
-    for x in (0.663, 0.776):
-        s.rect('y', 0, x - 0.015, x + 0.015, 0.35, 0.38)
-    s.rect('y', 0, 0.40, 0.47, 0.19, 0.23)                     # USB-C
-    s.box(0.61, 0.82, -0.05, 0, 0.14, 0.2)                    # a liftarm, holes upwards
-    for x in (0.665, 0.715, 0.765):
-        hole('z', (x, -0.025, 0.2), 0.016)
-    for x in (0.865, 0.955):                                   # two pin lugs by output A
-        s.box(x - 0.025, x + 0.025, -0.055, 0, 0.15, 0.22)
-        hole('z', (x, -0.028, 0.22), 0.017)
-    hole('y', (0.91, 0, 0.21), 0.012)                          # output A
-    s.box(0.04, 0.41, -0.045, 0, 0.08, 0.18)                   # the liftarm along motor C, holes outwards
-    for x in (0.09, 0.2, 0.31):
-        hole('y', (x + 0.03, -0.045, 0.13), 0.027)
-    for x in (0.16, 0.27):
-        s.rect('y', -0.045, x - 0.018, x + 0.018, 0.1, 0.16)
+    R = 1.6
+    arc = [(L - R + R * math.cos(math.radians(a)), BZ0 + R + R * math.sin(math.radians(a))) for a in range(-90, 1, 10)]
+    slab_y([(XB, BZ0), *arc, (L, BZ1), (XB, BZ1)], -E, W + E, {0, len(arc), len(arc) + 1, len(arc) + 2})
+    liftarm_y(11.3, 5, BZ1 - 0.55, -E, cross=(1, 3))           # holes in a row under the top
+    s.rect('y', -E, 8.2, 8.9, 2.0, 2.3)                       # USB-C
+    s.box(10.8, 13.8, -E - 0.9, -E, 1.15, 2.05)                     # a thick liftarm, holes upwards, as low as the beam on motor C
+    for x in (11.3, 12.3, 13.3):
+        s.circle('z', (x, -E - 0.45, 2.05), 0.28)
+    for x in (16.1, 17.7):                                     # two pin lugs, output A between them
+        s.box(x - 0.45, x + 0.45, -E - 0.9, -E, 1.15, 2.05)
+        s.circle('z', (x, -E - 0.45, 2.05), 0.28)
+    s.circle('y', (16.9, -E, 1.6), 0.22)
+    # light grey: motor C, the lid over it all and the beam along motor C
+    s.tone = 'light'
+    s.box(0, XB, 0, W, 0, MZ)
+    s.box(LX0, LX1, LY - E, W + E - LY, BZ1, LZ)
+    s.box(LX0, XB, LY - E, W + E - LY, MZ, BZ1)
+    s.box(2.2, 7.2, -E - 0.9, -E, 1.15, 2.05)
+    s.tone = None
+    liftarm_y(2.2, 5, 1.6, -E - 0.9, cross=(1, 3))
+    s.rect('z', LZ, 9.6, 10.8, 2.3, 3.7)                      # the mark on the lid
+    # output C in the middle of the end: an axle, four pin holes round it, four more at the corners
+    yc, zc = W / 2, 2.3
+    s.circle('x', (0, yc, zc), 0.3, n=16)
+    for dy, dz in ((1, 0), (-1, 0), (0, 1), (0, -1), (1.8, 1.6), (-1.8, 1.6), (1.8, -1.6), (-1.8, -1.6)):
+        s.circle('x', (0, yc + dy, zc + dz), 0.3)
     return s.render(Art())
 
 
@@ -655,88 +742,108 @@ def nxt():
 
 
 def duplo():
-    """LEGO DUPLO push & go engine (10874 steam train), from a product photo (2026-12-22), seen from the
-    side: a black chassis on wheels, an open cab with a window and a yellow roof with studs at the back,
-    the boiler with a dome and a chimney in front."""
-    a = Art()
-    d = 22
-    for x in (12, 26, 44):                                 # wheels
-        a.circle(x, 47, 4.2, fill=True)
-    a.block(2, 40, 58, 5, d, r=1)                          # the chassis
-    a.block(48, 6, 6, 8, 8, z=7)                           # the chimney, with its cap
-    a.block(46, 3, 10, 3, 12, r=1, z=5)
-    a.block(31, 9, 7, 6, 8, r=2.5, z=7)                    # the dome
-    a.block(22, 13, 36, 27, d, r=5)                        # boiler and body
-    a.block(2, 9, 22, 31, d, r=1)                          # the cab
-    a.rect(6, 13, 13, 12, 1.5, fill=True)                  # its window
-    a.line(6, 21, 19, 21)
-    a.block(0, 5, 26, 4, d + 2, r=1.5)                     # the roof
-    for u in range(4):
-        for t in range(2):
-            stud(a, 0, 5, d + 2, 4 + u * 6, 6 + t * 12, r=2.4)
-    a.rect(29, 30, 18, 6, 1)                               # the plate with three stars
-    for x in (33, 38, 43):
-        a.circle(x, 33, 1.3)
-    a.circle(52, 26, 1.4)
-    return a
+    """LEGO DUPLO push & go engine (10874 steam train), from a product photo taken from the side
+    (2026-12-23), built as solids and seen from the front right above, hidden lines removed (solid.py).
+    Sizes from the photo, the roof's DUPLO studs giving the scale (1 unit = 2.4 mm; studs 6.7 apart).
+    x from the back of the cab to the front, y across, z up. The yellow roof is tinted light, the red
+    body faintly, the black chassis not at all."""
+    s = Scene((1.0, 0.2), (0.62, -0.44), (0, -1.0))
+    W = 18                                              # width of the body
+    s.box(3, 58, 0.5, W - 0.5, 4.4, 6.5)                  # black chassis
+    s.box(0.5, 3, 3.5, W - 3.5, 3.6, 5.4)                 # coupling at the back
+    for x in (13, 45):                                  # four wheels, two a side, behind the chassis sides
+        for y0, y1 in ((1.2, 2.8), (W - 2.8, W - 1.2)):
+            s.cyl('y', (x, 4.4), 4.4, y0, y1, n=32)
+    s.tone = 'mid'
+    s.box(4, 30, 0, W, 6, 31.5)                         # the cab
+    s.box(30, 52, 0, W, 6, 20.5)                        # the boiler's lower part
+    s.box(52, 57, 0, W, 6, 15.5)                        # the step at the front
+    s.cyl('x', (W / 2, 25.5), 6.5, 30, 55, caps=(False, True))                  # the boiler, as tall as the cab
+    s.cyl('x', (W / 2, 18), 2.6, 55, 58.5)              # the buffer at the front
+    s.cyl('z', (38.5, W / 2), 3.4, 31, 34)              # the dome
+    s.cyl('z', (52, W / 2), 2.2, 31, 34.6)              # the chimney and its cap
+    s.cyl('z', (52, W / 2), 3.5, 34.6, 36.4)
+    s.tone = 'light'
+    s.box(0, 33, -0.5, W + 0.5, 31.5, 37)               # the yellow roof
+    for x in (8, 14.7, 21.4, 28.1):                     # 2 x 4 DUPLO studs
+        for y in (W / 2 - 3.35, W / 2 + 3.35):
+            s.cyl('z', (x, y), 2.3, 37, 39.5)
+    s.tone = None
+    s.rect('y', 0, 9.5, 23.5, 17, 30)                   # the open cab window
+    s.rect('y', 0, 31.5, 47, 8.5, 14.5)                    # a painted frame with three stars
+    for x in (34.5, 39.25, 44):                          # painted stars, five points each
+        s.loop([(x + (2.2 if i % 2 == 0 else 0.9) * math.sin(math.pi * i / 5), 0,
+                 11.3 + (2.2 if i % 2 == 0 else 0.9) * math.cos(math.pi * i / 5)) for i in range(10)])
+    return s.render(Art())
 
 
 def sbrick():
-    """SBrick Plus (by product photos): a white brick with a seam round the middle, its top in two
-    steps, the back one higher, two Power Functions connectors on each step; a notch under the
-    front, two round sensor sockets low on the side."""
-    a = Art()
-    w, h, d, step = 40, 30, 40, 8
-    a.block(0, -step, w, step + 2, d / 2, z=d / 2)   # the higher back step
-    a.block(0, 0, w, h, d / 2)                     # the front half
-    a.poly([a.side(0, 0, w, d / 2, 0), a.side(0, 0, w, d, -step), a.side(0, 0, w, d, h - step),
-            a.side(0, 0, w, d / 2, h)], fill=True)   # the side of the back half
-    a.line(*a.side(0, 0, w, d / 2, 0), *a.side(0, 0, w, d / 2, h))
-    def connectors(x, y, dd):
-        for u0 in (3, 21):                   # a PF connector: a lip and 2×2 square studs
-            topq(a, x, y, dd, u0, 2, u0 + 16, 5)
-            for k in (0, 1):
+    """SBrick Plus from a product photo (2026-12-23), built as solids, seen from the front right like
+    the photo, hidden lines removed (solid.py): a white 4 x 4 brick with a seam round it, its top in two
+    steps (the back one higher), two Power Functions connectors on each step, a stepped channel under
+    the front face, two round sockets low on the right side. Units: studs."""
+    s = Scene((12.4, 3.2), (13.7, -3.9), (0, -13))
+    X, Y, H1, H2, YS, ZS = 4, 4, 3.5, 4.2, 2.1, 2.1   # size, lower and higher step, where the step is, the seam
+    s.tone = 'light'
+    # the body with the channel under it, running front to back
+    out = [(0, 0), (0.85, 0), (0.85, 0.4), (1.3, 0.4), (1.3, 0.75), (2.3, 0.75), (2.3, 0), (X, 0), (X, H1), (0, H1)]
+    parts = [[(0, 0), (0.85, 0), (0.85, H1), (0, H1)], [(0.85, 0.4), (1.3, 0.4), (1.3, H1), (0.85, H1)],
+             [(1.3, 0.75), (2.3, 0.75), (2.3, H1), (1.3, H1)], [(2.3, 0), (X, 0), (X, H1), (2.3, H1)]]
+    s.slab('y', out, 0, Y, parts)
+    s.box(0, X, YS, Y, H1, H2)                         # the higher back step
+    def connectors(y0, z):
+        for x0 in (0.25, 2.15):                        # a PF connector: a lip, then 2 x 2 square studs
+            s.box(x0, x0 + 1.6, y0 + 0.2, y0 + 0.55, z, z + 0.18)
+            for i in (0, 1):
                 for j in (0, 1):
-                    topq(a, x, y, dd, u0 + 3 + k * 7, 8 + j * 5, u0 + 6 + k * 7, 11 + j * 5)
-    connectors(d / 2 * K, -d / 2 * K - step, d / 2)
-    connectors(0, 0, d / 2)
-    a.line(0, h / 2, w, h / 2)               # the seam
-    a.line(*a.side(0, 0, w, 0, h / 2), *a.side(0, 0, w, d, h / 2 - step * 0))
-    a.poly([(13, h), (13, h - 5), (27, h - 5), (27, h)], close=False)   # the notch
-    for t in (24, 32):                       # the sensor sockets on the side
-        cx, cy = side_circle(a, 0, 0, w, t, h - 8, 3.2, fill=False)
-    return a
+                    x, y = x0 + 0.2 + i * 0.75, y0 + 0.8 + j * 0.6
+                    s.box(x, x + 0.55, y, y + 0.45, z, z + 0.14)
+                    s.rect('z', z + 0.14, x + 0.18, x + 0.37, y + 0.13, y + 0.32)
+    connectors(0, H1)
+    connectors(YS, H2)
+    s.tone = None
+    s.loop([(0, 0, ZS), (X, 0, ZS), (X, Y, ZS)], closed=False)   # the seam
+    for y in (1.15, 2.2):                              # the sockets on the right side
+        s.circle('x', (X, y, 1.25), 0.4)
+        s.circle('x', (X, y, 1.25), 0.3)
+    return s.render(Art())
 
 
 def cubes():
-    """Circuit Cubes Bluetooth battery cube (by product photos): a blue cube on a clear base, studs
-    on top, the three motor slots (A B C) at the front right, a tall metal connector post on the
-    front left and the back right corners."""
-    a = Art()
-    w, h, d = 40, 32, 40
-    a.block(0, 0, w, h, d, r=2)
-    a.line(0, h - 7, w, h - 7)               # the clear base
-    a.line(*a.side(0, 0, w, 0, h - 7), *a.side(0, 0, w, d, h - 7))
-    def post(u, t):
-        cx, cy = a.top(0, 0, d, u, t)
-        a.rect(cx - 3, cy - 10, 6, 10, 0, fill=True)
-        a.ellipse(cx, cy - 10, 3, 1.4)
-    post(w - 5, d - 5)                       # back right, behind the studs
-    for t in range(3):
-        for u in range(3):
-            if not (t == 0 and u > 0):
-                stud(a, 0, 0, d, 8 + u * 12, 8 + t * 12, r=3.6)
-    for k in range(3):                       # the motor slots A B C
-        topq(a, 0, 0, d, 17 + k * 7, 3, 21 + k * 7, 15)
-    for k in range(3):                       # their letters' marks on the front
-        a.line(19 + k * 7, 5, 19 + k * 7, 9)
-    post(5, 4)                               # front left
-    return a
+    """Circuit Cubes Bluetooth battery cube from product photos (2026-12-23), built as solids and seen
+    from the front corner like the photo, hidden lines removed (solid.py): a blue 4 x 4 cube on a
+    clear base, studs on top (one with a minus, one with a plus), three motor slots A B C along the
+    right side, metal connector posts standing in notches at the front and the right corner. Units: studs."""
+    s = Scene((9.5, 6.2), (14.0, -6.0), (0, -11))
+    X = Y = 4
+    N, B, ZL, H = 0.9, 0.5, 1.5, 2.9                  # corner notch, clear base, where the notches begin, top
+    out = [(0, 0), (X - N, 0), (X - N, N), (X, N), (X, Y - N), (X - N, Y - N), (X - N, Y), (0, Y)]
+    parts = [[(0, 0), (X - N, 0), (X - N, Y), (0, Y)], [(X - N, N), (X, N), (X, Y - N), (X - N, Y - N)]]
+    s.prism(out, 0, B, parts)                         # the clear base
+    s.tone = 'mid'
+    s.box(0, X, 0, Y, B, ZL)                          # the blue body: whole below, round the posts
+    s.prism(out, ZL, H, parts)                        # notched at the corners above
+    marks = {(2.5, 0.5): '-', (2.5, 3.5): '+'}
+    for x in (0.5, 1.5, 2.5):
+        for y in (0.5, 1.5, 2.5, 3.5):
+            s.cyl('z', (x, y), 0.36, H, H + 0.4, n=24)
+            m = marks.get((x, y))
+            if m:
+                s.rect('z', H + 0.4, x - 0.2, x + 0.2, y - 0.05, y + 0.05)
+                if m == '+':
+                    s.rect('z', H + 0.4, x - 0.05, x + 0.05, y - 0.2, y + 0.2)
+    s.tone = None
+    for y0 in (1.0, 1.75, 2.5):                       # slots A, B, C
+        s.rect('z', H, 3.25, 3.7, y0 + 0.08, y0 + 0.62)
+    for x, y in ((X - N / 2, N / 2), (X - N / 2, Y - N / 2)):   # metal posts in the notches
+        s.cyl('z', (x, y), 0.3, 0.15, H + 0.15)
+        s.circle('z', (x, y, H + 0.15), 0.2, n=24)
+    return s.render(Art())
 
 
 KITS = {'nxt': nxt, 'ev3': ev3, 'spike': spike, 'technichub': technichub, 'technicmove': technicmove,
-        'wedo2': wedo2, 'duplo': duplo, 'mirobot': mirobot, 'sphero': sphero, 'robotis': robotis, 'buwizz': buwizz, 'clementoni': clementoni,
-        'coral': coral, 'sbrick': sbrick, 'cubes': cubes, 'microbit': microbit}
+        'wedo2': wedo2, 'duplo': duplo, 'mirobot': mirobot, 'sphero': sphero, 'robotis': robotis, 'buwizz': buwizz,
+        'clementoni': clementoni, 'coral': coral, 'sbrick': sbrick, 'cubes': cubes, 'microbit': microbit}
 
 
 def svg(kit):
@@ -749,5 +856,5 @@ if __name__ == '__main__':  # previews: python3 tools/kitart.py DIR → DIR/<kit
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
     for k in KITS:
-        s = svg(k).replace('stroke="currentColor"', 'stroke="#c6ff3d"').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="320" ', 1)
+        s = svg(k).replace('stroke="currentColor"', 'stroke="#c6ff3d"').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="320" color="#c6ff3d" ', 1)
         (out / f'{k}.svg').write_text(s)

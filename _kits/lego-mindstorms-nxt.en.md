@@ -6,6 +6,7 @@ h1: LEGO MINDSTORMS NXT app in the browser
 sim: nxt
 art: nxt
 status: ok
+tested: NXT Education (9797): Bluetooth and USB, motors and the set’s sensors | Firmware update from the app (Linux, USB)
 ---
 LEGO no longer updates the NXT software, and the NXT apps for phones are gone from the stores. ZiBrick opens in Chrome and connects to the NXT brick with the stock LEGO firmware.
 
