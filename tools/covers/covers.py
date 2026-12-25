@@ -41,7 +41,13 @@ def tile(x, y, glyph):
             f'<g transform="translate({x + 13},{y + 13})">{glyph}</g>')
 
 
+HEART = ['01010', '11111', '11111', '01110', '00100']
+
 ICONS = {
+    'screen': f'<rect x="6" y="18" width="88" height="64" rx="4" fill="{FILL}"/><rect x="14" y="26" width="72" height="48"/>'
+              '<circle cx="38" cy="44" r="5"/><circle cx="62" cy="44" r="5"/><path d="M36,60 q14,10 28,0"/>',
+    'matrix': ''.join(f'<circle cx="{18 + 16 * c}" cy="{18 + 16 * r}" r="5"' + (f' fill="{LIME}"' if HEART[r][c] == '1' else '') + '/>'
+                      for r in range(5) for c in range(5)),
     'lock': f'<rect x="18" y="44" width="64" height="48" rx="6" fill="{FILL}"/><path d="M32,44 v-12 a18,18 0 0 1 36,0 v12"/>'
             '<circle cx="50" cy="64" r="6"/><path d="M50,70 v10"/>',
     'horizon': f'<circle cx="50" cy="50" r="40" fill="{FILL}"/><path d="M12,60 L88,40"/><path d="M36,50 h-12 M64,50 h12 M50,50 v8"/>'
@@ -130,6 +136,7 @@ RELEASES = {
     '2.2':   ['tiles', 'globe', 'speaker'],
     '2.4':   ['coral', 'sbrick', 'cubes', 'microbit', 'sphero'],
     '2.5':   ['spike', 'lock', 'horizon'],
+    '2.6':   ['ev3', 'screen', 'matrix'],
 }
 
 

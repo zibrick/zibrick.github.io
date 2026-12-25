@@ -5,8 +5,8 @@ description: Drive and program a LEGO MINDSTORMS EV3 (31313, 45544) from Chrome 
 h1: LEGO MINDSTORMS EV3 app in the browser
 sim: ev3
 art: ev3
-status: beta
-tested: EV3 brick: Bluetooth connection (Linux), motors
+status: ok
+tested: EV3 brick: Bluetooth connection (Linux, Android), motors|Live screen and brick buttons over Bluetooth
 ---
 LEGO retired MINDSTORMS in 2022, and the EV3 apps no longer install on many new phones and computers. ZiBrick runs in Chrome and talks to the EV3 brick with the stock firmware.
 
@@ -50,7 +50,3 @@ Yes. Turn on "IR beacon as a remote" on the Drive tab: red buttons drive the lef
 ### Do I need ev3dev or another firmware?
 
 No, the stock LEGO firmware.
-
-### What does "beta" mean?
-
-The driver follows LEGO's published communication protocol, but few real robots have tried it yet. If something doesn't work, the packet log from the Brick tab helps fix it.
