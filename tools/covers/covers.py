@@ -113,6 +113,21 @@ ICONS = {
     'motorbox': f'<rect x="8" y="30" width="84" height="56" rx="4" fill="{FILL}"/>'
                 + ''.join(f'<rect x="{14 + 20 * i}" y="20" width="12" height="10" rx="2" fill="{FILL}"/>' for i in range(4))
                 + ''.join(f'<rect x="{16 + 20 * i}" y="72" width="8" height="8"/>' for i in range(4)),
+    # a mecanum robot from above: four wheels with slanted rollers (an X), an arrow sideways
+    'mecanum': f'<rect x="30" y="18" width="40" height="64" rx="4" fill="{FILL}"/>'
+               + ''.join(f'<rect x="{x}" y="{y}" width="16" height="28" rx="3" fill="{FILL}"/>'
+                         + ''.join(f'<path d="M{x + 2},{y + 6 + 7 * i + (8 if d > 0 else 0)} l12,{-8 * d}"/>' for i in range(3))
+                         for x, y, d in ((10, 10, 1), (74, 10, -1), (10, 62, -1), (74, 62, 1)))
+               + f'<path d="M36,50 h28 M56,42 l8,8 l-8,8" stroke="{LEGO["blue"]}"/>',
+    # another voice: a wave that grows higher, with an arrow up
+    'voice': f'<rect x="4" y="14" width="92" height="72" rx="6" fill="{FILL}"/>'
+             '<path d="M12,50 q5,-10 10,0 t10,0 q5,-16 10,0 t10,0 q5,-24 10,0 t10,0 q5,-30 10,0 t10,0"/>'
+             f'<path d="M78,32 v-12 M72,26 l6,-6 l6,6" stroke="{LEGO["blue"]}"/>',
+    # the simulator field: a drawn line, a wall, a crate and a colored spot
+    'field': f'<rect x="4" y="14" width="92" height="72" fill="{FILL}"/>'
+             '<path d="M14,72 C24,40 44,70 56,46 S78,28 86,40" stroke-width="6" stroke="#5a5a6a"/>'
+             f'<rect x="60" y="56" width="5" height="24" fill="{LIME}"/><circle cx="26" cy="32" r="8" fill="{LEGO["green"]}" stroke="none"/>'
+             f'<rect x="72" y="62" width="14" height="14" stroke="{LEGO["yellow"]}"/><path d="M72,62 l14,14 M86,62 l-14,14" stroke="{LEGO["yellow"]}"/>',
     'fleet': ''.join(f'<rect x="{x}" y="{y}" width="40" height="40" rx="6" fill="{FILL}" stroke="{c}"/>'
                      f'<text x="{x + 20}" y="{y + 29}" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="26" fill="{c}" stroke="none">{n}</text>'
                      for n, (x, y, c) in enumerate(((6, 6, ROBOTS[0]), (54, 6, ROBOTS[1]), (6, 54, ROBOTS[2]), (54, 54, ROBOTS[3])), 1)),
@@ -137,6 +152,7 @@ RELEASES = {
     '2.4':   ['coral', 'sbrick', 'cubes', 'microbit', 'sphero'],
     '2.5':   ['spike', 'lock', 'horizon'],
     '2.6':   ['ev3', 'screen', 'matrix'],
+    '2.7':   ['nxt', 'mecanum', 'gamepad', 'field'],
 }
 
 
