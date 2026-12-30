@@ -124,6 +124,10 @@ ICONS = {
              '<path d="M12,50 q5,-10 10,0 t10,0 q5,-16 10,0 t10,0 q5,-24 10,0 t10,0 q5,-30 10,0 t10,0"/>'
              f'<path d="M78,32 v-12 M72,26 l6,-6 l6,6" stroke="{LEGO["blue"]}"/>',
     # the simulator field: a drawn line, a wall, a crate and a colored spot
+    'code': f'<rect x="4" y="14" width="92" height="72" rx="6" fill="{FILL}"/>'
+            '<path d="M38,30 c-9,0 -9,5 -9,11 v3 c0,5 -3,6 -7,6 c4,0 7,1 7,6 v3 c0,6 0,11 9,11"/>'
+            '<path d="M62,30 c9,0 9,5 9,11 v3 c0,5 3,6 7,6 c-4,0 -7,1 -7,6 v3 c0,6 0,11 -9,11"/>'
+            '<path d="M44,62 h12"/>',
     'field': f'<rect x="4" y="14" width="92" height="72" fill="{FILL}"/>'
              '<path d="M14,72 C24,40 44,70 56,46 S78,28 86,40" stroke-width="6" stroke="#5a5a6a"/>'
              f'<rect x="60" y="56" width="5" height="24" fill="{LIME}"/><circle cx="26" cy="32" r="8" fill="{LEGO["green"]}" stroke="none"/>'
@@ -153,6 +157,7 @@ RELEASES = {
     '2.5':   ['spike', 'lock', 'horizon'],
     '2.6':   ['ev3', 'screen', 'matrix'],
     '2.7':   ['nxt', 'mecanum', 'gamepad', 'field'],
+    '2.8':   ['ev3', 'code', 'field'],
 }
 
 
